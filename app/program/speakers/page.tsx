@@ -179,7 +179,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "Senior Business Analyst",
-    photo: "/speakers/Ghalia.jpg",
+    photo: "/speakers/ghalia.jpg",
     website: "",
   },
   {
@@ -187,7 +187,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "IEEE Tunisia Section Cybersecurity Local Group Chair, IEEE Tunisia Section AI Local Group Chair, New Ways Holding Executive Manager",
-    photo: "/speakers/Wajih.jpg",
+    photo: "/speakers/wajih.jpg",
     website: "",
   },
   {
@@ -195,7 +195,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "IEEE SIGHT Global chair | IEEE HTB Member | Embedded systems Engineer",
-    photo: "/speakers/Amira.png",
+    photo: "/speakers/amira.png",
     website: "",
   },
   {
