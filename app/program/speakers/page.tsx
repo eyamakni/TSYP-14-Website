@@ -71,14 +71,6 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Brahem Himed",
-    country: "Algeria",
-    position:
-      "IEEE Life Fellow, AFRL Fellow, IEEE AESS President (2026-2027)",
-    photo: "/speakers/brahem.jpeg",
-    website: "",
-  },
-  {
     name: "Winnie YE",
     country: "Canada",
     position:
@@ -143,6 +135,30 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
+    name: "Milos Manic",
+    country: "USA",
+    position:
+      "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
+    photo: "/speakers/milos.jpg",
+    website: "",
+  },
+  {
+    name: "Ilias Papachristos",
+    country: "Greece",
+    position:
+      "AWS Community Manager, Bridging Global Innovation & Local Ecosystems",
+    photo: "/speakers/ilias.jpg",
+    website: "",
+  },
+  {
+    name: "Arnaud Jean",
+    country: "France",
+    position:
+      "Senior Developer Advocate at AWS",
+    photo: "/speakers/arnaud.png",
+    website: "",
+  },
+  {
     name: "Mehdi Zayet",
     country: "Tunisia",
     position:
@@ -158,7 +174,125 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/Shuaybi.jpeg",
     website: "",
   },
+  {
+    name: "Ghalia Ben Jemia",
+    country: "Tunisia",
+    position:
+      "Senior Business Analyst",
+    photo: "/speakers/Ghalia.jpg",
+    website: "",
+  },
+  {
+    name: "Wajih Ltaief",
+    country: "Tunisia",
+    position:
+      "IEEE Tunisia Section Cybersecurity Local Group Chair, IEEE Tunisia Section AI Local Group Chair, New Ways Holding Executive Manager",
+    photo: "/speakers/Wajih.jpg",
+    website: "",
+  },
+  {
+    name: "Amira Ouerfelli",
+    country: "Tunisia",
+    position:
+      "IEEE SIGHT Global chair | IEEE HTB Member | Embedded systems Engineer",
+    photo: "/speakers/Amira.png",
+    website: "",
+  },
+  {
+    name: "Salim Ouertani",
+    country: "Tunisia",
+    position: "Business Innovation Manager",
+    photo: "/speakers/salim.jpeg",
+    website: "",
+  },
+  {
+    name: "Amal Jlassi",
+    country: "Tunisia",
+    position:
+      "IEEE Women in Engineering (WIE) Tunisia Young Professional Representative and IEEE WIE Region 8 Chapter Liaison Officer",
+    photo: "/speakers/amal.jpeg",
+    website: "",
+  },
+  {
+    name: "Ala Chalghaf",
+    country: "Tunisia",
+    position:
+      "IES SAC Chair | IES SYP Congress Steering Committee Chair | Region 8 Subcommittee Chair on Student Units Coordination | Region 8 SAC Member",
+    photo: "/speakers/ala.jpg",
+    website: "",
+  },
+  {
+    name: "Ferdaws Ksiksi",
+    country: "Tunisia",
+    position: "Software Engineer, AWS Certified, Cloud & DevOps Enthusiast",
+    photo: "/speakers/frdws.jpg",
+    website: "",
+  },
+  {
+    name: "Houria El Ghoul",
+    country: "Tunisia",
+    position:
+      "Computer Science Instructor at ISET Kélibia, Digital Marketing Expert, and former Web Developer with 5 years of experience specializing in SEO and SEA.",
+    photo: "/speakers/houria.jpeg",
+    website: "",
+  },
+  {
+    name: "Khouloud Ghabi",
+    country: "Tunisia",
+    position:
+      "AWS Women's User Group Tunisia Leader, Software Engineering, PhD researcher in Medical AI, Lecturer in ISETKL",
+    photo: "/speakers/khouloud.png",
+    website: "",
+  },
+  {
+    name: "Mahdi Ben Fredj",
+    country: "Tunisia",
+    position:
+      "Cybersecurity Engineering student with expertise in Cloud Computing, DevOps, and Cybersecurity.",
+    photo: "/speakers/mahdi.jpeg",
+    website: "",
+  },
+  {
+    name: "Mohamed Dridi",
+    country: "Tunisia",
+    position:
+      "Systems Administrator and Google Developer Group (GDG) Organizer",
+    photo: "/speakers/mohamedd.jpeg",
+    website: "",
+  },
+  {
+    name: "Rakia Ben Sassi",
+    country: "Tunisia",
+    position:
+      "Senior Full-Stack Software Engineer, a Google Developer Expert, Tech and AI Instructor.",
+    photo: "/speakers/rakia.jpeg",
+    website: "",
+  },
+  {
+    name: "Rim Taallah",
+    country: "Tunisia",
+    position: "Professor at IT Business School, PhD Student at ENSI",
+    photo: "/speakers/rim.jpeg",
+    website: "",
+
+  },
+  {
+    name: "Sameh Horri",
+    country: "Tunisia",
+    position:
+      "Lecturer at the Higher Institute of Technological Studies of Kelibia (ISETKL), Master's Degree in Networks and New Technologies for the Internet of Things",
+    photo: "/speakers/sameh.jpeg",
+    website: "",
+  },
+
 ];
+
+const SPEAKERS_COUNT = SPEAKERS.length;
+const COUNTRIES_COUNT = new Set(
+  SPEAKERS.map((speaker) => speaker.country.trim().toLowerCase())
+).size;
+
+const formatCount = (value: number) => String(value).padStart(2, "0");
 
 function CountryIcon() {
   return (
@@ -383,14 +517,18 @@ export default function SpeakersPage() {
             }}
           >
             <div className={styles.statItem}>
-              <span className={styles.statValue}>18</span>
+              <span className={styles.statValue}>
+                {formatCount(SPEAKERS_COUNT)}
+              </span>
               <span className={styles.statLabel}>Speakers</span>
             </div>
 
             <div className={styles.statDivider} />
 
             <div className={styles.statItem}>
-              <span className={styles.statValue}>08</span>
+              <span className={styles.statValue}>
+                {formatCount(COUNTRIES_COUNT)}
+              </span>
               <span className={styles.statLabel}>Countries</span>
             </div>
 
