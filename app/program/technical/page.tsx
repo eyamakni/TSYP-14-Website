@@ -79,16 +79,10 @@ const SLOT_1: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
-    title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting",
+    title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting (1/2)",
     room: "Cesar 7",
     speaker: "Pr. Khaled Mhamdi",
     tag: "Workshop",
-  },
-  {
-    title: "Orange Future Talent / Entretien",
-    room: "Cesar Amphitheatre",
-    speaker: "Ahlem + Feten Ayari",
-    tag: "Talk",
   },
   { title: "CS Symposium (1/2)", room: "Nuptune", tag: "Workshop" },
   {
@@ -97,7 +91,6 @@ const SLOT_1: Session[] = sortSessions([
     speaker: "Dr. Salim Ouertani",
     tag: "Workshop",
   },
-  { title: "ODC Evaluation", room: "Diane", tag: "Workshop" },
   {
     title: "SPS Session",
     room: "Palmier",
@@ -110,7 +103,6 @@ const SLOT_1: Session[] = sortSessions([
     speaker: "Mrs. Hela Bouallegue",
     tag: "Workshop",
   },
-  { title: "TBD", room: "Laurier", tag: "Workshop" },
   {
     title: "Next-Gen Cybersecurity: Skills, Careers & Opportunities in the AI Era",
     room: "Jasmin",
@@ -157,6 +149,7 @@ const SLOT_1: Session[] = sortSessions([
   { title: "Challenge: AESS - RAS", room: "Cesar 1", tag: "Challenge" },
   { title: "Challenge: CAS and RFID", room: "Cesar 2", tag: "Challenge" },
   { title: "Challenge: PES & IES", room: "Cesar 3", tag: "Challenge" },
+  { title: "ODC Evaluation", room: "Diane", tag: "Challenge" },
 ]);
 
 const SLOT_2: Session[] = sortSessions([
@@ -164,7 +157,7 @@ const SLOT_2: Session[] = sortSessions([
   { title: "Architects of the Noosphere Forum (2/4)", room: "Hannibal Congress Room", tag: "AOTN" },
 
   // Workshops & talks
-  { title: "TBD", room: "Cesar 1", tag: "Workshop" },
+  { title: "KTM", room: "Cesar 1", tag: "Workshop" },
   {
     title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
     room: "Cesar 4",
@@ -178,7 +171,7 @@ const SLOT_2: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
-    title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting",
+    title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting (2/2)",
     room: "Cesar 7",
     speaker: "Pr. Khaled Mhamdi",
     tag: "Workshop",
@@ -191,15 +184,12 @@ const SLOT_2: Session[] = sortSessions([
     speaker: "Dr. Salim Ouertani",
     tag: "Workshop",
   },
-  { title: "TBD", room: "Palmier", tag: "Workshop" },
   {
     title: "Learning From Failure: What Startups Teach Us Before We Build",
     room: "Figuier",
     speaker: "Mrs. Hela Bouallegue & Raef Ben Jeddou",
     tag: "Workshop",
   },
-  { title: "TBD", room: "Laurier", tag: "Workshop" },
-  { title: "TBD", room: "Jasmin", tag: "Workshop" },
   {
     title: "AWS User Group Tunisia (2/4)",
     room: "El Mehari – Sidi Bou Said Room",
@@ -252,7 +242,6 @@ const SLOT_3: Session[] = sortSessions([
   { title: "Architects of the Noosphere Forum (3/4)", room: "Hannibal Congress Room", tag: "AOTN" },
 
   // Workshops & talks
-  { title: "KTM", room: "Cesar 1", tag: "Workshop" },
   {
     title: "From Concept to Connected Embedded Platform: Hardware & Wireless Connectivity",
     room: "Cesar 4",
@@ -271,15 +260,12 @@ const SLOT_3: Session[] = sortSessions([
     speaker: "Mr. Montassar Hamza",
     tag: "Workshop",
   },
-  { title: "TBD", room: "Cesar Amphitheatre", tag: "Talk" },
   {
     title: "SIGHT SPARK: Igniting Ideas, Connecting Innovators, Empowering Humanity",
     room: "Nuptune",
     speaker: "Amira Ouerfelli",
     tag: "Workshop",
   },
-  { title: "TBD", room: "Palmier", tag: "Workshop" },
-  { title: "TBD", room: "Figuier", tag: "Workshop" },
   {
     title: "IT Consulting: Agility in the Age of AI",
     room: "Laurier",
@@ -355,17 +341,12 @@ const SLOT_4: Session[] = sortSessions([
     speaker: "Mr. Montassar Hamza",
     tag: "Workshop",
   },
-  { title: "TBD", room: "Cesar Amphitheatre", tag: "Workshop" },
-  { title: "TBD", room: "Nuptune", tag: "Workshop" },
-  { title: "TBD", room: "Palmier", tag: "Workshop" },
   {
     title: "Talk (MTTS Session)",
     room: "Figuier",
     speaker: "Mr. Zied Bouida",
     tag: "Talk",
   },
-  { title: "TBD", room: "Laurier", tag: "Workshop" },
-  { title: "TBD", room: "Jasmin", tag: "Workshop" },
   {
     title: "AWS User Group Tunisia (4/4)",
     room: "El Mehari – Sidi Bou Said Room",
@@ -387,7 +368,7 @@ const SLOT_4: Session[] = sortSessions([
   { title: "YP Meetup", room: "Open Space", tag: "Meetup" },
 
   // Forums / panels
-  { title: "TBD", room: "Oliver", tag: "Panel" },
+
 ]);
 
 const SESSIONS_TITLE = "Workshops, Technical Challenge Pitching & Noosphere Forum";
