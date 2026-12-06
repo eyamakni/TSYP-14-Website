@@ -6,11 +6,19 @@ import styles from "./technical.module.css";
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
+type SessionPart = {
+  title: string;
+  speaker?: string;
+  time?: string;
+};
+
 type Session = {
   title: string;
   room: string;
   speaker?: string;
   tag?: string;
+  /** Several talks grouped inside one box. The box shows `title` as its heading. */
+  parts?: SessionPart[];
 };
 
 type ProgramItem = {
@@ -28,153 +36,359 @@ type ProgramDay = {
 };
 
 /* ------------------------------------------------------------------ */
+/*  Display order inside every slot:                                    */
+/*  AOTN -> Workshops -> Forums -> Industrial Visits -> Challenges      */
+/*  (any other tag – Talk, Panel, Mentorship… – counts as a workshop)   */
+/* ------------------------------------------------------------------ */
+
+const GROUP_ORDER: Record<string, number> = {
+  AOTN: 0,
+  Workshop: 1,
+  Forum: 2,
+  "Industrial Visit": 3,
+  Challenge: 4,
+};
+
+const groupRank = (s: Session) => GROUP_ORDER[s.tag ?? ""] ?? 1;
+
+// Array.prototype.sort is stable, so the order inside each group is kept.
+const sortSessions = (list: Session[]): Session[] =>
+  [...list].sort((a, b) => groupRank(a) - groupRank(b));
+
+/* ------------------------------------------------------------------ */
 /*  Day 2 – parallel sessions (source: room/session planning PDF)       */
+/*  Only CONFIRMED (green) sessions have details, the rest are "TBD".   */
 /*  Edit titles / speakers / rooms here only.                           */
 /* ------------------------------------------------------------------ */
 
-const SLOT_1: Session[] = [
+const SLOT_1: Session[] = sortSessions([
+  // AOTN
   { title: "Architects of the Noosphere Forum (1/4)", room: "Hannibal Congress Room", tag: "AOTN" },
-  { title: "Human Library (1/2)", room: "Cesar 1", tag: "Human Library" },
-  { title: "MLOps", room: "Cesar 4", speaker: "Mrs. Imen Selmi", tag: "Workshop" },
+
+  // Workshops & talks
   {
-    title: "ENERWISE and the Energy Optimization – Carbon Accounting",
+    title: "Inside the Chip: A Beginner's Guide to Digital Hardware Design",
+    room: "Cesar 4",
+    speaker: "Raef Ben Jeddou",
+    tag: "Workshop",
+  },
+  {
+    title: "Designing High-Performance Retrieval Pipelines",
     room: "Cesar 6",
+    speaker: "Hafedh Hichri",
+    tag: "Workshop",
+  },
+  {
+    title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting",
+    room: "Cesar 7",
     speaker: "Pr. Khaled Mhamdi",
     tag: "Workshop",
   },
   {
-    title: "From Concept to Connected Embedded Platform: Hardware & Wireless Connectivity",
-    room: "Cesar 7",
-    speaker: "Mr.Amine Guesmi",
-    tag: "Workshop",
+    title: "Orange Future Talent / Entretien",
+    room: "Cesar Amphitheatre",
+    speaker: "Ahlem + Feten Ayari",
+    tag: "Talk",
   },
   { title: "CS Symposium (1/2)", room: "Nuptune", tag: "Workshop" },
-  { title: "ODC", room: "Cesar Amphitheatre", tag: "Masterclass" },
-  { title: "SPS Session", room: "Palmier", tag: "Workshop" },
   {
-    title: "Agentic AI for Software Development",
-    room: "Figuier",
-    speaker: "Mr. Ghassen El Abed",
-    tag: "Workshop",
-  },
-  {
-    title: "Profiling (Médis Lab)",
-    room: "Laurier",
+    title: "Processus Innovateur (Labo Médis)",
+    room: "Jupiter",
     speaker: "Dr. Salim Ouertani",
     tag: "Workshop",
   },
-  { title: "IES (1/2)", room: "Oliver", tag: "Forum" },
-  { title: "AWS User Group Tunisia (1/4)", room: "El Mehari Conference Room", tag: "Workshop" },
-  { title: "NVIDIA (1/3)", room: "El Mehari Conference Room", tag: "Workshop" },
-  { title: "IES Industrial Visit (1/2)", room: "First Location", tag: "Industrial Visit" },
-  { title: "Industrial Visit (1/2)", room: "Second Location", tag: "Industrial Visit" },
-
-  { title: "TBD : Technical Challenge 1", room: "Cesar 2", tag: "Challenge" },
-  { title: "TBD : Technical Challenge 2", room: "Cesar 3", tag: "Challenge" },
-  { title: "TBD : Technical Challenge 5", room: "Cesar 8", tag: "Challenge" },
-];
-
-const SLOT_2: Session[] = [
-  { title: "Architects of the Noosphere Forum (2/4)", room: "Hannibal Congress Room", tag: "AOTN" },
-  { title: "Human Library (2/2)", room: "Cesar 1", tag: "Human Library" },
-  { title: "TBD", room: "Cesar 4", speaker: "Mr. Hafedh Hichri", tag: "Workshop" },
+  { title: "ODC Evaluation", room: "Diane", tag: "Workshop" },
   {
-    title: "Computer Vision",
+    title: "SPS Session",
+    room: "Palmier",
+    speaker: "Mrs. Maha Charfeddine & Hamza Boudour Haj Ammar",
+    tag: "Workshop",
+  },
+  {
+    title: "How Climate Decisions Are Made: From Global Negotiations to National Targets",
+    room: "Figuier",
+    speaker: "Mrs. Hela Bouallegue",
+    tag: "Workshop",
+  },
+  { title: "TBD", room: "Laurier", tag: "Workshop" },
+  {
+    title: "Next-Gen Cybersecurity: Skills, Careers & Opportunities in the AI Era",
+    room: "Jasmin",
+    speaker: "Wajih Ltaief",
+    tag: "Workshop",
+  },
+  {
+    title: "AWS User Group Tunisia (1/4)",
+    room: "El Mehari – Sidi Bou Said Room",
+    tag: "Workshop",
+    parts: [
+      {
+        title: "Opening Keynote: AWS Community",
+        speaker: "Ilias Papachristos",
+        time: "9:00 – 9:30 AM",
+      },
+      {
+        title: "From Data to Intelligence: Building the Future with Machine Learning on AWS",
+        speaker: "Khouloud Ghabi",
+        time: "9:30 – 10:30 AM",
+      },
+    ],
+  },
+  {
+    title: "Are LLMs the Future of Modelling Human Decisions?",
+    room: "El Mehari – Kairouane Room",
+    speaker: "Rim Taallah",
+    tag: "Workshop",
+  },
+  {
+    title: "Building LLM Applications with Prompt Engineering",
+    room: "El Mehari – Sfax Room",
+    speaker: "Amal Jlassi",
+    tag: "Workshop",
+  },
+
+  // Forums
+  { title: "IES Forum (1/2)", room: "Oliver", tag: "Forum" },
+
+  // Industrial visits
+  { title: "Industrial Visit 1: Figaec Aero", room: "Figaec Aero", tag: "Industrial Visit" },
+
+  // Challenges
+  { title: "Challenge: AESS - RAS", room: "Cesar 1", tag: "Challenge" },
+  { title: "Challenge: CAS and RFID", room: "Cesar 2", tag: "Challenge" },
+  { title: "Challenge: PES & IES", room: "Cesar 3", tag: "Challenge" },
+]);
+
+const SLOT_2: Session[] = sortSessions([
+  // AOTN
+  { title: "Architects of the Noosphere Forum (2/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+
+  // Workshops & talks
+  { title: "TBD", room: "Cesar 1", tag: "Workshop" },
+  {
+    title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
+    room: "Cesar 4",
+    speaker: "Mrs. Zainab Abdelrazzak",
+    tag: "Workshop",
+  },
+  {
+    title: "Toward Physical AI: Humanoid Robotics",
+    room: "Cesar 6",
+    speaker: "Mahdi Zayet & Mohamed Aziz Chouaibi",
+    tag: "Workshop",
+  },
+  {
+    title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting",
+    room: "Cesar 7",
+    speaker: "Pr. Khaled Mhamdi",
+    tag: "Workshop",
+  },
+  { title: "Inside IEEE Tunisia TAC", room: "Cesar Amphitheatre", speaker: "TAC Tunisia", tag: "Talk" },
+  { title: "CS Symposium (2/2)", room: "Nuptune", tag: "Workshop" },
+  {
+    title: "Profiling (Labo Médis)",
+    room: "Jupiter",
+    speaker: "Dr. Salim Ouertani",
+    tag: "Workshop",
+  },
+  { title: "TBD", room: "Palmier", tag: "Workshop" },
+  {
+    title: "Learning From Failure: What Startups Teach Us Before We Build",
+    room: "Figuier",
+    speaker: "Mrs. Hela Bouallegue & Raef Ben Jeddou",
+    tag: "Workshop",
+  },
+  { title: "TBD", room: "Laurier", tag: "Workshop" },
+  { title: "TBD", room: "Jasmin", tag: "Workshop" },
+  {
+    title: "AWS User Group Tunisia (2/4)",
+    room: "El Mehari – Sidi Bou Said Room",
+    tag: "Workshop",
+    parts: [
+      {
+        title: "Create Your Own Role-Playing Game with Agentic AI Using Strands Agents",
+        speaker: "Arnaud Jean",
+        time: "11:00 AM – 12:00 PM",
+      },
+      {
+        title: "Konoha Academy: Where the World of Naruto Meets AWS",
+        speaker: "Ferdaws Ksiksi",
+        time: "12:00 – 12:30 PM",
+      },
+    ],
+  },
+  {
+    title: "From Laptop LangGraph to Production on AWS (Bedrock AgentCore + Serverless)",
+    room: "El Mehari – Kairouane Room",
+    speaker: "Rakia Ben Sassi",
+    tag: "Workshop",
+  },
+  {
+    title: "Building LLM Applications with Prompt Engineering",
+    room: "El Mehari – Sfax Room",
+    speaker: "Amal Jlassi",
+    tag: "Workshop",
+  },
+
+  // Forums
+  { title: "IES Forum (2/2)", room: "Oliver", tag: "Forum" },
+
+  // Industrial visits
+  { title: "Industrial Visit 2: WeWire Hammamet", room: "WeWire Hammamet", tag: "Industrial Visit" },
+
+  // Challenges
+  { title: "Challenge: WIE & TEMS & Entrepreneurship", room: "Cesar 2", tag: "Challenge" },
+  {
+    title:
+      "Challenge: IEEE SIGHT Tunisia Section Group / CEDA Tunisia Section / Systems Council Tunisia Section",
+    room: "Cesar 3",
+    tag: "Challenge",
+  },
+  { title: "Challenge: YP AG, CS Chapter, CN AG, AI, Cyber", room: "Cesar 8", tag: "Challenge" },
+]);
+
+const SLOT_3: Session[] = sortSessions([
+  // AOTN
+  { title: "Architects of the Noosphere Forum (3/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+
+  // Workshops & talks
+  { title: "KTM", room: "Cesar 1", tag: "Workshop" },
+  {
+    title: "From Concept to Connected Embedded Platform: Hardware & Wireless Connectivity",
+    room: "Cesar 4",
+    speaker: "Mr. Amine Guesmi",
+    tag: "Workshop",
+  },
+  {
+    title: "From Model to Production: Building Scalable and Reliable AI Systems with MLOps",
+    room: "Cesar 6",
+    speaker: "Mrs. Imen Selmi",
+    tag: "Workshop",
+  },
+  {
+    title: "Building an Autonomous Mobile Robot (1/2)",
+    room: "Cesar 7",
+    speaker: "Mr. Montassar Hamza",
+    tag: "Workshop",
+  },
+  { title: "TBD", room: "Cesar Amphitheatre", tag: "Talk" },
+  {
+    title: "SIGHT SPARK: Igniting Ideas, Connecting Innovators, Empowering Humanity",
+    room: "Nuptune",
+    speaker: "Amira Ouerfelli",
+    tag: "Workshop",
+  },
+  { title: "TBD", room: "Palmier", tag: "Workshop" },
+  { title: "TBD", room: "Figuier", tag: "Workshop" },
+  {
+    title: "IT Consulting: Agility in the Age of AI",
+    room: "Laurier",
+    speaker: "Ghalia Ben Jemia",
+    tag: "Workshop",
+  },
+  { title: "Region 8 SAC", room: "Jasmin", speaker: "Mr. Ala Chalghaf", tag: "Workshop" },
+  {
+    title: "AWS User Group Tunisia (3/4)",
+    room: "El Mehari – Sidi Bou Said Room",
+    tag: "Workshop",
+    parts: [
+      {
+        title: "Business Intelligence on AWS: From Data to Decisions",
+        speaker: "Houria El Ghoul",
+        time: "2:30 – 3:30 PM",
+      },
+      {
+        title: "From AI to Generative AI and AI Agents: Building the Next Generation of Intelligent Systems",
+        speaker: "Sameh Horri",
+        time: "3:30 – 4:00 PM",
+      },
+    ],
+  },
+  {
+    title: "AI Coding Best Practices",
+    room: "El Mehari – Kairouane Room",
+    speaker: "Abderrahmen Brinis",
+    tag: "Workshop",
+  },
+  {
+    title: "Building LLM Applications with Prompt Engineering",
+    room: "El Mehari – Sfax Room",
+    speaker: "Amal Jlassi",
+    tag: "Workshop",
+  },
+
+  // Forums
+  {
+    title: "Counselor and Students Leader Forum (IEEE SAC TN)",
+    room: "Oliver",
+    speaker: "Mr. Ahmed Aouididi",
+    tag: "Forum",
+  },
+
+  // Challenges
+  { title: "IAS Challenge", room: "Cesar 2", tag: "Challenge" },
+  { title: "Cabinguard ADI Challenge", room: "Cesar 3", tag: "Challenge" },
+  { title: "Challenge: GRSS – Ground Truth Under Attack", room: "Cesar 8", tag: "Challenge" },
+]);
+
+const SLOT_4: Session[] = sortSessions([
+  // AOTN
+  { title: "Architects of the Noosphere Forum (4/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+
+  // Workshops, talks & others
+  {
+    title: "IEEE IAS Leadership & Career Roundtable",
+    room: "Cesar 1",
+    speaker: "IAS Tunisia",
+    tag: "Roundtable",
+  },
+  { title: "AESS Mentorship (2h)", room: "Cesar 4", speaker: "AESS Tunisia", tag: "Mentorship" },
+  {
+    title: "From Seeing to Reasoning: The Evolution of Vision AI toward Agentic Intelligence",
     room: "Cesar 6",
     speaker: "Mr. Yousri Kessentini",
     tag: "Workshop",
   },
   {
-    title: "TBD",
+    title: "Building an Autonomous Mobile Robot (2/2)",
     room: "Cesar 7",
-    speaker: "Pr. Samarth Deo",
+    speaker: "Mr. Montassar Hamza",
+    tag: "Workshop",
+  },
+  { title: "TBD", room: "Cesar Amphitheatre", tag: "Workshop" },
+  { title: "TBD", room: "Nuptune", tag: "Workshop" },
+  { title: "TBD", room: "Palmier", tag: "Workshop" },
+  {
+    title: "Talk (MTTS Session)",
+    room: "Figuier",
+    speaker: "Mr. Zied Bouida",
     tag: "Talk",
   },
-  { title: "CS Symposium (2/2)", room: "Nuptune", tag: "Workshop" },
-  { title: "TAC (1/2)", room: "Cesar Amphitheatre", tag: "Workshop" },
-  { title: "CSF (1/3)", room: "Palmier", tag: "Workshop" },
+  { title: "TBD", room: "Laurier", tag: "Workshop" },
+  { title: "TBD", room: "Jasmin", tag: "Workshop" },
   {
-    title: "Agentic AI for Everyday Tasks",
-    room: "Figuier",
-    speaker: "Mr. Ghassen El Abed",
+    title: "AWS User Group Tunisia (4/4)",
+    room: "El Mehari – Sidi Bou Said Room",
     tag: "Workshop",
+    parts: [
+      {
+        title: "AWS Fundamentals",
+        speaker: "Mahdi Ben Fredj",
+        time: "4:30 – 6:00 PM",
+      },
+    ],
   },
   {
-    title: "Innovative Process (Médis Lab)",
-    room: "Laurier",
-    speaker: "Dr. Salim Ouertani",
+    title: "From Prompt to Product: Build Your SaaS with Vibe Coding and AI",
+    room: "El Mehari – Kairouane Room",
+    speaker: "Mohamed Dridi",
     tag: "Workshop",
   },
-  {
-    title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
-    room: "Jasmin",
-    speaker: "Mrs. Zainab Abdelrazzak",
-    tag: "Workshop",
-  },
-  { title: "IES (2/2)", room: "Oliver", tag: "Forum" },
-  { title: "AWS User Group Tunisia (2/4)", room: "El Mehari Conference Room", tag: "Workshop" },
-  { title: "NVIDIA (2/3)", room: "El Mehari Conference Room", tag: "Workshop" },
-  { title: "IES Industrial Visit (2/2)", room: "First Location", tag: "Industrial Visit" },
-  { title: "Industrial Visit (2/2)", room: "Second Location", tag: "Industrial Visit" },
+  { title: "YP Meetup", room: "Open Space", tag: "Meetup" },
 
-  { title: "TBD : Technical Challenge 3", room: "Cesar 2", tag: "Challenge" },
-  { title: "TBD : Technical Challenge 4", room: "Cesar 3", tag: "Challenge" },
-  { title: "TBD : Technical Challenge 9", room: "Cesar 8", tag: "Challenge" },
-];
-
-const SLOT_3: Session[] = [
-  { title: "Architects of the Noosphere Forum (3/4)", room: "Hannibal Congress Room", tag: "AOTN" },
-  { title: "SAC", room: "Cesar 1", tag: "Workshop" },
-  {
-    title: "Renewable Energy, Industry 4.0 and Sustainability",
-    room: "Cesar 4",
-    speaker: "Mrs. Hela Bouallegue",
-    tag: "Workshop",
-  },
-  {
-    title: "Initiation to Hardware Design",
-    room: "Cesar 6",
-    speaker: "Raef Ben Jeddou",
-    tag: "Workshop",
-  },
-  {
-    title: "Entrepreneurship TLG Session",
-    room: "Cesar 7",
-    tag: "Talk",
-  },
-  { title: "TAC (2/2)", room: "Cesar Amphitheatre", tag: "Workshop" },
-  { title: "CSF (2/3)", room: "Palmier", tag: "Workshop" },
-  {
-    title: "Building an Autonomous Mobile Robot (1/2)",
-    room: "Figuier",
-    speaker: "Mr.Montassar Hamza",
-    tag: "Workshop",
-  },
-  { title: "IT consulting : Agility in the age of AI", room: "Laurier", speaker: "Ghalia Ben Jemia", tag: "Workshop" },
-  { title: "ODC", room: "Jasmin", tag: "Workshop" },
-  { title: "AWS User Group Tunisia (3/4)", room: "El Mehari Conference Room", tag: "Workshop" },
-  { title: "NVIDIA (3/3)", room: "El Mehari Conference Room", tag: "Workshop" },
-
-  { title: "TBD : Technical Challenge 6", room: "Cesar 2", tag: "Challenge" },
-  { title: "TBD : Technical Challenge 7", room: "Cesar 3", tag: "Challenge" },
-  { title: "TBD : Technical Challenge 8", room: "Cesar 8", tag: "Challenge" },
-];
-const SLOT_4: Session[] = [
-  { title: "Architects of the Noosphere Forum (4/4)", room: "Hannibal Congress Room", tag: "AOTN" },
-  { title: "IAS", room: "Cesar 1", tag: "Workshop" },
-  { title: "AESS Mentorship (2h)", room: "Cesar 4", tag: "Mentorship" },
-  { title: "TBD : TEMS", room: "Cesar 6", tag: "Workshop" },
-  { title: "TBD : MTTS", room: "Cesar 7", speaker: "Mr. Zied Bouida", tag: "Workshop" },
-  { title: "ODC", room: "Cesar Amphitheatre", tag: "Masterclass" },
-  { title: "ODC", room: "Laurier", tag: "Workshop" },
-  { title: "Gaming Workshop By ODC", room: "Jasmin", tag: "Workshop" },
-  { title: "CSF (3/3)", room: "Palmier", tag: "Workshop" },
-  { title: "Building an Autonomous Mobile Robot (2/2)", room: "Figuier", speaker: "Mr. Montassar Hamza", tag: "Workshop" },
-  { title: "AWS User Group Tunisia (4/4)", room: "El Mehari Conference Room", tag: "Workshop" },
-  { title: "YP Meetup", room: "Open Space",tag: "Meetup"},
-  { title: "WIE Panel", room: "Oliver", tag: "Panel" },
-  { title: "TBD : Technical Challenge 10", room: "Cesar 3", tag: "Challenge" },
-];
+  // Forums / panels
+  { title: "TBD", room: "Oliver", tag: "Panel" },
+]);
 
 const SESSIONS_TITLE = "Workshops, Technical Challenge Pitching & Noosphere Forum";
 
@@ -310,16 +524,37 @@ function PinIcon() {
 }
 
 function SessionCard({ session }: { session: Session }) {
+  const hasParts = !!session.parts?.length;
+
   return (
     <div className={styles.sessionCard}>
       {session.tag && <span className={styles.sessionTag}>{session.tag}</span>}
+
       <h4 className={styles.sessionTitle}>{session.title}</h4>
+
       <div className={styles.sessionRoom}>
         <PinIcon />
         <span>{session.room}</span>
       </div>
-      {session.speaker && (
-        <div className={styles.sessionSpeaker}>{session.speaker}</div>
+
+      {hasParts ? (
+        <div className={styles.sessionParts}>
+          {session.parts!.map((part, i) => (
+            <div key={`${part.title}-${i}`} className={styles.sessionPart}>
+              {part.time && (
+                <span className={styles.sessionPartTime}>{part.time}</span>
+              )}
+              <h5 className={styles.sessionPartTitle}>{part.title}</h5>
+              {part.speaker && (
+                <div className={styles.sessionPartSpeaker}>{part.speaker}</div>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        session.speaker && (
+          <div className={styles.sessionSpeaker}>{session.speaker}</div>
+        )
       )}
     </div>
   );
