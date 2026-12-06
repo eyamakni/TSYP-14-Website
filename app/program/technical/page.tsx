@@ -86,7 +86,7 @@ const SLOT_1: Session[] = sortSessions([
   },
   { title: "CS Symposium (1/2)", room: "Nuptune", tag: "Workshop" },
   {
-    title: "Processus Innovateur (Labo Médis)",
+    title: "Labo Médis : Processus Innovateur (1/2)",
     room: "Jupiter",
     speaker: "Dr. Salim Ouertani",
     tag: "Workshop",
@@ -157,7 +157,6 @@ const SLOT_2: Session[] = sortSessions([
   { title: "Architects of the Noosphere Forum (2/4)", room: "Hannibal Congress Room", tag: "AOTN" },
 
   // Workshops & talks
-  { title: "KTM", room: "Cesar 1", tag: "Workshop" },
   {
     title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
     room: "Cesar 4",
@@ -179,7 +178,7 @@ const SLOT_2: Session[] = sortSessions([
   { title: "Inside IEEE Tunisia TAC", room: "Cesar Amphitheatre", speaker: "TAC Tunisia", tag: "Talk" },
   { title: "CS Symposium (2/2)", room: "Nuptune", tag: "Workshop" },
   {
-    title: "Profiling (Labo Médis)",
+    title: "Labo Médis : Profiling (2/2)",
     room: "Jupiter",
     speaker: "Dr. Salim Ouertani",
     tag: "Workshop",
