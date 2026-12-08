@@ -67,21 +67,21 @@ const SLOT_1: Session[] = sortSessions([
 
   // Workshops & talks
   {
-    title: "Inside the Chip: A Beginner's Guide to Digital Hardware Design",
+    title: "Next-Gen Cybersecurity: Skills, Careers & Opportunities in the AI Era",
     room: "Cesar 4",
-    speaker: "Raef Ben Jeddou",
-    tag: "Workshop",
-  },
-  {
-    title: "Designing High-Performance Retrieval Pipelines",
-    room: "Cesar 6",
-    speaker: "Hafedh Hichri",
+    speaker: "Wajih Ltaief",
     tag: "Workshop",
   },
   {
     title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting (1/2)",
     room: "Cesar 7",
     speaker: "Pr. Khaled Mhamdi",
+    tag: "Workshop",
+  },
+  {
+    title: "Ace your Job Interview",
+    room: "Cesar Amphitheater",
+    speaker: "Faten Ayari & Ahlem Amdouni",
     tag: "Workshop",
   },
   { title: "CS Symposium (1/2)", room: "Nuptune", tag: "Workshop" },
@@ -104,13 +104,19 @@ const SLOT_1: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
-    title: "Next-Gen Cybersecurity: Skills, Careers & Opportunities in the AI Era",
-    room: "Jasmin",
-    speaker: "Wajih Ltaief",
+    title: "Designing High-Performance Retrieval Pipelines",
+    room: "Laurier",
+    speaker: "Hafedh Hichri",
     tag: "Workshop",
   },
   {
-    title: "AWS User Group Tunisia (1/4)",
+    title: "Inside the Chip: A Beginner's Guide to Digital Hardware Design",
+    room: "Jasmin",
+    speaker: "Raef Ben Jeddou",
+    tag: "Workshop",
+  },
+  {
+    title: "AWS Community Day (1/4)",
     room: "El Mehari – Sidi Bou Said Room",
     tag: "Workshop",
     parts: [
@@ -133,7 +139,7 @@ const SLOT_1: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
-    title: "Building LLM Applications with Prompt Engineering",
+    title: "Building LLM Applications with Prompt Engineering (1/3)",
     room: "El Mehari – Sfax Room",
     speaker: "Amal Jlassi",
     tag: "Workshop",
@@ -143,13 +149,12 @@ const SLOT_1: Session[] = sortSessions([
   { title: "IES Forum (1/2)", room: "Oliver", tag: "Forum" },
 
   // Industrial visits
-  { title: "Industrial Visit 1: Figaec Aero", room: "Figaec Aero", tag: "Industrial Visit" },
+  { title: "Industrial Visit", room: "Figaec Aero", tag: "Industrial Visit" },
 
   // Challenges
   { title: "Challenge: AESS - RAS", room: "Cesar 1", tag: "Challenge" },
   { title: "Challenge: CAS and RFID", room: "Cesar 2", tag: "Challenge" },
   { title: "Challenge: PES & IES", room: "Cesar 3", tag: "Challenge" },
-  { title: "ODC Evaluation", room: "Diane", tag: "Challenge" },
 ]);
 
 const SLOT_2: Session[] = sortSessions([
@@ -190,7 +195,7 @@ const SLOT_2: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
-    title: "AWS User Group Tunisia (2/4)",
+    title: "AWS Community Day (2/4)",
     room: "El Mehari – Sidi Bou Said Room",
     tag: "Workshop",
     parts: [
@@ -273,7 +278,7 @@ const SLOT_3: Session[] = sortSessions([
   },
   { title: "Region 8 SAC", room: "Jasmin", speaker: "Mr. Ala Chalghaf", tag: "Workshop" },
   {
-    title: "AWS User Group Tunisia (3/4)",
+    title: "AWS Community Day (3/4)",
     room: "El Mehari – Sidi Bou Said Room",
     tag: "Workshop",
     parts: [
@@ -347,7 +352,7 @@ const SLOT_4: Session[] = sortSessions([
     tag: "Talk",
   },
   {
-    title: "AWS User Group Tunisia (4/4)",
+    title: "AWS Community Day (4/4)",
     room: "El Mehari – Sidi Bou Said Room",
     tag: "Workshop",
     parts: [
