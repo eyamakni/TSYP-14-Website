@@ -149,7 +149,7 @@ const SLOT_1: Session[] = sortSessions([
   { title: "IES Forum (1/2)", room: "Oliver", tag: "Forum" },
 
   // Industrial visits
-  { title: "Industrial Visit", room: "Figaec Aero", tag: "Industrial Visit" },
+  { title: "Industrial Visit", room: "Figaec Aero, WeWire Hammamet", tag: "Industrial Visit" },
 
   // Challenges
   { title: "Challenge: AESS - RAS", room: "Cesar 1", tag: "Challenge" },
@@ -195,6 +195,12 @@ const SLOT_2: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
+    title: "Interpersonal Communication",
+    room: "Laurier",
+    speaker: "Abdelaziz Mediouni",
+    tag: "Workshop",
+  },
+  {
     title: "AWS Community Day (2/4)",
     room: "El Mehari – Sidi Bou Said Room",
     tag: "Workshop",
@@ -228,7 +234,7 @@ const SLOT_2: Session[] = sortSessions([
   { title: "IES Forum (2/2)", room: "Oliver", tag: "Forum" },
 
   // Industrial visits
-  { title: "Industrial Visit 2: WeWire Hammamet", room: "WeWire Hammamet", tag: "Industrial Visit" },
+  { title: "Industrial Visit", room: "Figaec Aero, WeWire Hammamet", tag: "Industrial Visit" },
 
   // Challenges
   { title: "Challenge: WIE & TEMS & Entrepreneurship", room: "Cesar 2", tag: "Challenge" },
