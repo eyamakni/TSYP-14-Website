@@ -224,7 +224,7 @@ const SLOT_2: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
-    title: "Building LLM Applications with Prompt Engineering",
+    title: "Building LLM Applications with Prompt Engineering (2/3)",
     room: "El Mehari – Sfax Room",
     speaker: "Amal Jlassi",
     tag: "Workshop",
@@ -271,9 +271,27 @@ const SLOT_3: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
+    title: "Engineering careers in the age of AI",
+    room: "Cesar Amphitheater",
+    speaker: "TAC Tunisia",
+    tag: "Talk",
+  },
+  {
     title: "SIGHT SPARK: Igniting Ideas, Connecting Innovators, Empowering Humanity",
     room: "Nuptune",
     speaker: "Amira Ouerfelli",
+    tag: "Talk",
+  },
+  {
+    title: "From Seeing to Reasoning: The Evolution of Vision AI toward Agentic Intelligence",
+    room: "Palmier",
+    speaker: "Mr. Yousri Kessentini",
+    tag: "Workshop",
+  },
+  {
+    title: "From ideas to impact in the Noosphere ",
+    room: "Figuier",
+    speaker: "Tasnim Chiboub",
     tag: "Workshop",
   },
   {
@@ -282,7 +300,7 @@ const SLOT_3: Session[] = sortSessions([
     speaker: "Ghalia Ben Jemia",
     tag: "Workshop",
   },
-  { title: "Region 8 SAC", room: "Jasmin", speaker: "Mr. Ala Chalghaf", tag: "Workshop" },
+  { title: "Region 8 SAC", room: "Jasmin", speaker: "Mr. Ala Chalghaf", tag: "Talk" },
   {
     title: "AWS Community Day (3/4)",
     room: "El Mehari – Sidi Bou Said Room",
@@ -307,7 +325,7 @@ const SLOT_3: Session[] = sortSessions([
     tag: "Workshop",
   },
   {
-    title: "Building LLM Applications with Prompt Engineering",
+    title: "Building LLM Applications with Prompt Engineering (3/3)",
     room: "El Mehari – Sfax Room",
     speaker: "Amal Jlassi",
     tag: "Workshop",
@@ -338,17 +356,23 @@ const SLOT_4: Session[] = sortSessions([
     speaker: "IAS Tunisia",
     tag: "Roundtable",
   },
-  { title: "AESS Mentorship (2h)", room: "Cesar 4", speaker: "AESS Tunisia", tag: "Mentorship" },
+  { title: "AESS Mentorship (2 hours)", room: "Cesar 4", speaker: "AESS Tunisia", tag: "Mentorship" },
   {
-    title: "From Seeing to Reasoning: The Evolution of Vision AI toward Agentic Intelligence",
+    title: "Design Thinking ",
     room: "Cesar 6",
-    speaker: "Mr. Yousri Kessentini",
+    speaker: "Ibtissem Mallouche",
     tag: "Workshop",
   },
   {
-    title: "Building an Autonomous Mobile Robot (2/2)",
-    room: "Cesar 7",
-    speaker: "Mr. Montassar Hamza",
+    title: "Hack the Future: Intelligent, Programmable and Secure Networks from 5G to 6G",
+    room: "Cesar Amphitheater",
+    speaker: "Habib Cherif & Rayen Dammak",
+    tag: "Talk",
+  },
+  {
+    title: "Engineer to Leader (E2L)",
+    room: "Nuptune",
+    speaker: "Iraqi Ali",
     tag: "Workshop",
   },
   {
@@ -356,6 +380,30 @@ const SLOT_4: Session[] = sortSessions([
     room: "Figuier",
     speaker: "Mr. Zied Bouida",
     tag: "Talk",
+  },
+  {
+    title: "Talk (MTTS Session)",
+    room: "Figuier",
+    speaker: "Mr. Zied Bouida",
+    tag: "Talk",
+  },
+    {
+    title: "From Prompt  to Prefab: Game Dev with Unity and AI",
+    room: "Laurier",
+    speaker: "Marouen Khadhar",
+    tag: "Workshop",
+  },
+  {
+    title: "AI in SRE: Engineering the Future of Reliable Operations",
+    room: "Jasmin",
+    speaker: "Mohamed Salah Naija",
+    tag: "Workshop",
+  },
+    {
+    title: "WIE Panel: Beyond Technical Excellence: Building Leadership, Confidence, and Impact",
+    room: "Oliver",
+    speaker: "Winnie YE & Rim Cherif & Ryma Abassi",
+    tag: "Panel",
   },
   {
     title: "AWS Community Day (4/4)",
