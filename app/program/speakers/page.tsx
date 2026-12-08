@@ -56,6 +56,14 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
+    name: "Ryma Abassi",
+    country: "Tunisia",
+    position:
+      "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
+    photo: "/speakers/ryma-headshot - Ryma Abassi.jpeg",
+    website: "",
+  },
+  {
     name: "Khaled Mhamdi",
     country: "Tunisia",
     position: "Senior Process/Utilities Engineer and ENERWISE Developer",
@@ -284,7 +292,46 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/sameh.jpeg",
     website: "",
   },
-
+  {
+    name: "Abderrahmen Brinis",
+    country: "Tunisia",
+    position:
+      "Software Architect, Founder/CEO of BRIMIND",
+    photo: "/speakers/abr.jpeg",
+    website: "",
+  },
+  {
+    name: "Sahar Youssef",
+    country: "Tunisia",
+    position:
+      "AI Engineer, AI Consultant",
+    photo: "/speakers/AIV05090 - Sahar Youssef.jpg",
+    website: "",
+  },
+  {
+    name: "Seif El Hajjem",
+    country: "Tunisia",
+    position:
+      "IEEE YP Industry & Career Subcommittee Chair, Project Manager at WYNSYS",
+    photo: "/speakers/shooting - Seif Elhajjem.jpg",
+    website: "",
+  },
+  {
+    name: "Tawfik Sallemi",
+    country: "Tunisia",
+    position:
+      "Implementation Consultant at ADP, Student Publicity Coordinator - IEEE R8 SAC, Educational Activities Coordinator - IEEE Tunisia Section",
+    photo: "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.png",
+    website: "",
+  },
+  {
+    name: "Ahmed Rekik",
+    country: "Tunisia",
+    position:
+      "Automotive Software Systems Engineer, Communication Officer in the Activities Facilitation Task Force within the TAC - IEEE Tunisia Section",
+    photo: "/speakers/2024_12_20_13_08_IMG_4710 (2) - Ahmed Rekik.jpg",
+    website: "",
+  },
 ];
 
 const SPEAKERS_COUNT = SPEAKERS.length;
