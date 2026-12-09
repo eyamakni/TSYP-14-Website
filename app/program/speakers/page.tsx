@@ -128,6 +128,14 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
+    name: "Ala Chalghaf",
+    country: "Tunisia",
+    position:
+    "IES SAC Chair | IES SYP Congress Steering Committee Chair | Region 8 Subcommittee Chair on Student Units Coordination | Region 8 SAC Member",
+    photo: "/speakers/ala.jpg",
+    website: "",
+  },
+  {
     name: "Amira Ouerfelli",
     country: "Tunisia",
     position:
@@ -219,14 +227,6 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position: "Business Innovation Manager",
     photo: "/speakers/salim.jpeg",
-    website: "",
-  },
-  {
-    name: "Ala Chalghaf",
-    country: "Tunisia",
-    position:
-    "IES SAC Chair | IES SYP Congress Steering Committee Chair | Region 8 Subcommittee Chair on Student Units Coordination | Region 8 SAC Member",
-    photo: "/speakers/ala.jpg",
     website: "",
   },
   {
