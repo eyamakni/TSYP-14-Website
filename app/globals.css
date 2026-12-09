@@ -19,7 +19,9 @@ body {
   background: #000000;
   color: #ffffff;
   font-family: var(--font-inter), "Inter", sans-serif;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden on both html and body turns body into a
+     scroll container, which breaks position: sticky on every page */
+  overflow-x: clip;
 }
 
 /* Shimmer sweep on white headline */
