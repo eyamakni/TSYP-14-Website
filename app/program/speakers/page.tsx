@@ -55,6 +55,14 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/arnaud.png",
     website: "",
   },
+    {
+    name: "Peter Nagy",
+    country: "Hungary",
+    position:
+      "IEEE Region 8 Director-Elect (2027-2028)",
+    photo: "/speakers/peter.png",
+    website: "",
+  },
   {
     name: "Zhaojun Steven Li",
     country: "USA",
