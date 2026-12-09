@@ -17,10 +17,42 @@ type Speaker = {
 
 const SPEAKERS: Speaker[] = [
   {
-    name: "Khaled B.Ltaief",
+    name: "Dr. Khaled B.Ltaief",
     country: "Hong Kong",
     position: "2019 President, IEEE Communications Society",
     photo: "/speakers/khaled-ltaief.jpg",
+    website: "",
+  },
+  {
+    name: "Prof. Winnie YE",
+    country: "Canada",
+    position:
+    "Chair, IEEE Women in Engineering (WIE) Board of Governors, IEEE Photonics Society (PHO)",
+    photo: "/speakers/winnie-ey.jpeg",
+    website: "",
+  },
+  {
+    name: "Dr. Milos Manic",
+    country: "USA",
+    position:
+    "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
+    photo: "/speakers/milos.jpg",
+    website: "",
+  },
+  {
+    name: "Ilias Papachristos",
+    country: "Greece",
+    position:
+    "AWS Community Manager, Bridging Global Innovation & Local Ecosystems",
+    photo: "/speakers/ilias.jpg",
+    website: "",
+  },
+  {
+    name: "Arnaud Jean",
+    country: "France",
+    position:
+    "Senior Developer Advocate at AWS",
+    photo: "/speakers/arnaud.png",
     website: "",
   },
   {
@@ -32,38 +64,6 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Winnie YE",
-    country: "Canada",
-    position:
-      "Chair, IEEE Women in Engineering (WIE) Board of Governors, IEEE Photonics Society (PHO)",
-    photo: "/speakers/winnie-ey.jpeg",
-    website: "",
-  },
-  {
-    name: "Milos Manic",
-    country: "USA",
-    position:
-      "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
-    photo: "/speakers/milos.jpg",
-    website: "",
-  },
-  {
-    name: "Ilias Papachristos",
-    country: "Greece",
-    position:
-      "AWS Community Manager, Bridging Global Innovation & Local Ecosystems",
-    photo: "/speakers/ilias.jpg",
-    website: "",
-  },
-  {
-    name: "Arnaud Jean",
-    country: "France",
-    position:
-      "Senior Developer Advocate at AWS",
-    photo: "/speakers/arnaud.png",
-    website: "",
-  },
-  {
     name: "Riadh Boukhris ",
     country: "UAE",
     position:
@@ -72,7 +72,7 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Mohamed Saaed Darweesh",
+    name: "Prof. Mohamed Saaed Darweesh",
     country: "Egypt",
     position:
       "IEEE Region 8 Young Professionals Chair, IEEE MGA Young Professionals Committee Member 2025–2026, and IEEE HTB Programs Committee Member",
@@ -80,7 +80,7 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Zied Bouida",
+    name: "Dr. Zied Bouida",
     country: "Kuwait",
     position:
       "Assistant Professor at Kuwait College of Science and Technology (KCST)",
@@ -88,7 +88,7 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Ryma Abassi",
+    name: "Prof. Ryma Abassi",
     country: "Tunisia",
     position:
     "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
@@ -112,7 +112,7 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Amal Jlassi",
+    name: "Dr. Amal Jlassi",
     country: "Tunisia",
     position:
       "IEEE Women in Engineering (WIE) Tunisia Young Professional Representative and IEEE WIE Region 8 Chapter Liaison Officer",
@@ -167,7 +167,7 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Yousri Kessentini",
+    name: "Prof. Yousri Kessentini",
     country: "Tunisia",
     position:
       "Associate professor and Head of the DeepVision research team.",
@@ -207,7 +207,7 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Salim Ouertani",
+    name: "Dr. Salim Ouertani",
     country: "Tunisia",
     position: "Business Innovation Manager",
     photo: "/speakers/salim.jpeg",
