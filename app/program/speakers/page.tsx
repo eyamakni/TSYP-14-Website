@@ -32,6 +32,38 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
+    name: "Winnie YE",
+    country: "Canada",
+    position:
+      "Chair, IEEE Women in Engineering (WIE) Board of Governors, IEEE Photonics Society (PHO)",
+    photo: "/speakers/winnie-ey.jpeg",
+    website: "",
+  },
+  {
+    name: "Milos Manic",
+    country: "USA",
+    position:
+      "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
+    photo: "/speakers/milos.jpg",
+    website: "",
+  },
+  {
+    name: "Ilias Papachristos",
+    country: "Greece",
+    position:
+      "AWS Community Manager, Bridging Global Innovation & Local Ecosystems",
+    photo: "/speakers/ilias.jpg",
+    website: "",
+  },
+  {
+    name: "Arnaud Jean",
+    country: "France",
+    position:
+      "Senior Developer Advocate at AWS",
+    photo: "/speakers/arnaud.png",
+    website: "",
+  },
+  {
     name: "Riadh Boukhris ",
     country: "UAE",
     position:
@@ -59,8 +91,48 @@ const SPEAKERS: Speaker[] = [
     name: "Ryma Abassi",
     country: "Tunisia",
     position:
-      "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
+    "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
     photo: "/speakers/ryma-headshot - Ryma Abassi.jpeg",
+    website: "",
+  },
+  {
+    name: "Iraqi Ali",
+    country: "Egypt",
+    position:
+      "Technical Product Owner Industry & Innovation Lead at IEEE TEMS SYP",
+    photo: "/speakers/iraqi.jpeg",
+    website: "",
+  },
+  {
+    name: "Mehdi Zayet",
+    country: "Tunisia",
+    position:
+      "Robotics Engineer",
+    photo: "/speakers/Mehdi.png",
+    website: "",
+  },
+  {
+    name: "Amal Jlassi",
+    country: "Tunisia",
+    position:
+      "IEEE Women in Engineering (WIE) Tunisia Young Professional Representative and IEEE WIE Region 8 Chapter Liaison Officer",
+    photo: "/speakers/amal.jpeg",
+    website: "",
+  },
+  {
+    name: "Amira Ouerfelli",
+    country: "Tunisia",
+    position:
+      "IEEE SIGHT Global chair | IEEE HTB Member | Embedded systems Engineer",
+    photo: "/speakers/amira.png",
+    website: "",
+  },
+  {
+    name: "Wajih Ltaief",
+    country: "Tunisia",
+    position:
+      "IEEE Tunisia Section Cybersecurity Local Group Chair, IEEE Tunisia Section AI Local Group Chair, New Ways Holding Executive Manager",
+    photo: "/speakers/wajih.jpg",
     website: "",
   },
   {
@@ -79,21 +151,13 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Winnie YE",
-    country: "Canada",
-    position:
-      "Chair, IEEE Women in Engineering (WIE) Board of Governors, IEEE Photonics Society (PHO)",
-    photo: "/speakers/winnie-ey.jpeg",
-    website: "",
-  },
-  {
     name: "Raef Ben Jeddou",
     country: "Tunisia",
     position:
       "CEO & Cofounder of TrinovaQ Former Chair of IEEE ENISo Student Branch (2020/2021)",
-    photo: "/speakers/raef.jpg",
-    website: "",
-  },
+      photo: "/speakers/raef.jpg",
+      website: "",
+    },
   {
     name: "Hafedh Hichri",
     country: "Tunisia",
@@ -135,75 +199,11 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Iraqi Ali",
-    country: "Egypt",
-    position:
-      "Technical Product Owner Industry & Innovation Lead at IEEE TEMS SYP",
-    photo: "/speakers/iraqi.jpeg",
-    website: "",
-  },
-  {
-    name: "Milos Manic",
-    country: "USA",
-    position:
-      "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
-    photo: "/speakers/milos.jpg",
-    website: "",
-  },
-  {
-    name: "Ilias Papachristos",
-    country: "Greece",
-    position:
-      "AWS Community Manager, Bridging Global Innovation & Local Ecosystems",
-    photo: "/speakers/ilias.jpg",
-    website: "",
-  },
-  {
-    name: "Arnaud Jean",
-    country: "France",
-    position:
-      "Senior Developer Advocate at AWS",
-    photo: "/speakers/arnaud.png",
-    website: "",
-  },
-  {
-    name: "Mehdi Zayet",
-    country: "Tunisia",
-    position:
-      "Robotics Engineer",
-    photo: "/speakers/Mehdi.png",
-    website: "",
-  },
-  {
-    name: "Mohamed Aziz Chouaibi",
-    country: "Tunisia",
-    position:
-      "Edge AI Engineer",
-    photo: "/speakers/Shuaybi.jpeg",
-    website: "",
-  },
-  {
     name: "Ghalia Ben Jemia",
     country: "Tunisia",
     position:
-      "Senior Business Analyst",
+    "Senior Business Analyst",
     photo: "/speakers/ghalia.jpg",
-    website: "",
-  },
-  {
-    name: "Wajih Ltaief",
-    country: "Tunisia",
-    position:
-      "IEEE Tunisia Section Cybersecurity Local Group Chair, IEEE Tunisia Section AI Local Group Chair, New Ways Holding Executive Manager",
-    photo: "/speakers/wajih.jpg",
-    website: "",
-  },
-  {
-    name: "Amira Ouerfelli",
-    country: "Tunisia",
-    position:
-      "IEEE SIGHT Global chair | IEEE HTB Member | Embedded systems Engineer",
-    photo: "/speakers/amira.png",
     website: "",
   },
   {
@@ -214,18 +214,10 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Amal Jlassi",
-    country: "Tunisia",
-    position:
-      "IEEE Women in Engineering (WIE) Tunisia Young Professional Representative and IEEE WIE Region 8 Chapter Liaison Officer",
-    photo: "/speakers/amal.jpeg",
-    website: "",
-  },
-  {
     name: "Ala Chalghaf",
     country: "Tunisia",
     position:
-      "IES SAC Chair | IES SYP Congress Steering Committee Chair | Region 8 Subcommittee Chair on Student Units Coordination | Region 8 SAC Member",
+    "IES SAC Chair | IES SYP Congress Steering Committee Chair | Region 8 Subcommittee Chair on Student Units Coordination | Region 8 SAC Member",
     photo: "/speakers/ala.jpg",
     website: "",
   },
@@ -240,7 +232,7 @@ const SPEAKERS: Speaker[] = [
     name: "Houria El Ghoul",
     country: "Tunisia",
     position:
-      "Computer Science Instructor at ISET Kélibia, Digital Marketing Expert, and former Web Developer with 5 years of experience specializing in SEO and SEA.",
+    "Computer Science Instructor at ISET Kélibia, Digital Marketing Expert, and former Web Developer with 5 years of experience specializing in SEO and SEA.",
     photo: "/speakers/houria.jpeg",
     website: "",
   },
@@ -248,7 +240,7 @@ const SPEAKERS: Speaker[] = [
     name: "Khouloud Ghabi",
     country: "Tunisia",
     position:
-      "AWS Women's User Group Tunisia Leader, Software Engineering, PhD researcher in Medical AI, Lecturer in ISETKL",
+    "AWS Women's User Group Tunisia Leader, Software Engineering, PhD researcher in Medical AI, Lecturer in ISETKL",
     photo: "/speakers/khouloud.png",
     website: "",
   },
@@ -264,7 +256,7 @@ const SPEAKERS: Speaker[] = [
     name: "Mohamed Dridi",
     country: "Tunisia",
     position:
-      "Systems Administrator and Google Developer Group (GDG) Organizer",
+    "Systems Administrator and Google Developer Group (GDG) Organizer",
     photo: "/speakers/mohamedd.jpeg",
     website: "",
   },
@@ -272,7 +264,7 @@ const SPEAKERS: Speaker[] = [
     name: "Rakia Ben Sassi",
     country: "Tunisia",
     position:
-      "Senior Full-Stack Software Engineer, a Google Developer Expert, Tech and AI Instructor.",
+    "Senior Full-Stack Software Engineer, a Google Developer Expert, Tech and AI Instructor.",
     photo: "/speakers/rakia.jpeg",
     website: "",
   },
@@ -282,13 +274,13 @@ const SPEAKERS: Speaker[] = [
     position: "Professor at IT Business School, PhD Student at ENSI",
     photo: "/speakers/rim.jpeg",
     website: "",
-
+    
   },
   {
     name: "Sameh Horri",
     country: "Tunisia",
     position:
-      "Lecturer at the Higher Institute of Technological Studies of Kelibia (ISETKL), Master's Degree in Networks and New Technologies for the Internet of Things",
+    "Lecturer at the Higher Institute of Technological Studies of Kelibia (ISETKL), Master's Degree in Networks and New Technologies for the Internet of Things",
     photo: "/speakers/sameh.jpeg",
     website: "",
   },
@@ -296,7 +288,7 @@ const SPEAKERS: Speaker[] = [
     name: "Abderrahmen Brinis",
     country: "Tunisia",
     position:
-      "Software Architect, Founder/CEO of BRIMIND",
+    "Software Architect, Founder/CEO of BRIMIND",
     photo: "/speakers/abr.jpeg",
     website: "",
   },
@@ -304,7 +296,7 @@ const SPEAKERS: Speaker[] = [
     name: "Sahar Youssef",
     country: "Tunisia",
     position:
-      "AI Engineer, AI Consultant",
+    "AI Engineer, AI Consultant",
     photo: "/speakers/AIV05090 - Sahar Youssef.jpg",
     website: "",
   },
@@ -312,7 +304,7 @@ const SPEAKERS: Speaker[] = [
     name: "Seif El Hajjem",
     country: "Tunisia",
     position:
-      "IEEE YP Industry & Career Subcommittee Chair, Project Manager at WYNSYS",
+    "IEEE YP Industry & Career Subcommittee Chair, Project Manager at WYNSYS",
     photo: "/speakers/shooting - Seif Elhajjem.jpg",
     website: "",
   },
@@ -320,7 +312,7 @@ const SPEAKERS: Speaker[] = [
     name: "Tawfik Sallemi",
     country: "Tunisia",
     position:
-      "Implementation Consultant at ADP, Student Publicity Coordinator - IEEE R8 SAC, Educational Activities Coordinator - IEEE Tunisia Section",
+    "Implementation Consultant at ADP, Student Publicity Coordinator - IEEE R8 SAC, Educational Activities Coordinator - IEEE Tunisia Section",
     photo: "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.png",
     website: "",
   },
@@ -328,7 +320,7 @@ const SPEAKERS: Speaker[] = [
     name: "Ahmed Rekik",
     country: "Tunisia",
     position:
-      "Automotive Software Systems Engineer, Communication Officer in the Activities Facilitation Task Force within the TAC - IEEE Tunisia Section",
+    "Automotive Software Systems Engineer, Communication Officer in the Activities Facilitation Task Force within the TAC - IEEE Tunisia Section",
     photo: "/speakers/2024_12_20_13_08_IMG_4710 (2) - Ahmed Rekik.jpg",
     website: "",
   },
@@ -336,8 +328,16 @@ const SPEAKERS: Speaker[] = [
     name: "Khalil Masmoudi",
     country: "Tunisia",
     position:
-      "AI Engineer & co-lead, Olivesoft, Vice Chair - IEEE YP Tunisia AG, Projects Coordinator - IEEE Tunisia Section SAC",
+    "AI Engineer & co-lead, Olivesoft, Vice Chair - IEEE YP Tunisia AG, Projects Coordinator - IEEE Tunisia Section SAC",
     photo: "/speakers/Khalil_masmoudi_Photo_id - Khalil Masmoudi.jpg",
+    website: "",
+  },
+  {
+    name: "Mohamed Aziz Chouaibi",
+    country: "Tunisia",
+    position:
+      "Edge AI Engineer",
+    photo: "/speakers/Shuaybi.jpeg",
     website: "",
   },
 ];
