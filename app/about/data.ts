@@ -76,6 +76,13 @@ export const executiveCommittee = [
     position: "Ceremonies Manager",
     email: "firasarfaoui2003@ieee.org",
     photo: "/team/firas.jpg"
+  },
+  {
+    name: "Ghayth Abidli",
+    phone: "50558445",
+    position: "Sessions Manager",
+    email: "ghaythff0@gmail.com",
+    photo: "/team/ghayth.jpeg"
   }
 ];
 
