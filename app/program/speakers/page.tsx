@@ -332,6 +332,14 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/2024_12_20_13_08_IMG_4710 (2) - Ahmed Rekik.jpg",
     website: "",
   },
+  {
+    name: "Khalil Masmoudi",
+    country: "Tunisia",
+    position:
+      "AI Engineer & co-lead, Olivesoft, Vice Chair - IEEE YP Tunisia AG, Projects Coordinator - IEEE Tunisia Section SAC",
+    photo: "/speakers/Khalil_masmoudi_Photo_id - Khalil Masmoudi.jpg",
+    website: "",
+  },
 ];
 
 const SPEAKERS_COUNT = SPEAKERS.length;
