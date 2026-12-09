@@ -223,6 +223,7 @@ const SLOT_1: Session[] = [
 
 const SLOT_2: Session[] = [
   { title: "Architects of the Noosphere Forum (2/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+  { title: "KTM Mini Contest", room: "Cesar 1", tag: "Challenge" },
   {
     title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
     room: "Cesar 4",
