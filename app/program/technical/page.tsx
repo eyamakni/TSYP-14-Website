@@ -386,11 +386,6 @@ export default function TechnicalProgramPage() {
 
         <section className={styles.programSection}>
           <div className={styles.programContainer}>
-            <p className={styles.programNotice}>
-              <strong>Program is subject to change.</strong> The final version of
-              the program will be available on <strong>10 December 2026</strong>.
-            </p>
-
             <div className={styles.dayTabs} role="group" aria-label="Choose a day">
               {PROGRAM_DAYS.map((d) => (
                 <button
