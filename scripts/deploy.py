@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy the static export (out/) to the FTP server.
+"""Deploy the static export (out/) to the FTP server, with no downtime.
 
 Credentials come from .env (git-ignored, never commit it):
     FTP_PROTOCOL=ftps   # ftps (explicit TLS) or ftp
@@ -9,14 +9,24 @@ Credentials come from .env (git-ignored, never commit it):
     FTP_PASS=...
     FTP_DIR=/path/the/site/is/served/from
 
-Other projects may share the server, so this script only ever deletes what
+How it deploys (the live site stays up the whole time):
+  1. New build assets (_next/static/...) are uploaded next to the old ones.
+     Their names contain a content hash, so a name already on the server
+     means the same content: those are skipped. Other files (images...)
+     whose size matches the server's copy are skipped too.
+  2. Every other file is uploaded under a temporary name, then renamed over
+     the live file, so a visitor gets the old or the new version, never a
+     half-written one. Pages (.html/.txt) go last, once their assets exist.
+  3. Files left over from the previous build are deleted at the end.
+
+Other projects may share the server, so this script only ever touches what
 this site itself produces: the top-level entries of out/ (e.g. _next/,
-index.html, program/). Anything else in FTP_DIR is left untouched.
+index.html, program/). Anything else in FTP_DIR is left alone.
 
 Usage:
     python scripts/deploy.py --list [PATH]   # read-only: list a remote folder
-    python scripts/deploy.py --dry-run       # show what would be deleted/uploaded
-    python scripts/deploy.py                 # clear this site's files, then upload
+    python scripts/deploy.py --dry-run       # show what would change
+    python scripts/deploy.py                 # deploy
 Options:
     --out DIR   folder to upload (default: out)
 """
@@ -130,51 +140,120 @@ class Conn:
             self.ftp.close()
 
 
-def remove_tree(conn: Conn, path: str, directory: bool) -> int:
-    """Delete a remote file or folder (recursively). Returns files deleted.
+# Content-hashed build assets: the same name always means the same content
+HASHED = "_next/static/"
 
-    Safe to re-run: anything already gone is skipped.
-    """
-    if not directory:
+
+def sized_entries(ftp: ftplib.FTP, path: str) -> list[tuple[str, bool, int | None]]:
+    """(name, is_dir, size) for each entry; size is None if the server won't say."""
+    here = ftp.pwd()
+    ftp.cwd(path)
+    try:
         try:
-            conn.run(lambda f: f.delete(path))
+            return [
+                (name, facts.get("type") == "dir", int(facts["size"]) if "size" in facts else None)
+                for name, facts in ftp.mlsd("", facts=["type", "size"])
+                if facts.get("type") in ("dir", "file")
+            ]
         except ftplib.error_perm:
-            pass  # already deleted
-        return 1
-    try:
-        children = conn.run(lambda f: entries(f, path))
-    except ftplib.error_perm:
-        return 0  # folder already gone
-    count = 0
-    for name, sub_is_dir in children:
-        count += remove_tree(conn, f"{path}/{name}", sub_is_dir)
-    try:
-        conn.run(lambda f: f.rmd(path))
-    except ftplib.error_perm:
-        pass
-    return count
+            return [(name, d, None) for name, d in entries(ftp, path)]
+    finally:
+        ftp.cwd(here)
 
 
-def upload_tree(conn: Conn, local: Path, remote: str, count: int = 0) -> int:
-    for item in sorted(local.iterdir()):
-        target = f"{remote}/{item.name}"
-        if item.is_dir():
-            def mkdir(f, target=target):
-                try:
-                    f.mkd(target)
-                except ftplib.error_perm:
-                    pass  # already exists
-            conn.run(mkdir)
-            count = upload_tree(conn, item, target, count)
-        else:
-            def store(f, item=item, target=target):
-                with item.open("rb") as fh:
-                    f.storbinary(f"STOR {target}", fh)
-            conn.run(store)
-            count += 1
-            if count % 25 == 0:
-                print(f"  uploaded {count} files…", flush=True)
-    return count
+def walk_remote(conn: Conn, root: str, names: set[str]) -> tuple[dict[str, int | None], set[str]]:
+    """Files (with sizes) and folders, relative to root, under the given top-level names."""
+    files: dict[str, int | None] = {}
+    dirs: set[str] = set()
+    top = {name: (d, size) for name, d, size in conn.run(lambda f: sized_entries(f, root))}
+    stack = [(name, *top[name]) for name in names if name in top]
+    while stack:
+        rel, directory, size = stack.pop()
+        if not directory:
+            files[rel] = size
+            continue
+        dirs.add(rel)
+        for name, sub_dir, sub_size in conn.run(lambda f, p=f"{root}/{rel}": sized_entries(f, p)):
+            stack.append((f"{rel}/{name}", sub_dir, sub_size))
+    return files, dirs
+
+
+def walk_local(out: Path) -> tuple[list[str], set[str]]:
+    files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
+    dirs = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_dir()}
+    return files, dirs
+
+
+def exists(ftp: ftplib.FTP, path: str) -> bool:
+    try:
+        ftp.size(path)
+        return True
+    except ftplib.error_perm:
+        return False
+
+
+def put(conn: Conn, local: Path, target: str) -> None:
+    def store(f: ftplib.FTP) -> None:
+        with local.open("rb") as fh:
+            f.storbinary(f"STOR {target}", fh)
+
+    conn.run(store)
+
+
+def swap_in(conn: Conn, local: Path, target: str) -> None:
+    """Upload under a temporary name, then rename it over the live file."""
+    folder, name = target.rsplit("/", 1)
+    tmp = f"{folder}/.{name}.deploying"
+    put(conn, local, tmp)
+
+    def rename(f: ftplib.FTP) -> None:
+        try:
+            f.rename(tmp, target)
+            return
+        except ftplib.error_perm:
+            pass
+        # A retry after a dropped reply: the rename already happened
+        if not exists(f, tmp):
+            return
+        # This server won't rename over an existing file: replace it instead
+        try:
+            f.delete(target)
+        except ftplib.error_perm:
+            pass
+        f.rename(tmp, target)
+
+    conn.run(rename)
+
+
+def make_dirs(conn: Conn, root: str, local_dirs: set[str], remote_dirs: set[str]) -> None:
+    for rel in sorted(local_dirs - remote_dirs, key=lambda p: p.count("/")):
+
+        def mkdir(f: ftplib.FTP, path: str = f"{root}/{rel}") -> None:
+            try:
+                f.mkd(path)
+            except ftplib.error_perm:
+                pass  # already exists
+
+        conn.run(mkdir)
+
+
+def remove_stale(conn: Conn, root: str, files: list[str], dirs: list[str]) -> None:
+    for rel in files:
+        try:
+            conn.run(lambda f, p=f"{root}/{rel}": f.delete(p))
+        except ftplib.error_perm:
+            pass  # already gone
+    # Deepest folders first, so each is empty when removed
+    for rel in sorted(dirs, key=lambda p: p.count("/"), reverse=True):
+        try:
+            conn.run(lambda f, p=f"{root}/{rel}": f.rmd(p))
+        except ftplib.error_perm:
+            pass  # not empty (something else in it) or already gone
+
+
+def progress(done: int, total: int, label: str) -> None:
+    if done % 25 == 0 or done == total:
+        print(f"  {label} {done}/{total}", flush=True)
 
 
 def main() -> None:
@@ -196,8 +275,8 @@ def main() -> None:
                 print(f"  {'[dir] ' if d else '      '}{name}")
             return
 
-        remote_dir = env.get("FTP_DIR", "").rstrip("/")
-        if not remote_dir:
+        root = env.get("FTP_DIR", "").rstrip("/")
+        if not root:
             sys.exit("Set FTP_DIR in .env first.")
 
         out = Path(args.out)
@@ -205,26 +284,64 @@ def main() -> None:
             sys.exit(f"{out} has no index.html. Run the build first.")
 
         ours = {p.name for p in out.iterdir()}
-        remote = dict(conn.run(lambda f: entries(f, remote_dir)))
-        to_delete = sorted(n for n in remote if n in ours)
-        others = sorted(n for n in remote if n not in ours)
+        others = sorted(n for n, _ in conn.run(lambda f: entries(f, root)) if n not in ours)
 
-        print(f"\nRemote folder: {remote_dir}")
-        print("Will delete (this site's files):", ", ".join(to_delete) or "nothing")
-        print("Will NOT touch:", ", ".join(others) or "nothing")
-        print(f"Will upload: {sum(1 for p in out.rglob('*') if p.is_file())} files from {out}")
+        print("Reading what is on the server…", flush=True)
+        remote_files, remote_dirs = walk_remote(conn, root, ours)
+        local_files, local_dirs = walk_local(out)
+
+        def is_page(rel: str) -> bool:
+            return rel.endswith((".html", ".txt"))
+
+        def same_size(rel: str) -> bool:
+            return remote_files.get(rel) == (out / rel).stat().st_size
+
+        new_assets = [p for p in local_files if p.startswith(HASHED) and p not in remote_files]
+        # Hashed assets already there are identical; other files (images...)
+        # with the same size are taken as unchanged. Pages are always replaced.
+        unchanged = [
+            p
+            for p in local_files
+            if (p.startswith(HASHED) and p in remote_files)
+            or (not p.startswith(HASHED) and not is_page(p) and same_size(p))
+        ]
+        skip = set(unchanged)
+        # Pages last, so they only go live once everything they load is there
+        swaps = sorted(
+            (p for p in local_files if not p.startswith(HASHED) and p not in skip),
+            key=lambda p: (is_page(p), p),
+        )
+        stale_files = sorted(set(remote_files) - set(local_files))
+        stale_dirs = sorted(remote_dirs - local_dirs)
+
+        print(f"\nRemote folder: {root}")
+        print(f"New build assets to upload:  {len(new_assets)}")
+        print(f"Unchanged files (skipped):   {len(unchanged)}")
+        print(f"Files to replace in place:   {len(swaps)}")
+        print(f"Old files to delete after:   {len(stale_files)} (+{len(stale_dirs)} empty folders)")
+        print("Never touched:", ", ".join(others) or "nothing")
 
         if args.dry_run:
+            for rel in stale_files[:15]:
+                print(f"  would delete {rel}")
+            if len(stale_files) > 15:
+                print(f"  … and {len(stale_files) - 15} more")
             print("\nDry run: nothing changed.")
             return
 
-        deleted = 0
-        for name in to_delete:
-            deleted += remove_tree(conn, f"{remote_dir}/{name}", remote[name])
-        print(f"\nDeleted {deleted} old files.")
+        make_dirs(conn, root, local_dirs, remote_dirs)
 
-        uploaded = upload_tree(conn, out, remote_dir)
-        print(f"Uploaded {uploaded} files. Done.")
+        for i, rel in enumerate(new_assets, 1):
+            put(conn, out / rel, f"{root}/{rel}")
+            progress(i, len(new_assets), "new assets")
+
+        for i, rel in enumerate(swaps, 1):
+            swap_in(conn, out / rel, f"{root}/{rel}")
+            progress(i, len(swaps), "replaced")
+
+        print("New version is live. Removing old files…", flush=True)
+        remove_stale(conn, root, stale_files, stale_dirs)
+        print(f"Done: {len(new_assets)} new, {len(swaps)} replaced, {len(stale_files)} old files removed.")
     finally:
         conn.close()
 
