@@ -157,7 +157,12 @@ const SLOT_1: Session[] = [
     speaker: "Faten Ayari & Ahlem Amdouni",
     tag: "Talk",
   },
-  { title: "CS Symposium (1/2)", room: "Neptune", tag: "Talk" },
+  { 
+    title: "Beyond Membership: Your IEEE CS Journey", 
+    room: "Neptune",
+    speaker:"Mohamed Mahdi Bradai", 
+    tag: "Talk" 
+  },
   {
     title: "Labo Médis : Processus Innovateur (1/2)",
     room: "Jupiter",
@@ -243,7 +248,12 @@ const SLOT_2: Session[] = [
     tag: "Workshop",
   },
   { title: "Inside IEEE Tunisia TAC", room: "Cesar Amphitheater", speaker: "Mohamed Ali Zormati", tag: "Talk" },
-  { title: "CS Symposium (2/2)", room: "Neptune", tag: "Talk" },
+  { 
+    title: "The Pitch Lab", 
+    room: "Neptune",
+    speaker:"CS SYP Symposium Committee", 
+    tag: "Talk" 
+  },
   {
     title: "IES Session",
     room: "Palmier",
@@ -402,6 +412,12 @@ const SLOT_3: Session[] = [
 
 const SLOT_4: Session[] = [
   { title: "Architects of the Noosphere Forum (4/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+  {
+    title: "Innovation and Insurance",
+    room: "Cesar 6",
+    speaker: "Helmi Jebali",
+    tag: "Roundtable",
+  },
   {
     title: "IEEE IAS Leadership & Career Roundtable",
     room: "Cesar 8",

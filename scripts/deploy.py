@@ -117,21 +117,27 @@ class Conn:
         self.env = env
         self.ftp = connect(env)
 
-    def run(self, fn, attempts: int = 6):
+    def run(self, fn, attempts: int = 8):
         for attempt in range(1, attempts + 1):
             try:
                 return fn(self.ftp)
             except (OSError, EOFError, ftplib.error_temp, ftplib.error_reply) as exc:
                 if attempt == attempts:
                     raise
-                wait = 2 * attempt
+                # Back off more each time: a busy server needs a moment (up to ~2.5 min in total)
+                wait = min(5 * attempt, 30)
                 print(f"  connection dropped ({exc.__class__.__name__}); retrying in {wait}s…", flush=True)
                 time.sleep(wait)
                 try:
                     self.ftp.close()
                 except Exception:
                     pass
-                self.ftp = connect(self.env)
+                try:
+                    self.ftp = connect(self.env)
+                except (OSError, EOFError, ftplib.error_temp, ftplib.error_reply):
+                    if attempt == attempts - 1:
+                        raise
+                    # Couldn't reconnect yet: the next attempt will try again
 
     def close(self) -> None:
         try:
