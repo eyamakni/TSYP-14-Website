@@ -401,7 +401,7 @@ const SLOT_3: Session[] = [
   {
     title: "Counselor and Students Leader Forum (IEEE SAC TN)",
     room: "Oliver",
-    speaker: "Ahmed Aouididi",
+    speaker: "IEEE Tunisia Student Activities Committee",
     tag: "Forum",
   },
   { title: "IAS Challenge", room: "Cesar 2", tag: "Challenge" },

@@ -140,19 +140,19 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Prof. Ryma Abassi",
-    country: "Tunisia",
-    position:
-    "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
-    photo: "/speakers/ryma-headshot - Ryma Abassi.jpeg",
-    website: "",
-  },
-  {
     name: "Iraqi Ali",
     country: "Egypt",
     position:
       "Technical Product Owner Industry & Innovation Lead at IEEE TEMS SYP",
     photo: "/speakers/iraqi.jpeg",
+    website: "",
+  },
+  {
+    name: "Prof. Ryma Abassi",
+    country: "Tunisia",
+    position:
+    "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
+    photo: "/speakers/ryma-headshot - Ryma Abassi.jpeg",
     website: "",
   },
   {

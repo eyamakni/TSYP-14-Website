@@ -6,7 +6,7 @@ import type { Sponsor } from "./data";
 /*
  * Sponsors on a podium: the first in the list stands in the middle, the
  * rest fan out to the sides, alternating left and right. Step height comes
- * from the sponsor's level. Logo and name are always visible.
+ * from the sponsor's level. Logos (one or more) and name are always visible.
  */
 
 const LEVEL_CLASS: Record<Sponsor["level"], string> = {
@@ -39,14 +39,21 @@ export default function SponsorPodium({ sponsors }: { sponsors: Sponsor[] }) {
         const content = (
           <>
             <span
-              className={styles.logo}
-              style={{ "--logo-scale": sponsor.logoScale ?? 1 } as CSSProperties}
+              className={`${styles.logo} ${sponsor.logos.length > 1 ? styles.logoStack : ""}`}
             >
-              {sponsor.logo ? (
-                <Image src={sponsor.logo} alt="" fill sizes="260px" unoptimized />
-              ) : (
-                <span className={styles.wordmark}>{sponsor.name}</span>
-              )}
+              {sponsor.logos.map((logo) => (
+                <span
+                  key={logo.name}
+                  className={styles.logoItem}
+                  style={{ "--logo-scale": logo.scale ?? 1 } as CSSProperties}
+                >
+                  {logo.src ? (
+                    <Image src={logo.src} alt="" fill sizes="260px" unoptimized />
+                  ) : (
+                    <span className={styles.wordmark}>{logo.name}</span>
+                  )}
+                </span>
+              ))}
             </span>
             <span className={styles.step}>
               <span className={styles.name}>{sponsor.name}</span>
@@ -66,7 +73,7 @@ export default function SponsorPodium({ sponsors }: { sponsors: Sponsor[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.inner}
-                aria-label={`${sponsor.name} (opens their website)`}
+                aria-label={`${sponsor.logos.map((l) => l.name).join(" and ")} (opens their website)`}
               >
                 {content}
               </a>

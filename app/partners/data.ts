@@ -95,17 +95,25 @@ export const IEEE_PARTNERS: Organization[] = [
 
 /* ---------- Sponsors (partners outside IEEE) ---------- */
 
+export type SponsorLogo = {
+  /**
+   * File in /public/partners/sponsors/, shown in its own colours (pick a version
+   * made for dark backgrounds). Without one, `name` is shown in its place.
+   */
+  src?: string;
+  /** What the logo is (used for screen readers and as the text fallback). */
+  name: string;
+  /** Resize a logo to balance it with the others: 0.75 = 75%, 1.35 = 135%. */
+  scale?: number;
+};
+
 export type Sponsor = {
+  /** Shown on the podium step. */
   name: string;
   /** Podium level: 1 = top (tallest steps, centre), 2 = next, 3 = outer steps. */
   level: 1 | 2 | 3;
-  /**
-   * File in /public/partners/sponsors/, shown in its own colours (pick a version
-   * made for dark backgrounds). Without one, the name is shown instead.
-   */
-  logo?: string;
-  /** Shrink a logo that looks heavier than the others (e.g. a solid square): 0.6 = 60%. */
-  logoScale?: number;
+  /** One or more logos, shown side by side above the name. */
+  logos: SponsorLogo[];
   website?: string;
   /** The sponsor's description for this page (part of their package). */
   description?: string;
@@ -117,23 +125,46 @@ export type Sponsor = {
  * published with the website.
  */
 export const SPONSORS: Sponsor[] = [
-  { name: "IIT", level: 1, logo: "/partners/sponsors/naulogo-white.png", website: "https://iit.tn/" },
+  {
+    name: "IIT",
+    level: 1,
+    logos: [{ src: "/partners/sponsors/naulogo-white.png", name: "IIT, North American Private University" }],
+    website: "https://iit.tn/",
+  },
   {
     name: "Orange",
     level: 1,
-    logo: "/partners/sponsors/orange.svg",
-    logoScale: 0.62,
+    // Orange Digital Center lockup (Orange square + name), text made white for the dark page
+    logos: [{ src: "/partners/sponsors/orange-digital-center.png", name: "Orange Digital Center" }],
     website: "https://www.orange.tn/",
   },
-  { name: "Assurance MAE", level: 2, logo: "/partners/sponsors/mae.png", website: "https://www.mae.tn/" },
-  { name: "KIA", level: 2, logo: "/partners/sponsors/kia.svg", website: "https://www.kia.tn/" },
   {
-    name: "Laboratoires Medis",
+    name: "Assurance MAE",
+    level: 2,
+    logos: [{ src: "/partners/sponsors/mae.png", name: "Assurance MAE" }],
+    website: "https://www.mae.tn/",
+  },
+  {
+    name: "KIA",
+    level: 2,
+    logos: [{ src: "/partners/sponsors/kia.svg", name: "KIA" }],
+    website: "https://www.kia.tn/",
+  },
+  {
+    name: "Medis",
     level: 3,
-    logo: "/partners/sponsors/medis.png",
+    logos: [
+      { src: "/partners/sponsors/medis.png", name: "Laboratoires Medis", scale: 1.35 },
+      { src: "/partners/sponsors/neapolis.png", name: "Neapolis Pharma", scale: 0.75 },
+    ],
     website: "https://www.medis.com.tn/",
   },
-  { name: "GOMYCODE", level: 3, logo: "/partners/sponsors/gomycode.svg", website: "https://gomycode.com/" },
+  {
+    name: "GOMYCODE",
+    level: 3,
+    logos: [{ src: "/partners/sponsors/gomycode.svg", name: "GOMYCODE" }],
+    website: "https://gomycode.com/",
+  },
 
   // Still in progress, add them back once confirmed:
   // { name: "EY", level: ? },
