@@ -413,7 +413,7 @@ const SLOT_3: Session[] = [
 const SLOT_4: Session[] = [
   { title: "Architects of the Noosphere Forum (4/4)", room: "Hannibal Congress Room", tag: "AOTN" },
   {
-    title: "Innovation and Insurance",
+    title: "Insurance Unlocked: Innovation, Agentic Al & Emerging Opportunities",
     room: "Cesar 6",
     speaker: "Helmi Jebali",
     tag: "Roundtable",

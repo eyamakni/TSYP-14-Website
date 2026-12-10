@@ -136,6 +136,22 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
+    name: "Prof. Maha Charfeddine",
+    country: "Tunisia",
+    position:
+    "IEEE SPS Tunisia Chapter Chair",
+    photo: "/speakers/Maha PRO - Maha Charfeddine.jpg",
+    website: "",
+  },
+    {
+    name: "Prof. Boudour Ammar",
+    country: "Tunisia",
+    position:
+    "Senior member and Chair of IEEE CIS Tunisia Chapter",
+    photo: "/speakers/PHOTO Boudour 2026 - Boudour AMMAR.jpeg",
+    website: "",
+  },
+  {
     name: "Amira Ouerfelli",
     country: "Tunisia",
     position:
@@ -338,6 +354,14 @@ const SPEAKERS: Speaker[] = [
     position:
     "AI Engineer & co-lead, Olivesoft, Vice Chair - IEEE YP Tunisia AG, Projects Coordinator - IEEE Tunisia Section SAC",
     photo: "/speakers/Khalil_masmoudi_Photo_id - Khalil Masmoudi.jpg",
+    website: "",
+  },
+  {
+    name: "Mohamed Mahdi Bradai",
+    country: "Tunisia",
+    position:
+    "CS SYP SYMPOSIUM Lead - TSYP 13 Chair",
+    photo: "/speakers/Mahdi Bradai.jpeg",
     website: "",
   },
   {
