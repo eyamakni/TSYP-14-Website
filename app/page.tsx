@@ -5,7 +5,6 @@ import ThemeSection from "@/components/home/ThemeSection";
 import WhoWeAreSection from "@/components/home/WhoWeAreSection";
 import MemoriesSection from "@/components/home/MemoriesSection";
 import EditionsSection from "@/components/home/EditionsSection";
-import PartnersSection from "@/components/home/PartnersSection";
 import HostsSection from "@/components/home/HostsSection";
 export default function Home() {
   return (
@@ -16,7 +15,6 @@ export default function Home() {
         <AboutSection />
         <HostsSection />
         <WhoWeAreSection />
-        <PartnersSection />
         <ThemeSection />
         <EditionsSection />
         <MemoriesSection />

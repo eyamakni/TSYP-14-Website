@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
-const LINKS = ["Home", "The Noosphere", "AOTN", "Program", "Venue", "About Us"];
+const LINKS = ["Home", "The Noosphere", "AOTN", "Program", "Venue", "Partners", "About Us"];
 
 const LINK_HREFS: Record<string, string> = {
   Home: "/",
@@ -12,6 +12,7 @@ const LINK_HREFS: Record<string, string> = {
   "AOTN": "/program/aotn",
   Program: "/program/technical",
   Venue: "/venue/congress-venue",
+  Partners: "/partners",
   "About Us": "/about",
 };
 
