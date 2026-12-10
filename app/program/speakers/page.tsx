@@ -4,6 +4,50 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import styles from "./speakers.module.css";
+import { PHOTO_CROPS } from "./photoCrops";
+
+/*
+ * Face-centred framing from scripts/speaker-crops.py: every face gets the
+ * same size and position in the square frame. Photos without an entry keep the
+ * default cover framing.
+ */
+function SpeakerPhoto({ photo, alt }: { photo: string; alt: string }) {
+  const crop = PHOTO_CROPS[photo];
+
+  if (!crop) {
+    return (
+      <Image
+        src={photo}
+        alt={alt}
+        fill
+        sizes="(max-width: 768px) 100vw, 360px"
+        className={styles.speakerPhoto}
+        unoptimized
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={photo}
+      alt={alt}
+      // Nominal size only: the real box comes from the crop below
+      width={1200}
+      height={900}
+      sizes="(max-width: 768px) 100vw, 360px"
+      className={styles.speakerPhoto}
+      style={{
+        position: "absolute",
+        left: `${crop.left}%`,
+        top: `${crop.top}%`,
+        width: `${crop.width}%`,
+        height: `${crop.height}%`,
+        maxWidth: "none",
+      }}
+      unoptimized
+    />
+  );
+}
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
@@ -219,7 +263,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "Vice Chairwoman of IEEE Entrepreneurship Tunisia LG COO & Cofounder of TrinovaQ",
-    photo: "/speakers/hela.png",
+    photo: "/speakers/hela.jpg",
     website: "",
   },
   {
@@ -239,9 +283,16 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
+    name: "Helmi jebali",
+    country: "Tunisia",
+    position: "Head of Innovation, Research and Foresight Department at MAE Assurances",
+    photo: "/speakers/IMG-20261118-WA0004 - Helmi Jebali.jpg",
+    website: "",
+  },
+  {
     name: "Dr. Salim Ouertani",
     country: "Tunisia",
-    position: "Business Innovation Manager",
+    position: "Business Innovation Manager at Labo Médis",
     photo: "/speakers/salim.jpeg",
     website: "",
   },
@@ -499,14 +550,7 @@ function SpeakerCard({
       <div className={styles.cardGlow} />
 
       <div className={styles.photoFrame}>
-        <Image
-          src={speaker.photo}
-          alt={`${speaker.name} photo`}
-          fill
-          sizes="(max-width: 768px) 100vw, 360px"
-          className={styles.speakerPhoto}
-          unoptimized
-        />
+        <SpeakerPhoto photo={speaker.photo} alt={`${speaker.name} photo`} />
 
         <div className={styles.photoOverlay} />
       </div>

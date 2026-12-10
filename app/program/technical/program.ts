@@ -255,7 +255,7 @@ const SLOT_2: Session[] = [
     tag: "Talk" 
   },
   {
-    title: "IES Session",
+    title: "Ethical principles to Responsible Practice",
     room: "Palmier",
     speaker: "Khaoula Ben Ali",
     tag: "Workshop",

@@ -273,7 +273,8 @@
 .photoFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  /* Square: fits portrait and square headshots (see scripts/speaker-crops.py) */
+  aspect-ratio: 1;
   border-radius: 20px;
   overflow: hidden;
   margin-bottom: 24px;

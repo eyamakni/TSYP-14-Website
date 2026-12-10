@@ -113,9 +113,19 @@ def is_dir(ftp: ftplib.FTP, path: str) -> bool:
 class Conn:
     """FTP connection that reconnects and retries when the server drops it."""
 
-    def __init__(self, env: dict[str, str]):
+    def __init__(self, env: dict[str, str], attempts: int = 8):
         self.env = env
-        self.ftp = connect(env)
+        # The first connection gets the same patience as the later ones
+        for attempt in range(1, attempts + 1):
+            try:
+                self.ftp = connect(env)
+                return
+            except (OSError, EOFError, ftplib.error_temp, ftplib.error_reply) as exc:
+                if attempt == attempts:
+                    raise
+                wait = min(5 * attempt, 30)
+                print(f"  could not connect ({exc.__class__.__name__}); retrying in {wait}s…", flush=True)
+                time.sleep(wait)
 
     def run(self, fn, attempts: int = 8):
         for attempt in range(1, attempts + 1):

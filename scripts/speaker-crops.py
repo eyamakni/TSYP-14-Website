@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Frame every speaker photo the same way: face centred, same size, same height.
+
+Finds the face in each photo used on the speakers page and computes how to
+place the photo inside the card's square frame so every face ends up the same
+size and in the same spot. The photos themselves are not modified; the result
+goes to app/program/speakers/photoCrops.ts, which the page reads.
+
+Re-run after adding or replacing speaker photos:
+    pip install opencv-python-headless numpy
+    python scripts/speaker-crops.py
+The face model (YuNet, ~230 KB) is downloaded once next to this script's
+cache folder if it is missing. Photos where no face is found keep the
+default framing.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = ROOT / "app/program/speakers/page.tsx"
+OUT = ROOT / "app/program/speakers/photoCrops.ts"
+PUBLIC = ROOT / "public"
+MODEL = Path(__file__).resolve().parent / ".cache" / "face_detection_yunet_2023mar.onnx"
+MODEL_URL = (
+    "https://github.com/opencv/opencv_zoo/raw/main/models/"
+    "face_detection_yunet/face_detection_yunet_2023mar.onnx"
+)
+
+FRAME_ASPECT = 1      # card photo frame, width / height (see .photoFrame)
+FACE_HEIGHT = 0.42    # face box height, as a share of the frame height
+FACE_CENTER_Y = 0.42  # where the face centre sits, from the top of the frame
+MAX_FACE_HEIGHT = 0.56  # extra zoom allowed to get a face to that exact spot
+
+
+def load_model() -> cv2.FaceDetectorYN:
+    if not MODEL.exists():
+        MODEL.parent.mkdir(parents=True, exist_ok=True)
+        print(f"Downloading face model to {MODEL} …")
+        urllib.request.urlretrieve(MODEL_URL, MODEL)
+    return cv2.FaceDetectorYN.create(str(MODEL), "", (320, 320), 0.6, 0.3, 5000)
+
+
+def read_image(path: Path) -> np.ndarray | None:
+    # imdecode copes with spaces and accents in Windows paths
+    data = np.fromfile(str(path), dtype=np.uint8)
+    return cv2.imdecode(data, cv2.IMREAD_COLOR)
+
+
+def find_face(detector: cv2.FaceDetectorYN, img: np.ndarray) -> tuple[float, float, float, float] | None:
+    """Most confident face as (x, y, w, h) in original image pixels.
+
+    Most confident, not largest: busy backgrounds (stage lights...) can
+    produce a big false detection with a lower score.
+    """
+    h, w = img.shape[:2]
+    scale = min(1.0, 1200 / max(w, h))
+    small = cv2.resize(img, (round(w * scale), round(h * scale))) if scale < 1 else img
+    detector.setInputSize((small.shape[1], small.shape[0]))
+    _, faces = detector.detect(small)
+    if faces is None or len(faces) == 0:
+        return None
+    x, y, fw, fh = max(faces, key=lambda f: f[-1])[:4]
+    return float(x) / scale, float(y) / scale, float(fw) / scale, float(fh) / scale
+
+
+def crop_for(img_w: int, img_h: int, face: tuple[float, float, float, float]) -> dict[str, float]:
+    """Where to draw the image in the frame (percentages of the frame).
+
+    Aims for the same face size and position everywhere, but never zooms out
+    so far that the photo stops covering the frame: very tightly cropped
+    photos keep a somewhat larger face.
+    """
+    fx, fy, fw, fh = face
+    cx, cy = fx + fw / 2, fy + fh / 2
+    # Frame height = 1 unit, width = FRAME_ASPECT units
+    s = max(FACE_HEIGHT / fh, FRAME_ASPECT / img_w, 1 / img_h)
+    # Zoom in a little more if that is what it takes to put the face exactly
+    # in place (a face near the photo's edge), up to MAX_FACE_HEIGHT
+    centred = max(
+        FRAME_ASPECT / 2 / cx,
+        FRAME_ASPECT / 2 / (img_w - cx),
+        FACE_CENTER_Y / cy,
+        (1 - FACE_CENTER_Y) / (img_h - cy),
+    )
+    s = max(s, min(centred, MAX_FACE_HEIGHT / fh))
+    width, height = img_w * s, img_h * s
+    left = FRAME_ASPECT / 2 - cx * s
+    top = FACE_CENTER_Y - cy * s
+    # Keep the frame fully covered
+    left = min(0.0, max(left, FRAME_ASPECT - width))
+    top = min(0.0, max(top, 1 - height))
+    return {
+        "left": round(left / FRAME_ASPECT * 100, 2),
+        "top": round(top * 100, 2),
+        "width": round(width / FRAME_ASPECT * 100, 2),
+        "height": round(height * 100, 2),
+    }
+
+
+def main() -> None:
+    photos = sorted(set(re.findall(r'photo:\s*"([^"]+)"', PAGE.read_text(encoding="utf-8"))))
+    detector = load_model()
+    crops: dict[str, dict[str, float]] = {}
+    missing = []
+    for photo in photos:
+        img = read_image(PUBLIC / photo.lstrip("/"))
+        if img is None:
+            missing.append(f"{photo} (could not read)")
+            continue
+        face = find_face(detector, img)
+        if face is None:
+            missing.append(f"{photo} (no face found)")
+            continue
+        crops[photo] = crop_for(img.shape[1], img.shape[0], face)
+
+    body = json.dumps(crops, indent=2, ensure_ascii=False)
+    OUT.write_text(
+        "// Generated by scripts/speaker-crops.py: re-run it instead of editing by hand.\n"
+        "// Where to draw each speaker photo inside its square frame (percentages of the\n"
+        "// frame) so every face has the same size and position.\n\n"
+        "export type PhotoCrop = { left: number; top: number; width: number; height: number };\n\n"
+        f"export const PHOTO_CROPS: Record<string, PhotoCrop> = {body};\n",
+        encoding="utf-8",
+    )
+    print(f"Framed {len(crops)} of {len(photos)} photos -> {OUT.relative_to(ROOT)}")
+    for m in missing:
+        print(f"  default framing: {m}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
