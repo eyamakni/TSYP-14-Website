@@ -1,57 +1,69 @@
 .page {
+  --accent: 155 48 255;
+  --text: #ffffff;
+  --muted: rgba(220, 215, 240, 0.64);
+  --faint: rgba(220, 215, 240, 0.42);
+  --line: rgba(155, 48, 255, 0.12);
+  --surface: linear-gradient(145deg, rgba(18, 10, 35, 0.72), rgba(8, 4, 18, 0.94));
+
   min-height: 100dvh;
   background: #000000;
-  color: #ffffff;
+  color: var(--text);
   font-family: var(--font-inter), "Inter", sans-serif;
-  overflow: hidden;
+  /* clip, not hidden: hidden would break the sticky slot tabs */
+  overflow-x: clip;
 }
+
+.page button,
+.page input {
+  font: inherit;
+}
+
+.page button:focus-visible,
+.page input:focus-visible {
+  outline: 2px solid rgba(181, 123, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ---------- Hero ---------- */
 
 .hero {
   position: relative;
-  padding: 150px clamp(20px, 5vw, 64px) 80px;
-  background: #000000;
+  padding: 136px clamp(20px, 5vw, 64px) 48px;
   overflow: hidden;
 }
 
-.ambientGlowOne {
+.ambientGlow {
   position: absolute;
   top: 8%;
   left: 50%;
   transform: translateX(-50%);
   width: 900px;
   height: 420px;
-  background: radial-gradient(
-    ellipse,
-    rgba(155, 48, 255, 0.14) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(ellipse, rgba(155, 48, 255, 0.14) 0%, transparent 70%);
   filter: blur(42px);
-  pointer-events: none;
-}
-
-.ambientGlowTwo {
-  position: absolute;
-  right: 8%;
-  bottom: 0;
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(
-    circle,
-    rgba(192, 38, 211, 0.08) 0%,
-    transparent 72%
-  );
-  filter: blur(44px);
   pointer-events: none;
 }
 
 .gridPattern {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(
-    circle,
-    rgba(155, 48, 255, 0.06) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(circle, rgba(155, 48, 255, 0.06) 1px, transparent 1px);
   background-size: 32px 32px;
   opacity: 0.22;
   pointer-events: none;
@@ -69,30 +81,21 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .eyebrowLineLeft,
 .eyebrowLineRight {
   width: 34px;
   height: 1px;
-  display: block;
 }
 
 .eyebrowLineLeft {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(155, 48, 255, 0.55)
-  );
+  background: linear-gradient(90deg, transparent, rgba(155, 48, 255, 0.55));
 }
 
 .eyebrowLineRight {
-  background: linear-gradient(
-    90deg,
-    rgba(155, 48, 255, 0.55),
-    transparent
-  );
+  background: linear-gradient(90deg, rgba(155, 48, 255, 0.55), transparent);
 }
 
 .eyebrowText {
@@ -105,7 +108,7 @@
 
 .title {
   margin: 0;
-  font-size: clamp(42px, 7vw, 92px);
+  font-size: clamp(40px, 6.4vw, 84px);
   line-height: 1.02;
   letter-spacing: -0.055em;
   font-weight: 800;
@@ -122,11 +125,11 @@
 }
 
 .subtitle {
-  max-width: 680px;
-  margin: 22px auto 0;
-  color: rgba(210, 205, 230, 0.64);
+  max-width: 620px;
+  margin: 20px auto 0;
+  color: var(--muted);
   font-size: 15px;
-  line-height: 1.85;
+  line-height: 1.8;
 }
 
 .eventInfo {
@@ -135,8 +138,8 @@
   justify-content: center;
   gap: 18px;
   flex-wrap: wrap;
-  margin-top: 30px;
-  padding: 10px 16px;
+  margin-top: 26px;
+  padding: 10px 18px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(155, 48, 255, 0.16);
@@ -146,524 +149,35 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(220, 215, 240, 0.72);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: rgba(220, 215, 240, 0.78);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.icon {
-  width: 15px;
-  height: 15px;
-  color: rgba(155, 48, 255, 0.82);
-  flex-shrink: 0;
+.eventInfoItem .icon {
+  color: rgba(181, 123, 255, 0.9);
 }
 
-.infoDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(155, 48, 255, 0.85);
-  box-shadow: 0 0 12px rgba(155, 48, 255, 0.65);
-}
+/* ---------- Layout ---------- */
 
 .programSection {
-  position: relative;
-  padding: 40px clamp(20px, 5vw, 64px) 120px;
-  background: #000000;
+  padding: 8px clamp(20px, 5vw, 64px) 120px;
 }
 
 .programContainer {
-  max-width: 1180px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
-.dayTabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 34px;
-}
-
-.dayButton {
-  position: relative;
-  min-height: 86px;
-  border-radius: 18px;
-  padding: 18px 20px;
-  border: 1px solid rgba(155, 48, 255, 0.14);
-  background: linear-gradient(
-    145deg,
-    rgba(18, 10, 35, 0.68),
-    rgba(8, 4, 18, 0.92)
-  );
-  color: rgba(220, 215, 240, 0.6);
-  text-align: left;
-  cursor: pointer;
-  overflow: hidden;
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    transform 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.dayButton::before {
-  content: "";
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(155, 48, 255, 0.75),
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.dayButton:hover {
-  transform: translateY(-4px);
-  border-color: rgba(155, 48, 255, 0.32);
-  color: #ffffff;
-}
-
-.dayButton:hover::before,
-.dayButtonActive::before {
-  opacity: 1;
-}
-
-.dayButtonActive {
-  border-color: rgba(155, 48, 255, 0.48);
-  background: linear-gradient(
-    145deg,
-    rgba(155, 48, 255, 0.18),
-    rgba(10, 4, 24, 0.98)
-  );
-  color: #ffffff;
-  box-shadow:
-    0 0 24px rgba(155, 48, 255, 0.14),
-    0 20px 52px rgba(0, 0, 0, 0.42);
-}
-
-.dayLabel {
-  display: block;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-}
-
-.dayDate {
-  display: block;
-  margin-top: 8px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(155, 48, 255, 0.7);
-}
-
-.scheduleLayout {
-  display: grid;
-  grid-template-columns: 0.45fr 1fr;
-  gap: 24px;
-  align-items: start;
-}
-
-.daySummary {
-  position: sticky;
-  top: 110px;
-  overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid rgba(155, 48, 255, 0.16);
-  background: linear-gradient(
-    145deg,
-    rgba(18, 10, 35, 0.86),
-    rgba(8, 4, 18, 0.96)
-  );
-  box-shadow:
-    0 0 30px rgba(155, 48, 255, 0.08),
-    0 24px 68px rgba(0, 0, 0, 0.48);
-  padding: 30px;
-}
-
-.summaryTopLine {
-  position: absolute;
-  top: 0;
-  left: 18%;
-  right: 18%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(155, 48, 255, 0.8),
-    rgba(192, 38, 211, 0.45),
-    transparent
-  );
-}
-
-.summaryLabel {
-  display: inline-flex;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(155, 48, 255, 0.08);
-  border: 1px solid rgba(155, 48, 255, 0.22);
-  color: rgba(155, 48, 255, 0.86);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
-.summaryTitle {
-  margin: 24px 0 0;
-  color: #ffffff;
-  font-size: clamp(28px, 4vw, 48px);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  font-weight: 800;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-}
-
-.summaryDate {
-  margin: 18px 0 0;
-  color: rgba(220, 215, 240, 0.56);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.summaryCount {
-  margin-top: 34px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(155, 48, 255, 0.12);
-}
-
-.summaryNumber {
-  display: block;
-  color: #ffffff;
-  font-size: 58px;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-}
-
-.summaryText {
-  display: block;
-  margin-top: 4px;
-  color: rgba(155, 48, 255, 0.68);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
-.timeline {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
-.timelineLine {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 19px;
-  width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(155, 48, 255, 0.4),
-    rgba(192, 38, 211, 0.24),
-    transparent
-  );
-}
-
-.programCard {
-  position: relative;
-  overflow: hidden;
-  margin-left: 54px;
-  border-radius: 18px;
-  border: 1px solid rgba(155, 48, 255, 0.14);
-  background: linear-gradient(
-    145deg,
-    rgba(18, 10, 35, 0.74),
-    rgba(8, 4, 18, 0.94)
-  );
-  padding: 22px 24px;
-  box-shadow:
-    0 0 22px rgba(155, 48, 255, 0.06),
-    0 16px 44px rgba(0, 0, 0, 0.35);
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
-}
-
-.programCard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(155, 48, 255, 0.38);
-  box-shadow:
-    0 0 28px rgba(155, 48, 255, 0.14),
-    0 22px 58px rgba(0, 0, 0, 0.5);
-}
-
-/* Card that holds the parallel sessions: no lift on hover so the
-   inner session cards stay steady while the user moves around */
-.programCardWide {
-  border-color: rgba(155, 48, 255, 0.26);
-}
-
-.programCardWide:hover {
-  transform: none;
-}
-
-.cardDot {
-  position: absolute;
-  left: -45px;
-  top: 28px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: rgba(155, 48, 255, 0.9);
-  box-shadow:
-    0 0 0 7px rgba(155, 48, 255, 0.08),
-    0 0 18px rgba(155, 48, 255, 0.72);
-}
-
-.cardTime {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: rgba(155, 48, 255, 0.78);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.cardTitle {
-  margin: 12px 0 0;
-  color: #ffffff;
-  font-size: clamp(18px, 2vw, 24px);
-  line-height: 1.35;
-  letter-spacing: -0.025em;
-  font-weight: 800;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-}
-
-.cardType {
-  display: inline-flex;
-  margin-top: 16px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(155, 48, 255, 0.07);
-  border: 1px solid rgba(155, 48, 255, 0.16);
-  color: rgba(210, 190, 255, 0.62);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-/* ---------- Parallel sessions (Day 2) ---------- */
-
-.sessionCount {
-  margin: 8px 0 0;
-  color: rgba(220, 215, 240, 0.46);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.sessionGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(155, 48, 255, 0.12);
-}
-
-.sessionCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 16px 16px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(155, 48, 255, 0.16);
-  background: linear-gradient(
-    145deg,
-    rgba(155, 48, 255, 0.08),
-    rgba(8, 4, 18, 0.7)
-  );
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.sessionCard:hover {
-  border-color: rgba(155, 48, 255, 0.45);
-  background: linear-gradient(
-    145deg,
-    rgba(155, 48, 255, 0.16),
-    rgba(10, 4, 24, 0.85)
-  );
-  box-shadow: 0 0 22px rgba(155, 48, 255, 0.14);
-}
-
-.sessionTag {
-  display: inline-flex;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(155, 48, 255, 0.1);
-  border: 1px solid rgba(155, 48, 255, 0.22);
-  color: rgba(210, 190, 255, 0.8);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.sessionTitle {
-  margin: 0;
-  color: #ffffff;
-  font-size: 15px;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  font-weight: 700;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-}
-
-.sessionRoom {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: rgba(220, 215, 240, 0.66);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.pinIcon {
-  width: 13px;
-  height: 13px;
-  color: rgba(155, 48, 255, 0.85);
-  flex-shrink: 0;
-}
-
-.sessionSpeaker,
-.sessionPartSpeaker {
-  margin-top: auto;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(155, 48, 255, 0.28);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(240, 236, 255, 0.92);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* ---------- Grouped talks inside one box ---------- */
-
-.sessionParts {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  margin-top: 4px;
-}
-
-.sessionPart {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 12px 0;
-  border-top: 1px solid rgba(155, 48, 255, 0.16);
-}
-
-.sessionPart:last-child {
-  padding-bottom: 0;
-}
-
-.sessionPartTime {
-  color: rgba(155, 48, 255, 0.78);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.sessionPartTitle {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 13.5px;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  font-weight: 600;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-}
-
-.sessionPartSpeaker {
-  margin-top: 2px;
-}
-
-/* ---------- Legacy modifiers ---------- */
-
-.main {
-  border-color: rgba(155, 48, 255, 0.18);
-}
-
-.break {
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.networking {
-  border-color: rgba(124, 58, 237, 0.28);
-}
-
-.meal {
-  border-color: rgba(192, 38, 211, 0.24);
-}
-
-.challenge {
-  border-color: rgba(155, 48, 255, 0.34);
-}
-
-.ceremony {
-  border-color: rgba(220, 160, 255, 0.28);
-}
-
-.note {
-  margin: 34px auto 0;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.28);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .programNotice {
-  margin-bottom: 32px;
-  padding: 18px 22px;
-  border-radius: 16px;
+  margin: 0 0 24px;
+  padding: 12px 18px;
+  border-radius: 12px;
   border: 1px solid rgba(155, 48, 255, 0.18);
   background: rgba(155, 48, 255, 0.06);
-  color: rgba(235, 235, 245, 0.88);
-  font-size: 15px;
-  line-height: 1.7;
+  color: rgba(235, 235, 245, 0.82);
+  font-size: 14px;
+  line-height: 1.6;
   text-align: center;
 }
 
@@ -671,64 +185,993 @@
   color: #ffffff;
 }
 
+/* ---------- Day tabs ---------- */
+
+.dayTabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.dayButton {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(155, 48, 255, 0.14);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.dayButton:hover {
+  border-color: rgba(155, 48, 255, 0.34);
+  color: #ffffff;
+}
+
+.dayButton[aria-pressed="true"] {
+  border-color: rgba(155, 48, 255, 0.6);
+  background: linear-gradient(145deg, rgba(155, 48, 255, 0.2), rgba(10, 4, 24, 0.98));
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(155, 48, 255, 0.14);
+}
+
+.dayLabel {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.dayDate {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(181, 123, 255, 0.85);
+}
+
+/* ---------- Day agenda ---------- */
+
+.dayHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 16px;
+}
+
+.dayTitle {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.dayFullDate {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Vertical timeline: time | glowing rail with nodes | content */
+.agenda {
+  --time-col: 118px;
+  --rail: 40px;
+
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.agenda::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--time-col) + var(--rail) / 2);
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(155, 48, 255, 0.55) 6%,
+    rgba(192, 38, 211, 0.36) 50%,
+    rgba(155, 48, 255, 0.55) 94%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.agendaItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--time-col) var(--rail) minmax(0, 1fr);
+  grid-template-areas: "time node body";
+  align-items: center;
+  padding: 16px 0;
+}
+
+.agendaTime {
+  grid-area: time;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.agendaStart {
+  color: rgba(240, 236, 255, 0.95);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.agendaEnd {
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.agendaNode {
+  grid-area: node;
+  justify-self: center;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgb(155 48 255);
+  box-shadow:
+    0 0 0 5px rgba(155, 48, 255, 0.1),
+    0 0 16px rgba(155, 48, 255, 0.7);
+}
+
+.agendaBody {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.agendaTitle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+/* Breaks & meals: small hollow node and a quiet pill (icon · title · length) */
+.agendaBreak {
+  padding: 10px 0;
+}
+
+.agendaBreak .agendaNode {
+  width: 7px;
+  height: 7px;
+  background: #000000;
+  border: 1px solid rgba(181, 123, 255, 0.7);
+  box-shadow: 0 0 8px rgba(155, 48, 255, 0.35);
+}
+
+.agendaBreak .agendaStart {
+  color: rgba(220, 215, 240, 0.55);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.agendaBreak .agendaEnd {
+  display: none;
+}
+
+/* Same width for every break, so they line up as a column */
+.agendaPause {
+  grid-area: body;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(300px, 100%);
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 48, 255, 0.16);
+  background: linear-gradient(90deg, rgba(155, 48, 255, 0.08), rgba(155, 48, 255, 0.02));
+  color: rgba(225, 220, 245, 0.78);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.agendaPause .icon {
+  color: rgba(181, 123, 255, 0.85);
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.agendaPauseLength {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--faint);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+/* Hover anywhere on the row: pill lights up, nudges right, node glows */
+.agendaBreak:hover .agendaPause {
+  border-color: rgba(155, 48, 255, 0.45);
+  background: linear-gradient(90deg, rgba(155, 48, 255, 0.18), rgba(155, 48, 255, 0.05));
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(155, 48, 255, 0.14);
+  transform: translateX(4px);
+}
+
+.agendaBreak:hover .agendaPause .icon {
+  color: #d9b8ff;
+  transform: scale(1.12);
+}
+
+.agendaBreak:hover .agendaPauseLength {
+  color: rgba(220, 200, 255, 0.85);
+}
+
+.agendaBreak .agendaNode {
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.agendaBreak:hover .agendaNode {
+  background: rgb(155 48 255);
+  box-shadow:
+    0 0 0 4px rgba(155, 48, 255, 0.12),
+    0 0 14px rgba(155, 48, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agendaBreak:hover .agendaPause,
+  .agendaBreak:hover .agendaPause .icon {
+    transform: none;
+  }
+}
+
+/* Session slots: gradient node + a card that opens the slot below */
+.agendaSessions .agendaNode {
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, #b57bff, #c026d3);
+  box-shadow:
+    0 0 0 6px rgba(155, 48, 255, 0.12),
+    0 0 22px rgba(192, 38, 211, 0.75);
+}
+
+.agendaCard {
+  grid-area: body;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(155, 48, 255, 0.22);
+  background: linear-gradient(145deg, rgba(24, 12, 48, 0.9), rgba(8, 4, 18, 0.96));
+  box-shadow:
+    0 0 30px rgba(155, 48, 255, 0.08),
+    0 18px 48px rgba(0, 0, 0, 0.45);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Inside the card the body is a plain grid cell, not the row's "body" area */
+.agendaCard .agendaBody {
+  grid-area: auto;
+}
+
+.agendaCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(155, 48, 255, 0.5);
+  box-shadow:
+    0 0 36px rgba(155, 48, 255, 0.18),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.agendaCard:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* Main events: same card, but nothing to click */
+.agendaCardStatic {
+  grid-template-columns: minmax(0, 1fr);
+  cursor: default;
+}
+
+.agendaCardStatic:hover,
+.agendaCardStatic:active {
+  transform: none;
+  border-color: rgba(155, 48, 255, 0.22);
+  box-shadow:
+    0 0 30px rgba(155, 48, 255, 0.08),
+    0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Top glow: a hairline that fades in/out at both ends, plus a soft
+   light that spills down into the card and fades away */
+.agendaCardLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+        90deg,
+        transparent 6%,
+        rgba(155, 48, 255, 0.9) 38%,
+        rgba(192, 38, 211, 0.7) 62%,
+        transparent 94%
+      )
+      top / 100% 1px no-repeat,
+    radial-gradient(
+      ellipse 42% 100% at 50% 0%,
+      rgba(155, 48, 255, 0.16),
+      transparent 72%
+    );
+}
+
+.agendaSlot {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 48, 255, 0.4);
+  background: rgba(155, 48, 255, 0.1);
+  color: rgba(215, 185, 255, 0.95);
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.agendaMeta {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.agendaAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(205, 175, 255, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.agendaArrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(155, 48, 255, 0.32);
+  background: rgba(12, 6, 28, 0.9);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.agendaCard:hover .agendaAction {
+  color: #ffffff;
+}
+
+.agendaCard:hover .agendaArrow {
+  border-color: rgba(155, 48, 255, 0.68);
+  background: rgba(155, 48, 255, 0.18);
+}
+
+/* ---------- Sessions explorer ---------- */
+
+/* Starts with a fading hairline, like the card tops, so the sessions
+   read as the next part of the day rather than a new page section */
+.explorer {
+  position: relative;
+  margin-top: 56px;
+  padding-top: 48px;
+  scroll-margin-top: 72px;
+}
+
+.explorer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(155, 48, 255, 0.45) 30%,
+    rgba(192, 38, 211, 0.35) 70%,
+    transparent
+  );
+}
+
+/* Title block on the left, view toggle on the right */
+.explorerHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-bottom: 20px;
+}
+
+.explorerTitle {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+/* Same treatment as the day's date line */
+.explorerSub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Segmented control with a sliding highlight */
+.viewSwitch {
+  flex-shrink: 0;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(155, 48, 255, 0.18);
+  background: rgba(14, 7, 28, 0.92);
+}
+
+.viewSwitch button {
+  position: relative;
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.viewSwitch button:hover,
+.viewSwitch button[aria-pressed="true"] {
+  color: #ffffff;
+}
+
+.switchPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  border: 1px solid rgba(181, 123, 255, 0.35);
+  background: rgba(155, 48, 255, 0.26);
+}
+
+.switchLabel {
+  position: relative;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--tone));
+  flex-shrink: 0;
+}
+
+
+/* Time slot track – stays pinned under the navbar while scrolling */
+.slotTabs {
+  position: sticky;
+  top: 64px;
+  z-index: 20;
+  margin: -10px 0 16px;
+  padding: 10px 0;
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Same cards as the day tabs, labelled by their time */
+.slotTrack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.slotTab {
+  display: block;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(155, 48, 255, 0.14);
+  background: linear-gradient(145deg, rgba(18, 10, 35, 0.96), rgba(8, 4, 18, 0.98));
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.slotTab:hover {
+  border-color: rgba(155, 48, 255, 0.34);
+  color: #ffffff;
+}
+
+.slotTab[aria-pressed="true"] {
+  border-color: rgba(155, 48, 255, 0.6);
+  background: linear-gradient(145deg, rgba(62, 22, 110, 0.98), rgba(10, 4, 24, 0.98));
+  color: #ffffff;
+}
+
+/* The time is the tab's label */
+.slotTime {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slotStart {
+  display: none;
+}
+
+/* ---------- Venue → bloc → room ---------- */
+
+.venue {
+  padding: 22px 24px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(155, 48, 255, 0.16);
+  background: var(--surface);
+}
+
+.venue + .venue {
+  margin-top: 16px;
+}
+
+.venueHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+}
+
+.venueName {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.venueName .icon {
+  width: 17px;
+  height: 17px;
+  color: rgba(181, 123, 255, 0.95);
+}
+
+.venueCount {
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bloc {
+  padding-bottom: 12px;
+}
+
+.blocName {
+  margin: 14px 0 2px;
+  color: rgba(200, 170, 255, 0.8);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Time view: one row per room */
+.roomRow {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.bloc > .roomRows > .roomRow:first-child {
+  border-top: 0;
+}
+
+.roomName {
+  padding-top: 1px;
+  color: rgba(240, 236, 255, 0.92);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.roomSessions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Room view: one card per room */
+.roomCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.roomCard {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.roomCardName {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.roomTimeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.roomEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.roomEntry + .roomEntry {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.roomEntryTime {
+  color: rgba(200, 170, 255, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Session ---------- */
+
+.session {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding-left: 14px;
+}
+
+.session::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(var(--tone) / 0.75);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgb(var(--tone));
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Talk time inside a slot, shown after the tag: "WORKSHOP · 9:00 – 9:30 AM" */
+.sessionTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(240, 236, 255, 0.85);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.sessionTime::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(220, 215, 240, 0.45);
+}
+
+.sessionTitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: 15.5px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.speaker {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.parts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.partTime {
+  color: rgb(var(--tone));
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.partTitle {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* ---------- Session type colours ---------- */
+
+.toneAotn {
+  --tone: 232 121 249;
+}
+
+.toneWorkshop {
+  --tone: 181 123 255;
+}
+
+.toneTalk {
+  --tone: 129 160 255;
+}
+
+.toneForum {
+  --tone: 94 214 230;
+}
+
+.toneChallenge {
+  --tone: 245 184 90;
+}
+
+.toneVisit {
+  --tone: 110 231 168;
+}
+
 /* ---------- Responsive ---------- */
 
-@media (max-width: 980px) {
-  .scheduleLayout {
-    grid-template-columns: 1fr;
+/* Compact slot tabs: start time only, four in a row */
+@media (max-width: 860px) {
+  .slotTab {
+    padding: 12px 4px;
+    text-align: center;
   }
 
-  .daySummary {
-    position: relative;
-    top: auto;
+  .slotTime {
+    display: none;
+  }
+
+  .slotStart {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 }
 
 @media (max-width: 767px) {
   .hero {
-    padding: 130px 20px 64px;
+    padding: 112px 20px 36px;
   }
 
   .programSection {
-    padding: 24px 20px 90px;
-  }
-
-  .dayTabs {
-    grid-template-columns: 1fr;
+    padding: 0 16px 90px;
   }
 
   .eventInfo {
-    border-radius: 18px;
+    border-radius: 16px;
   }
 
-  .eventInfoItem {
-    width: 100%;
-    justify-content: center;
+  .dayButton {
+    padding: 12px 14px;
   }
 
-  .daySummary {
-    padding: 26px 22px;
-    border-radius: 20px;
+  .dayLabel {
+    font-size: 16px;
   }
 
-  .timelineLine {
-    left: 12px;
+  /* Timeline: rail on the left, time sits above the title */
+  .agenda {
+    --time-col: 0px;
+    --rail: 26px;
   }
 
-  .programCard {
-    margin-left: 36px;
-    padding: 20px;
+  .agendaItem {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-areas:
+      "node time"
+      "node body";
+    align-items: start;
+    row-gap: 6px;
+    padding: 14px 0;
   }
 
-  .cardDot {
-    left: -31px;
+  .agendaNode {
+    align-self: start;
+    margin-top: 4px;
   }
 
-  .cardTime {
-    font-size: 9px;
+  .agendaTime {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 5px;
   }
 
-  .sessionGrid {
+  .agendaStart,
+  .agendaBreak .agendaStart {
+    font-size: 13px;
+  }
+
+  .agendaEnd {
+    font-size: 13px;
+  }
+
+  .agendaEnd::before {
+    content: "– ";
+  }
+
+  .agendaBreak {
+    grid-template-areas: "node time" "node body";
+    padding: 8px 0;
+  }
+
+  .agendaBreak .agendaNode {
+    margin-top: 5px;
+  }
+
+  .agendaTitle {
+    font-size: 17px;
+  }
+
+  .agendaCard {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .agendaActionText {
+    display: none;
+  }
+
+  .explorer {
+    margin-top: 56px;
+  }
+
+  /* Header and toggle stack; toggle goes full width */
+  .explorerHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .viewSwitch button {
+    flex: 1;
+  }
+
+  /* Full-bleed sticky bar so content doesn't peek past its edges */
+  .slotTabs {
+    margin-inline: -16px;
+    padding: 8px 16px;
+  }
+
+  .venue {
+    padding: 18px 16px 6px;
+    border-radius: 16px;
+  }
+
+  .roomRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 0;
+  }
+
+  .roomName {
+    color: rgba(200, 170, 255, 0.95);
+    font-size: 13px;
+  }
+
+  .roomCards {
     grid-template-columns: 1fr;
   }
 }
