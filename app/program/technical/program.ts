@@ -245,6 +245,12 @@ const SLOT_2: Session[] = [
   { title: "Inside IEEE Tunisia TAC", room: "Cesar Amphitheater", speaker: "Mohamed Ali Zormati", tag: "Talk" },
   { title: "CS Symposium (2/2)", room: "Neptune", tag: "Talk" },
   {
+    title: "IES Session",
+    room: "Palmier",
+    speaker: "Khaoula Ben Ali",
+    tag: "Workshop",
+  },
+  {
     title: "Labo Médis : Profiling (2/2)",
     room: "Jupiter",
     speaker: "Dr. Salim Ouertani",
@@ -254,6 +260,12 @@ const SLOT_2: Session[] = [
     title: "Learning From Failure: What Startups Teach Us Before We Build",
     room: "Figuier",
     speaker: "Hela Bouallegue & Raef Ben Jeddou",
+    tag: "Workshop",
+  },
+    {
+    title: "Vibecoding your portfolio",
+    room: "Jasmin",
+    speaker: "Maissa Daas",
     tag: "Workshop",
   },
   {
