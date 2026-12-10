@@ -105,181 +105,69 @@
   line-height: 1.8;
 }
 
-.controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin: 42px 0 18px;
-}
-
-.arrowButton {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: rgba(12, 6, 30, 0.88);
-  border: 1px solid rgba(155, 48, 255, 0.22);
-  color: rgba(210, 190, 255, 0.82);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow:
-    0 0 22px rgba(155, 48, 255, 0.08),
-    0 14px 36px rgba(0, 0, 0, 0.42);
-  transition:
-    color 0.22s ease,
-    border-color 0.22s ease,
-    background 0.22s ease,
-    transform 0.22s ease,
-    box-shadow 0.22s ease;
-}
-
-.arrowButton:hover {
-  color: #ffffff;
-  border-color: rgba(155, 48, 255, 0.55);
-  background: rgba(155, 48, 255, 0.14);
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 28px rgba(155, 48, 255, 0.18),
-    0 18px 44px rgba(0, 0, 0, 0.55);
-}
-
-.arrowIcon {
-  width: 22px;
-  height: 22px;
-}
-
-.sliderMask {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 5%,
-    black 95%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 5%,
-    black 95%,
-    transparent
-  );
-}
-
-.cardsSlider {
-  display: flex;
-  gap: 22px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  padding: 10px 4px 18px;
-  scrollbar-width: none;
-}
-
-.cardsSlider::-webkit-scrollbar {
-  display: none;
+/* All organizations at once: 3 columns of compact cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 48px;
 }
 
 .card {
   position: relative;
-  flex: 0 0 clamp(300px, 31vw, 380px);
-  min-height: 460px;
-  scroll-snap-align: start;
-  border-radius: 26px;
-  padding: 28px 24px 24px;
-  background:
-    linear-gradient(145deg, rgba(18, 10, 35, 0.88), rgba(7, 3, 18, 0.98)),
-    radial-gradient(circle at 50% 0%, rgba(155, 48, 255, 0.12), transparent 48%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 40px 16px 16px;
+  border-radius: 18px;
   border: 1px solid rgba(155, 48, 255, 0.16);
-  box-shadow:
-    0 0 30px rgba(155, 48, 255, 0.08),
-    0 22px 68px rgba(0, 0, 0, 0.48);
+  background: linear-gradient(145deg, rgba(18, 10, 35, 0.88), rgba(7, 3, 18, 0.98));
   color: inherit;
   text-decoration: none;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
   transition:
     border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.25s ease;
 }
 
 .card:hover {
-  border-color: rgba(155, 48, 255, 0.42);
-  box-shadow:
-    0 0 38px rgba(155, 48, 255, 0.18),
-    0 28px 78px rgba(0, 0, 0, 0.62);
-}
-
-.cardGlow {
-  position: absolute;
-  inset: auto 20% -20% 20%;
-  height: 160px;
-  background: radial-gradient(circle, rgba(155, 48, 255, 0.16), transparent 70%);
-  filter: blur(30px);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-
-.card:hover .cardGlow {
-  opacity: 1;
-}
-
-.cardTopLine {
-  position: absolute;
-  top: 0;
-  left: 18%;
-  right: 18%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(155, 48, 255, 0.82),
-    rgba(192, 38, 211, 0.48),
-    transparent
-  );
-  box-shadow: 0 0 24px rgba(155, 48, 255, 0.32);
+  border-color: rgba(155, 48, 255, 0.45);
+  transform: translateY(-3px);
 }
 
 .logoArea {
   position: relative;
-  height: 92px;
-  width: 100%;
-  margin-bottom: 22px;
-  border-radius: 18px;
+  flex: 0 0 96px;
+  height: 72px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(155, 48, 255, 0.1);
-  overflow: hidden;
 }
 
+/* White silhouettes, like the other logo sections */
 .logo {
   object-fit: contain;
-  padding: 18px;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  padding: 10px;
   filter: brightness(0) invert(1);
+  opacity: 0.88;
+  transition: opacity 0.25s ease;
 }
 
-.cardContent {
-  position: relative;
-  z-index: 2;
-  flex: 1;
+.card:hover .logo {
+  opacity: 1;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .cardLabel {
-  display: inline-flex;
-  margin-bottom: 12px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(155, 48, 255, 0.08);
-  border: 1px solid rgba(155, 48, 255, 0.18);
-  color: rgba(190, 160, 255, 0.78);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  color: rgba(181, 123, 255, 0.85);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -287,82 +175,62 @@
   margin: 0;
   color: #ffffff;
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 24px;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  font-size: 16px;
+  line-height: 1.25;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.cardDescription {
-  margin: 15px 0 0;
-  color: rgba(210, 205, 230, 0.6);
-  font-size: 13px;
-  line-height: 1.75;
+.cardFact {
+  color: rgba(210, 205, 230, 0.62);
+  font-size: 12.5px;
+  line-height: 1.4;
 }
 
-.cardFooter {
-  position: relative;
-  z-index: 2;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(155, 48, 255, 0.12);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.statValue,
-.statLabel {
-  display: block;
-}
-
-.statValue {
-  color: #ffffff;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 26px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-
-.statLabel {
-  margin-top: 5px;
-  color: rgba(155, 48, 255, 0.65);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.visitButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
-  border-radius: 999px;
-  background: rgba(155, 48, 255, 0.08);
-  border: 1px solid rgba(155, 48, 255, 0.2);
-  color: rgba(210, 190, 255, 0.82);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition:
-    color 0.22s ease,
-    background 0.22s ease,
-    border-color 0.22s ease;
-}
-
-.card:hover .visitButton {
-  color: #ffffff;
-  background: rgba(155, 48, 255, 0.16);
-  border-color: rgba(155, 48, 255, 0.42);
-}
-
+/* Arrow in the corner, brighter on hover */
 .externalIcon {
-  width: 15px;
-  height: 15px;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 14px;
+  height: 14px;
+  color: rgba(199, 155, 255, 0.45);
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card:hover .externalIcon {
+  color: rgba(220, 190, 255, 1);
+  transform: translate(2px, -2px);
+}
+
+.card:focus-visible {
+  outline: 2px solid rgba(181, 123, 255, 0.9);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .card:hover .externalIcon {
+    transform: none;
+  }
+}
+
+/* Tablets: keep 3 columns (no orphan card), logo above the text */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 14px 16px;
+  }
+
+  .logoArea {
+    flex-basis: auto;
+    width: 100%;
+    height: 64px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -374,33 +242,19 @@
     padding: 0 18px;
   }
 
-  .controls {
-    justify-content: center;
-    margin-top: 34px;
-  }
-
-  .sliderMask {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .cardsSlider {
-    gap: 16px;
-    padding-bottom: 12px;
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 36px;
   }
 
   .card {
-    flex-basis: 86%;
-    min-height: 440px;
-    border-radius: 22px;
-    padding: 24px 20px 22px;
+    gap: 14px;
+    padding: 12px 36px 12px 12px;
   }
 
   .logoArea {
-    height: 84px;
-  }
-
-  .cardTitle {
-    font-size: 22px;
+    flex-basis: 84px;
+    height: 60px;
   }
 }
