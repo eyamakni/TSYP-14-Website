@@ -167,7 +167,7 @@ const SLOT_1: Session[] = [
   {
     title: "Signal Processing: Research, Applications, and Emerging Opportunities",
     room: "Palmier",
-    speaker: "Prof. Maha Charfeddine & Prof. Boudour Ammar & Prof. Hela Lajm",
+    speaker: "Prof. Maha Charfeddine & Prof. Boudour Ammar & Prof. Hela Lajmi",
     tag: "Talk",
   },
   {
@@ -223,7 +223,7 @@ const SLOT_1: Session[] = [
 
 const SLOT_2: Session[] = [
   { title: "Architects of the Noosphere Forum (2/4)", room: "Hannibal Congress Room", tag: "AOTN" },
-  { title: "KTM Mini Contest", room: "Cesar 1", tag: "Challenge" },
+  { title: "IEEE Keyboard Typing Marathon: Mini-Contest & Info Session", room: "Cesar 1",speaker:"Lina Labidi", tag: "Challenge" },
   {
     title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
     room: "Cesar 4",
@@ -242,7 +242,7 @@ const SLOT_2: Session[] = [
     speaker: "Khaled Mhamdi",
     tag: "Workshop",
   },
-  { title: "Inside IEEE Tunisia TAC", room: "Cesar Amphitheater", speaker: "TAC Tunisia", tag: "Talk" },
+  { title: "Inside IEEE Tunisia TAC", room: "Cesar Amphitheater", speaker: "Mohamed Ali Zormati", tag: "Talk" },
   { title: "CS Symposium (2/2)", room: "Neptune", tag: "Talk" },
   {
     title: "Labo Médis : Profiling (2/2)",
@@ -399,7 +399,7 @@ const SLOT_4: Session[] = [
   { title: "AESS Mentorship (2 hours)", room: "Cesar 4", speaker: "AESS Tunisia", tag: "Mentorship" },
   {
     title: "Design Thinking",
-    room: "Cesar 6",
+    room: "Palmier",
     speaker: "Ibtissem Mallouche",
     tag: "Workshop",
   },
