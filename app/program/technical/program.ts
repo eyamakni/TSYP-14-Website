@@ -67,7 +67,7 @@ export const VENUES = [
     blocs: [
       {
         name: null,
-        rooms: ["Open Space", "Figaec Aero, WeWire Hammamet"],
+        rooms: ["Figaec Aero", "Adwya"],
       },
     ],
   },
@@ -165,9 +165,9 @@ const SLOT_1: Session[] = [
     tag: "Workshop",
   },
   {
-    title: "SPS Session",
+    title: "Signal Processing: Research, Applications, and Emerging Opportunities",
     room: "Palmier",
-    speaker: "Maha Charfeddine & Hamza Boudour Haj Ammar",
+    speaker: "Prof. Maha Charfeddine & Prof. Boudour Ammar & Prof. Hela Lajm",
     tag: "Talk",
   },
   {
@@ -215,7 +215,7 @@ const SLOT_1: Session[] = [
     tag: "Workshop",
   },
   { title: "IES Forum (1/2)", room: "Oliver", tag: "Forum" },
-  { title: "Industrial Visit", room: "Figaec Aero, WeWire Hammamet", tag: "Industrial Visit" },
+  { title: "Industrial Visit 1", room: "Figaec Aero", tag: "Industrial Visit" },
   { title: "Challenge: AESS - RAS", room: "Cesar 1", tag: "Challenge" },
   { title: "Challenge: CAS and RFID", room: "Cesar 2", tag: "Challenge" },
   { title: "Challenge: PES & IES", room: "Cesar 3", tag: "Challenge" },
@@ -289,13 +289,12 @@ const SLOT_2: Session[] = [
     tag: "Workshop",
   },
   { title: "IES Forum (2/2)", room: "Oliver", tag: "Forum" },
-  { title: "Industrial Visit", room: "Figaec Aero, WeWire Hammamet", tag: "Industrial Visit" },
   { title: "Challenge: WIE & TEMS & Entrepreneurship", room: "Cesar 2", tag: "Challenge" },
   {
     title:
       "Challenge: IEEE SIGHT Tunisia Section Group / CEDA Tunisia Section / Systems Council Tunisia Section",
-    room: "Cesar 3",
-    tag: "Challenge",
+      room: "Cesar 3",
+      tag: "Challenge",
   },
   { title: "Challenge: YP AG, CS Chapter, CN AG, AI, Cyber", room: "Cesar 8", tag: "Challenge" },
 ];
@@ -384,6 +383,7 @@ const SLOT_3: Session[] = [
     tag: "Forum",
   },
   { title: "IAS Challenge", room: "Cesar 2", tag: "Challenge" },
+  { title: "Industrial Visit 2", room: "Adwya", tag: "Industrial Visit" },
   { title: "Cabinguard ADI Challenge", room: "Cesar 3", tag: "Challenge" },
   { title: "Challenge: GRSS – Ground Truth Under Attack", room: "Cesar 8", tag: "Challenge" },
 ];
