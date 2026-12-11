@@ -240,7 +240,7 @@
 
 .dayHeader {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 20px;
@@ -257,10 +257,63 @@
 }
 
 .dayFullDate {
-  margin: 0;
+  margin: 6px 0 0;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
+}
+
+/* Quiet secondary action next to the day title */
+.downloadButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 48, 255, 0.3);
+  background: rgba(155, 48, 255, 0.06);
+  color: rgba(225, 210, 255, 0.88);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.downloadButton .icon {
+  width: 18px;
+  height: 18px;
+  color: rgba(181, 123, 255, 0.9);
+  transition: transform 0.25s ease;
+}
+
+.downloadButton:hover {
+  border-color: rgba(181, 123, 255, 0.65);
+  background: rgba(155, 48, 255, 0.16);
+  color: #ffffff;
+}
+
+.downloadButton:hover .icon {
+  transform: translateY(2px);
+}
+
+.downloadButton:active {
+  transform: scale(0.98);
+}
+
+.downloadButton:focus-visible {
+  outline: 2px solid #b57bff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .downloadButton:hover .icon {
+    transform: none;
+  }
 }
 
 /* Vertical timeline: time | glowing rail with nodes | content */
@@ -1173,5 +1226,190 @@
 
   .roomCards {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Main events: location and ceremony running order ---------- */
+
+/* Long ceremony cards: keep the time next to the card's title, not its middle */
+.agendaItemTall {
+  align-items: start;
+}
+
+.agendaItemTall .agendaTime {
+  padding-top: 20px;
+}
+
+.agendaItemTall .agendaNode {
+  margin-top: 25px;
+}
+
+.agendaLocation {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.agendaLocation .icon {
+  width: 14px;
+  height: 14px;
+  color: rgba(181, 123, 255, 0.85);
+}
+
+.details {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(155, 48, 255, 0.14);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(155, 48, 255, 0.08);
+}
+
+/* No times in the list (e.g. Awards Ceremony): one column */
+.detailsUntimed .detail {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.detailsUntimed .detailTitle,
+.detailsUntimed .detailPeople {
+  grid-column: 1;
+}
+
+/* Each title gets a marker so it reads as its own item */
+.detailsUntimed .detailTitle {
+  position: relative;
+  padding-left: 20px;
+}
+
+.detailsUntimed .detailTitle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b57bff, #c026d3);
+  box-shadow: 0 0 10px rgba(155, 48, 255, 0.55);
+}
+
+/* Sub-items sit in an inset block, lighter than the titles */
+.detailsUntimed .detailPeople {
+  margin-left: 20px;
+}
+
+.detailPeople.detailPeopleCols {
+  margin-top: 4px;
+  padding: 14px 18px;
+  border-left: 2px solid rgba(155, 48, 255, 0.45);
+  border-radius: 0 10px 10px 0;
+  background: rgba(155, 48, 255, 0.06);
+}
+
+.detailPeoplePlain .detailName {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.detail:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.detailTime {
+  grid-column: 1;
+  color: rgba(205, 175, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.detailTitle {
+  grid-column: 2;
+  color: rgba(245, 242, 255, 0.95);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.detailPeople {
+  grid-column: 2;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detailPeopleCols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.detailPeople li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.detailPeople li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(181, 123, 255, 0.75);
+}
+
+.detailName {
+  color: rgba(235, 230, 250, 0.9);
+  font-weight: 600;
+}
+
+.detailRole::before {
+  content: " · ";
+  color: var(--faint);
+}
+
+@media (max-width: 767px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detailTime,
+  .detailTitle,
+  .detailPeople {
+    grid-column: 1;
+  }
+
+  .detailPeopleCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detailsUntimed .detailPeople {
+    margin-left: 0;
+  }
+
+  .agendaItemTall .agendaTime {
+    padding-top: 0;
+  }
+
+  .agendaItemTall .agendaNode {
+    margin-top: 4px;
   }
 }

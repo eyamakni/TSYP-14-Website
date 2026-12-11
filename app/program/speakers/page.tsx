@@ -71,15 +71,22 @@ const SPEAKERS: Speaker[] = [
     name: "Prof. Winnie YE",
     country: "Canada",
     position:
-    "Chair, IEEE Women in Engineering (WIE) Board of Governors, IEEE Photonics Society (PHO)",
+      "Chair, IEEE Women in Engineering (WIE) Board of Governors, IEEE Photonics Society (PHO)",
     photo: "/speakers/winnie-ey.jpeg",
+    website: "",
+  },
+  {
+    name: "Prof. Rim Cherif",
+    country: "Tunisia",
+    position: "IEEE Ottawa Section Vice-Chair",
+    photo: "/speakers/Photo Rim Cherif Fehri - Rim Cherif Fehri.jpg",
     website: "",
   },
   {
     name: "Dr. Milos Manic",
     country: "USA",
     position:
-    "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
+      "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
     photo: "/speakers/milos.jpg",
     website: "",
   },
@@ -87,31 +94,28 @@ const SPEAKERS: Speaker[] = [
     name: "Ilias Papachristos",
     country: "Greece",
     position:
-    "AWS Community Manager, Bridging Global Innovation & Local Ecosystems",
+      "AWS Community Manager, Bridging Global Innovation & Local Ecosystems",
     photo: "/speakers/ilias.jpg",
     website: "",
   },
   {
     name: "Arnaud Jean",
     country: "France",
-    position:
-    "Senior Developer Advocate at AWS",
+    position: "Senior Developer Advocate at AWS",
     photo: "/speakers/arnaud.png",
     website: "",
   },
-    {
+  {
     name: "Peter Nagy",
     country: "Hungary",
-    position:
-      "IEEE Region 8 Director-Elect (2027-2028)",
+    position: "IEEE Region 8 Director-Elect (2027-2028)",
     photo: "/speakers/peter.png",
     website: "",
   },
   {
     name: "Zhaojun Steven Li",
     country: "USA",
-    position:
-      "President-Elect of IEEE Systems Council",
+    position: "President-Elect of IEEE Systems Council",
     photo: "/speakers/steven.jpg",
     website: "",
   },
@@ -151,15 +155,14 @@ const SPEAKERS: Speaker[] = [
     name: "Prof. Ryma Abassi",
     country: "Tunisia",
     position:
-    "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
+      "Director of the Higher Institute of Technological Studies in Communications of Tunis (ISET'Com)",
     photo: "/speakers/ryma-headshot - Ryma Abassi.jpeg",
     website: "",
   },
   {
     name: "Mehdi Zayet",
     country: "Tunisia",
-    position:
-      "Robotics Engineer",
+    position: "Robotics Engineer",
     photo: "/speakers/Mehdi.png",
     website: "",
   },
@@ -175,23 +178,21 @@ const SPEAKERS: Speaker[] = [
     name: "Ala Chalghaf",
     country: "Tunisia",
     position:
-    "IES SAC Chair | IES SYP Congress Steering Committee Chair | Region 8 Subcommittee Chair on Student Units Coordination | Region 8 SAC Member",
+      "IES SAC Chair | IES SYP Congress Steering Committee Chair | Region 8 Subcommittee Chair on Student Units Coordination | Region 8 SAC Member",
     photo: "/speakers/ala.jpg",
     website: "",
   },
   {
     name: "Prof. Maha Charfeddine",
     country: "Tunisia",
-    position:
-    "IEEE SPS Tunisia Chapter Chair",
+    position: "IEEE SPS Tunisia Chapter Chair",
     photo: "/speakers/Maha PRO - Maha Charfeddine.jpg",
     website: "",
   },
-    {
+  {
     name: "Prof. Boudour Ammar",
     country: "Tunisia",
-    position:
-    "Senior member and Chair of IEEE CIS Tunisia Chapter",
+    position: "Senior member and Chair of IEEE CIS Tunisia Chapter",
     photo: "/speakers/PHOTO Boudour 2026 - Boudour AMMAR.jpeg",
     website: "",
   },
@@ -231,22 +232,20 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "CEO & Cofounder of TrinovaQ Former Chair of IEEE ENISo Student Branch (2020/2021)",
-      photo: "/speakers/raef.jpg",
-      website: "",
-    },
+    photo: "/speakers/raef.jpg",
+    website: "",
+  },
   {
     name: "Hafedh Hichri",
     country: "Tunisia",
-    position:
-      "Software Engineer at Feyn, Qdrant Star, HuggingFace fellow",
+    position: "Software Engineer at Feyn, Qdrant Star, HuggingFace fellow",
     photo: "/speakers/hafedh.jpg",
     website: "",
   },
   {
     name: "Prof. Yousri Kessentini",
     country: "Tunisia",
-    position:
-      "Associate professor and Head of the DeepVision research team.",
+    position: "Associate professor and Head of the DeepVision research team.",
     photo: "/speakers/yousri.jpg",
     website: "",
   },
@@ -277,15 +276,15 @@ const SPEAKERS: Speaker[] = [
   {
     name: "Ghalia Ben Jemia",
     country: "Tunisia",
-    position:
-    "Senior Business Analyst",
+    position: "Senior Business Analyst",
     photo: "/speakers/ghalia.jpg",
     website: "",
   },
   {
     name: "Helmi jebali",
     country: "Tunisia",
-    position: "Head of Innovation, Research and Foresight Department at MAE Assurances",
+    position:
+      "Head of Innovation, Research and Foresight Department at MAE Assurances",
     photo: "/speakers/IMG-20261118-WA0004 - Helmi Jebali.jpg",
     website: "",
   },
@@ -294,6 +293,14 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position: "Business Innovation Manager at Labo Médis",
     photo: "/speakers/salim.jpeg",
+    website: "",
+  },
+  {
+    name: "Maissa Daas",
+    country: "Tunisia",
+    position:
+      "Software Development & Artificial Intelligence Instructor at GOMYCODE",
+    photo: "/speakers/Maissa_daas - maîssa daas.png",
     website: "",
   },
   {
@@ -307,7 +314,7 @@ const SPEAKERS: Speaker[] = [
     name: "Houria El Ghoul",
     country: "Tunisia",
     position:
-    "Computer Science Instructor at ISET Kélibia, Digital Marketing Expert, and former Web Developer with 5 years of experience specializing in SEO and SEA.",
+      "Computer Science Instructor at ISET Kélibia, Digital Marketing Expert, and former Web Developer with 5 years of experience specializing in SEO and SEA.",
     photo: "/speakers/houria.jpeg",
     website: "",
   },
@@ -315,7 +322,7 @@ const SPEAKERS: Speaker[] = [
     name: "Khouloud Ghabi",
     country: "Tunisia",
     position:
-    "AWS Women's User Group Tunisia Leader, Software Engineering, PhD researcher in Medical AI, Lecturer in ISETKL",
+      "AWS Women's User Group Tunisia Leader, Software Engineering, PhD researcher in Medical AI, Lecturer in ISETKL",
     photo: "/speakers/khouloud.png",
     website: "",
   },
@@ -331,7 +338,7 @@ const SPEAKERS: Speaker[] = [
     name: "Mohamed Dridi",
     country: "Tunisia",
     position:
-    "Systems Administrator and Google Developer Group (GDG) Organizer",
+      "Systems Administrator and Google Developer Group (GDG) Organizer",
     photo: "/speakers/mohamedd.jpeg",
     website: "",
   },
@@ -339,7 +346,7 @@ const SPEAKERS: Speaker[] = [
     name: "Rakia Ben Sassi",
     country: "Tunisia",
     position:
-    "Senior Full-Stack Software Engineer, a Google Developer Expert, Tech and AI Instructor.",
+      "Senior Full-Stack Software Engineer, a Google Developer Expert, Tech and AI Instructor.",
     photo: "/speakers/rakia.jpeg",
     website: "",
   },
@@ -349,29 +356,26 @@ const SPEAKERS: Speaker[] = [
     position: "Professor at IT Business School, PhD Student at ENSI",
     photo: "/speakers/rim.jpeg",
     website: "",
-    
   },
   {
     name: "Sameh Horri",
     country: "Tunisia",
     position:
-    "Lecturer at the Higher Institute of Technological Studies of Kelibia (ISETKL), Master's Degree in Networks and New Technologies for the Internet of Things",
+      "Lecturer at the Higher Institute of Technological Studies of Kelibia (ISETKL), Master's Degree in Networks and New Technologies for the Internet of Things",
     photo: "/speakers/sameh.jpeg",
     website: "",
   },
   {
     name: "Abderrahmen Brinis",
     country: "Tunisia",
-    position:
-    "Software Architect, Founder/CEO of BRIMIND",
+    position: "Software Architect, Founder/CEO of BRIMIND",
     photo: "/speakers/abr.jpeg",
     website: "",
   },
   {
     name: "Sahar Youssef",
     country: "Tunisia",
-    position:
-    "AI Engineer, AI Consultant",
+    position: "AI Engineer, AI Consultant",
     photo: "/speakers/AIV05090 - Sahar Youssef.jpg",
     website: "",
   },
@@ -379,7 +383,7 @@ const SPEAKERS: Speaker[] = [
     name: "Seif El Hajjem",
     country: "Tunisia",
     position:
-    "IEEE YP Industry & Career Subcommittee Chair, Project Manager at WYNSYS",
+      "IEEE YP Industry & Career Subcommittee Chair, Project Manager at WYNSYS",
     photo: "/speakers/shooting - Seif Elhajjem.jpg",
     website: "",
   },
@@ -387,7 +391,7 @@ const SPEAKERS: Speaker[] = [
     name: "Tawfik Sallemi",
     country: "Tunisia",
     position:
-    "Implementation Consultant at ADP, Student Publicity Coordinator - IEEE R8 SAC, Educational Activities Coordinator - IEEE Tunisia Section",
+      "Implementation Consultant at ADP, Student Publicity Coordinator - IEEE R8 SAC, Educational Activities Coordinator - IEEE Tunisia Section",
     photo: "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.png",
     website: "",
   },
@@ -395,7 +399,7 @@ const SPEAKERS: Speaker[] = [
     name: "Ahmed Rekik",
     country: "Tunisia",
     position:
-    "Automotive Software Systems Engineer, Communication Officer in the Activities Facilitation Task Force within the TAC - IEEE Tunisia Section",
+      "Automotive Software Systems Engineer, Communication Officer in the Activities Facilitation Task Force within the TAC - IEEE Tunisia Section",
     photo: "/speakers/2024_12_20_13_08_IMG_4710 (2) - Ahmed Rekik.jpg",
     website: "",
   },
@@ -403,23 +407,21 @@ const SPEAKERS: Speaker[] = [
     name: "Khalil Masmoudi",
     country: "Tunisia",
     position:
-    "AI Engineer & co-lead, Olivesoft, Vice Chair - IEEE YP Tunisia AG, Projects Coordinator - IEEE Tunisia Section SAC",
+      "AI Engineer & co-lead, Olivesoft, Vice Chair - IEEE YP Tunisia AG, Projects Coordinator - IEEE Tunisia Section SAC",
     photo: "/speakers/Khalil_masmoudi_Photo_id - Khalil Masmoudi.jpg",
     website: "",
   },
   {
     name: "Mohamed Mahdi Bradai",
     country: "Tunisia",
-    position:
-    "CS SYP SYMPOSIUM Lead - TSYP 13 Chair",
+    position: "CS SYP SYMPOSIUM Lead - TSYP 13 Chair",
     photo: "/speakers/Mahdi Bradai.jpeg",
     website: "",
   },
   {
     name: "Mohamed Aziz Chouaibi",
     country: "Tunisia",
-    position:
-      "Edge AI Engineer",
+    position: "Edge AI Engineer",
     photo: "/speakers/Shuaybi.jpeg",
     website: "",
   },
@@ -427,33 +429,37 @@ const SPEAKERS: Speaker[] = [
 
 const SPEAKERS_COUNT = SPEAKERS.length;
 const COUNTRIES_COUNT = new Set(
-  SPEAKERS.map((speaker) => speaker.country.trim().toLowerCase())
+  SPEAKERS.map((speaker) => speaker.country.trim().toLowerCase()),
 ).size;
 
 const formatCount = (value: number) => String(value).padStart(2, "0");
 
-function CountryIcon() {
+const COUNTRY_CODES: Record<string, string> = {
+  canada: "ca",
+  egypt: "eg",
+  france: "fr",
+  greece: "gr",
+  "hong kong": "hk",
+  hungary: "hu",
+  kuwait: "kw",
+  tunisia: "tn",
+  uae: "ae",
+  usa: "us",
+};
+
+function CountryFlag({ country }: { country: string }) {
+  const code = COUNTRY_CODES[country.trim().toLowerCase()];
+  if (!code) return null;
   return (
-    <svg
-      className={styles.icon}
-      viewBox="0 0 24 24"
-      fill="none"
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={styles.flag}
+      src={`/flags/${code}.png`}
+      alt=""
       aria-hidden="true"
-    >
-      <circle
-        cx="12"
-        cy="12"
-        r="10"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path
-        d="M2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22M12 2C9 5 7.5 8.5 7.5 12S9 19 12 22"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
+      width={18}
+      height={12}
+    />
   );
 }
 
@@ -561,7 +567,7 @@ function SpeakerCard({
         {/* Country + Website */}
         <div className={styles.metaRow}>
           <div className={styles.countryBadge}>
-            <CountryIcon />
+            <CountryFlag country={speaker.country} />
             <span>{speaker.country}</span>
           </div>
 

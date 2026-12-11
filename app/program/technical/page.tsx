@@ -10,6 +10,7 @@ import {
   groupByVenue,
   type CategoryId,
   type RoomGroup,
+  type ProgramDetail,
   type Session,
   type VenueGroup,
 } from "./program";
@@ -70,6 +71,20 @@ function PinIcon() {
         strokeLinejoin="round"
       />
       <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg className={styles.icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -318,6 +333,41 @@ function SessionExplorer({
   );
 }
 
+/* ---------- Ceremony running order ---------- */
+
+function AgendaDetails({ details }: { details: ProgramDetail[] }) {
+  return (
+    <ol
+      className={`${styles.details} ${details.some((d) => d.time) ? "" : styles.detailsUntimed}`}
+    >
+      {details.map((d) => (
+        <li key={d.title} className={styles.detail}>
+          {d.time && <span className={styles.detailTime}>{d.time}</span>}
+          <span className={styles.detailTitle}>{d.title}</span>
+          {d.people && (
+            <ul
+              className={[
+                styles.detailPeople,
+                d.people.every((p) => !p.role) && styles.detailPeoplePlain,
+                d.people.length > 6 && d.people.every((p) => !p.role) && styles.detailPeopleCols,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              {d.people.map((p) => (
+                <li key={p.name}>
+                  <span className={styles.detailName}>{p.name}</span>
+                  {p.role && <span className={styles.detailRole}>{p.role}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /* ---------- Page ---------- */
 
 export default function TechnicalProgramPage() {
@@ -410,8 +460,18 @@ export default function TechnicalProgramPage() {
                 transition={{ duration: 0.28, ease: EASE }}
               >
                 <header className={styles.dayHeader}>
-                  <h2 className={styles.dayTitle}>{day.title}</h2>
-                  <p className={styles.dayFullDate}>{day.dateLabel}</p>
+                  <div>
+                    <h2 className={styles.dayTitle}>{day.title}</h2>
+                    <p className={styles.dayFullDate}>{day.dateLabel}</p>
+                  </div>
+                  <a
+                    className={styles.downloadButton}
+                    href="/docs/TSYP14-Program.pdf"
+                    download="TSYP14-Program.pdf"
+                  >
+                    <DownloadIcon />
+                    <span>Download PDF</span>
+                  </a>
                 </header>
 
                 <ol className={styles.agenda}>
@@ -430,7 +490,9 @@ export default function TechnicalProgramPage() {
                     return (
                       <motion.li
                         key={item.time}
-                        className={`${styles.agendaItem} ${variant}`}
+                        className={`${styles.agendaItem} ${variant} ${
+                          item.details ? styles.agendaItemTall : ""
+                        }`}
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.4, ease: EASE, delay: i * 0.035 }}
@@ -489,7 +551,14 @@ export default function TechnicalProgramPage() {
                             <span className={styles.agendaCardLine} aria-hidden="true" />
                             <span className={styles.agendaBody}>
                               <span className={styles.agendaTitle}>{item.title}</span>
+                              {item.location && (
+                                <span className={styles.agendaLocation}>
+                                  <PinIcon />
+                                  {item.location}
+                                </span>
+                              )}
                             </span>
+                            {item.details && <AgendaDetails details={item.details} />}
                           </div>
                         )}
                       </motion.li>

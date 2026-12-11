@@ -138,7 +138,7 @@ export type Session = {
 /* ---------- Day 2 – parallel sessions ---------- */
 
 const SLOT_1: Session[] = [
-  { title: "Architects of the Noosphere Forum (1/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+  { title: "AOTN: Ignite the Noosphere: Ideathon with SIGHT Tunisia", room: "Hannibal Congress Room", tag: "AOTN" },
   {
     title: "Next-Gen Cybersecurity: Skills, Careers & Opportunities in the AI Era",
     room: "Cesar 4",
@@ -219,15 +219,15 @@ const SLOT_1: Session[] = [
     speaker: "Dr. Amal Jlassi",
     tag: "Workshop",
   },
-  { title: "IES Forum (1/2)", room: "Oliver", tag: "Forum" },
+  { title: "IES Forum (1/2)", room: "Oliver", speaker: "IEEE IES Tunisia", tag: "Forum" },
   { title: "Industrial Visit 1", room: "Figaec Aero", tag: "Industrial Visit" },
-  { title: "Challenge: AESS - RAS", room: "Cesar 1", tag: "Challenge" },
-  { title: "Challenge: CAS and RFID", room: "Cesar 2", tag: "Challenge" },
-  { title: "Challenge: PES & IES", room: "Cesar 3", tag: "Challenge" },
+  { title: "Challenge AESS & RAS", room: "Cesar 1", tag: "Challenge" },
+  { title: "Challenge CAS & RFID", room: "Cesar 2", tag: "Challenge" },
+  { title: "Challenge PES & IES", room: "Cesar 3", tag: "Challenge" },
 ];
 
 const SLOT_2: Session[] = [
-  { title: "Architects of the Noosphere Forum (2/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+  { title: "AOTN: Architects on Stage, Round 1: 4 Finalists Pitch", room: "Hannibal Congress Room", tag: "AOTN" },
   { title: "IEEE Keyboard Typing Marathon: Mini-Contest & Info Session", room: "Cesar 1",speaker:"Lina Labidi", tag: "Challenge" },
   {
     title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
@@ -238,7 +238,7 @@ const SLOT_2: Session[] = [
   {
     title: "Toward Physical AI: Humanoid Robotics",
     room: "Cesar 6",
-    speaker: "Mahdi Zayet & Mohamed Aziz Chouaibi",
+    speaker: "Mehdi Zayet & Mohamed Aziz Chouaibi",
     tag: "Workshop",
   },
   {
@@ -310,23 +310,18 @@ const SLOT_2: Session[] = [
     speaker: "Dr. Amal Jlassi",
     tag: "Workshop",
   },
-  { title: "IES Forum (2/2)", room: "Oliver", tag: "Forum" },
-  { title: "Challenge: WIE & TEMS & Entrepreneurship", room: "Cesar 2", tag: "Challenge" },
-  {
-    title:
-      "Challenge: IEEE SIGHT Tunisia Section Group / CEDA Tunisia Section / Systems Council Tunisia Section",
-      room: "Cesar 3",
-      tag: "Challenge",
-  },
-  { title: "Challenge: YP AG, CS Chapter, CN AG, AI, Cyber", room: "Cesar 8", tag: "Challenge" },
+  { title: "IES Forum (2/2)", room: "Oliver", speaker: "IEEE IES Tunisia", tag: "Forum" },
+  { title: "Challenge WIE, SSIT, TEMS & Entrepreneurship", room: "Cesar 2", tag: "Challenge" },
+  { title: "Challenge IEEE SIGHT, CEDA & Systems Council", room: "Cesar 3", tag: "Challenge" },
+  { title: "Challenge YP AG, CS Chapter & CN AG", room: "Cesar 8", tag: "Challenge" },
 ];
 
 const SLOT_3: Session[] = [
-  { title: "Architects of the Noosphere Forum (3/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+  { title: "AOTN: Architects on Stage, Round 2: 4 Finalists Pitch", room: "Hannibal Congress Room", tag: "AOTN" },
   {
     title: "From Concept to Connected Embedded Platform: Hardware & Wireless Connectivity",
     room: "Cesar 4",
-    speaker: "Amine Guesmi",
+    speaker: "Amine Gasmi",
     tag: "Workshop",
   },
   {
@@ -344,7 +339,7 @@ const SLOT_3: Session[] = [
   {
     title: "Engineering careers in the age of AI",
     room: "Cesar Amphitheater",
-    speaker: "TAC Tunisia",
+    speaker: "IEEE Tunisia TAC : Abdelaziz Mediouni & Ibtissem Mallouche",
     tag: "Talk",
   },
   {
@@ -371,7 +366,12 @@ const SLOT_3: Session[] = [
     speaker: "Ghalia Ben Jemia",
     tag: "Workshop",
   },
-  { title: "Region 8 SAC", room: "Jasmin", speaker: "Ala Chalghaf", tag: "Talk" },
+  {
+    title: "Make It Happen: From Vision to Results",
+    room: "Jasmin",
+    speaker: "Tawfik Sallemi & Sahar Youssef",
+    tag: "Workshop",
+  },
   {
     title: "Business Intelligence on AWS: From Data to Decisions",
     room: "Sidi Bou Said Room",
@@ -404,17 +404,17 @@ const SLOT_3: Session[] = [
     speaker: "IEEE Tunisia Student Activities Committee",
     tag: "Forum",
   },
-  { title: "IAS Challenge", room: "Cesar 2", tag: "Challenge" },
+  { title: "Challenge IAS", room: "Cesar 2", tag: "Challenge" },
   { title: "Industrial Visit 2", room: "Adwya", tag: "Industrial Visit" },
-  { title: "Cabinguard ADI Challenge", room: "Cesar 3", tag: "Challenge" },
-  { title: "Challenge: GRSS – Ground Truth Under Attack", room: "Cesar 8", tag: "Challenge" },
+  { title: "Challenge VTS & EMBS", room: "Cesar 3", tag: "Challenge" },
+  { title: "Challenge GRSS, CIS & SPS", room: "Cesar 8", tag: "Challenge" },
 ];
 
 const SLOT_4: Session[] = [
-  { title: "Architects of the Noosphere Forum (4/4)", room: "Hannibal Congress Room", tag: "AOTN" },
+  { title: "AOTN: Minds Designing Resilience, The Panel: interactive evaluation with SIGHT Tunisia", room: "Hannibal Congress Room", tag: "AOTN" },
   {
-    title: "Insurance Unlocked: Innovation, Agentic Al & Emerging Opportunities",
-    room: "Cesar 6",
+    title: "Insurance Unlocked: Innovation, Agentic AI & Emerging Opportunities",
+    room: "Palmier",
     speaker: "Helmi Jebali",
     tag: "Roundtable",
   },
@@ -427,8 +427,14 @@ const SLOT_4: Session[] = [
   { title: "AESS Mentorship (2 hours)", room: "Cesar 4", speaker: "AESS Tunisia", tag: "Mentorship" },
   {
     title: "Design Thinking",
-    room: "Palmier",
+    room: "Cesar 6",
     speaker: "Ibtissem Mallouche",
+    tag: "Workshop",
+  },
+  {
+    title: "Building an Autonomous Mobile Robot (2/2)",
+    room: "Cesar 7",
+    speaker: "Montassar Hamza",
     tag: "Workshop",
   },
   {
@@ -484,12 +490,23 @@ const SLOT_4: Session[] = [
 
 /* ---------- Days ---------- */
 
+/** One line inside a ceremony, e.g. a talk or an award. */
+export type ProgramDetail = {
+  time?: string;
+  title: string;
+  /** People (or awards) under this line: `role` is shown after the name. */
+  people?: { name: string; role?: string }[];
+};
+
 export type ProgramItem = {
   time: string;
   title: string;
+  location?: string;
   /** "break" items (meals, breaks) are shown muted. */
   kind?: "break";
   sessions?: Session[];
+  /** Running order of a ceremony. */
+  details?: ProgramDetail[];
 };
 
 export type ProgramDay = {
@@ -504,6 +521,9 @@ export type ProgramDay = {
 export const SESSIONS_TITLE =
   "Workshops, Technical Challenge Pitching & Noosphere Forum";
 
+const HANNIBAL = "Hannibal Congress Room";
+const EXHIBITION = "Exhibition Center, Hall 1 & 2";
+
 export const PROGRAM_DAYS: ProgramDay[] = [
   {
     id: "day-1",
@@ -512,12 +532,70 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     dateLabel: "Monday, 14 December 2026",
     title: "Arrival, Opening & Networking",
     items: [
-      { time: "8:00 AM – 12:00 PM", title: "Check-in & Booth Setup" },
-      { time: "1:30 PM – 5:00 PM", title: "Opening Ceremony" },
-      { time: "5:00 PM – 5:30 PM", title: "Networking Break", kind: "break" },
-      { time: "5:30 PM – 7:30 PM", title: "Job Fair" },
-      { time: "7:30 PM – 9:30 PM", title: "Dinner", kind: "break" },
-      { time: "9:30 PM – 12:00 AM", title: "Networking Night & Surprise Challenge" },
+      { time: "8:00 AM – 11:00 AM", title: "Congress Check-in", location: "Hotels Reception Desk" },
+      { time: "9:00 AM – 1:00 PM", title: "Booths Set-up", location: EXHIBITION },
+      { time: "1:30 PM – 2:00 PM", title: "Participants Check-in", location: HANNIBAL },
+      {
+        time: "2:00 PM – 6:00 PM",
+        title: "Opening Ceremony",
+        location: HANNIBAL,
+        details: [
+          { time: "2:00 – 2:15 PM", title: "Official Launch of TSYP 14.0" },
+          {
+            time: "2:15 – 3:15 PM",
+            title: "TSYP Board",
+            people: [
+              { name: "Hamza Rezgui", role: "TSYP Chair" },
+              { name: "Firas Arfaoui", role: "IEEE INSAT SB Former Chair" },
+              { name: "Sleh Ouerheni", role: "INSAT Director" },
+              { name: "Afef Abdelghani", role: "IEEE INSAT SB Counselor" },
+              { name: "Ahmed Aouididi", role: "IEEE Tunisia Section Vice Chair, Student Activities" },
+              { name: "Khalil Masmoudi", role: "IEEE YP Tunisia Affinity Group Vice Chair" },
+              { name: "Mohamed Ali Zormati", role: "IEEE Tunisia Section Vice Chair, Technical Activities" },
+              { name: "Hassene Mnif", role: "IEEE Tunisia Section Chair" },
+            ],
+          },
+          {
+            time: "3:15 – 3:45 PM",
+            title: "Global IEEE Ecosystem",
+            people: [
+              { name: "Dr. Milos Manic & Chaima Bouattour", role: "IEEE IES" },
+              { name: "Jinen Ben Said", role: "IEEE AESS" },
+              { name: "Fairouz Stambouli & Chaima Ben Abdallah", role: "IEEE GRSS" },
+              { name: "Lina Labidi", role: "IEEE KTM" },
+              { name: "Seif El Hajem", role: "IEEE Young Professionals" },
+              { name: "Molka Weslati", role: "IEEE CS Symposium" },
+            ],
+          },
+          {
+            time: "3:45 – 4:30 PM",
+            title: "Meet TSYP 14 Partners",
+            people: [
+              { name: "Heni Mezrani, Myriam Jatlaoui & Mohamed Ali Zormati", role: "Orange Tunisie" },
+              { name: "Chafik Abid", role: "IIT" },
+              { name: "Fatma Mesfar", role: "MAE" },
+              { name: "Dr. Salim Ouertani", role: "Labo Medis" },
+              { name: "KIA" },
+            ],
+          },
+          { time: "4:30 – 4:45 PM", title: "Musical Break" },
+          {
+            time: "4:45 – 6:00 PM",
+            title: "The Knowledge Series",
+            people: [
+              { name: "Panel by Orange Foundation", role: "Startup and Entrepreneurship" },
+              { name: "Riadh Boukhris", role: "BlueWorld AI Labs Talk" },
+              {
+                name: "Dr. Khaled B. Letaief",
+                role: "IEEE Communications Society: Connecting the World, Shaping the Future",
+              },
+            ],
+          },
+        ],
+      },
+      { time: "6:00 PM – 8:00 PM", title: "Exhibition and Networking", location: EXHIBITION },
+      { time: "8:00 PM – 9:30 PM", title: "Dinner", kind: "break" },
+      { time: "10:00 PM – 12:00 AM", title: "Social Activities" },
     ],
   },
   {
@@ -531,13 +609,41 @@ export const PROGRAM_DAYS: ProgramDay[] = [
       { time: "9:00 AM – 10:30 AM", title: "Parallel sessions", sessions: SLOT_1 },
       { time: "10:30 AM – 11:00 AM", title: "Networking Break", kind: "break" },
       { time: "11:00 AM – 12:30 PM", title: "Parallel sessions", sessions: SLOT_2 },
-      { time: "12:30 PM – 2:00 PM", title: "Networking Break", kind: "break" },
+      { time: "12:30 PM – 2:00 PM", title: "Lunch", kind: "break" },
+      { time: "2:00 PM – 2:30 PM", title: "Networking Break", kind: "break" },
       { time: "2:30 PM – 4:00 PM", title: "Parallel sessions", sessions: SLOT_3 },
       { time: "4:00 PM – 4:30 PM", title: "Networking Break", kind: "break" },
       { time: "4:30 PM – 6:00 PM", title: "Parallel sessions", sessions: SLOT_4 },
-      { time: "6:00 PM – 7:00 PM", title: "Transition Break", kind: "break" },
-      { time: "7:00 PM – 8:30 PM", title: "Dinner", kind: "break" },
-      { time: "9:00 PM – 12:00 AM", title: "Awards Ceremony" },
+      { time: "7:30 PM – 9:00 PM", title: "Dinner", kind: "break" },
+      {
+        time: "9:00 PM – 12:00 AM",
+        title: "Awards Ceremony",
+        location: HANNIBAL,
+        details: [
+          { title: "Talent Show" },
+          { title: "International Awards" },
+          { title: "Orange AI Hackathon Winners Announcement" },
+          {
+            title: "Technical Challenges Awards",
+            people: [
+              { name: "RAS & AESS Challenge" },
+              { name: "VTS & EMBS Challenge" },
+              { name: "GRSS, SPS & CIS Challenge" },
+              { name: "WIE, Entrepreneurship, TEMS & SSIT Challenge" },
+              { name: "YP AG, CS Chapter & CN AG Challenge" },
+              { name: "IAS Challenge" },
+              { name: "CAS Challenge" },
+              { name: "PES & IES Challenge & Best Paper Award" },
+              { name: "SIGHT, CEDA, Systems Council & Tech4Good Challenge" },
+            ],
+          },
+          { title: "Architects of the Noosphere Winners Announcement" },
+          { title: "AESS Mentorship Program Awards" },
+          { title: "Best Ambassador Award" },
+          { title: "TSYP Finalists Announcement" },
+        ],
+      },
+      { time: "12:00 AM – 1:00 AM", title: "Social Activities", location: HANNIBAL },
     ],
   },
   {
@@ -548,10 +654,71 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     title: "Finals, Voting & Closing",
     items: [
       { time: "7:00 AM – 9:00 AM", title: "Breakfast & Check-out", kind: "break" },
-      { time: "9:30 AM – 10:30 AM", title: "Tunisia Section Awards" },
-      { time: "10:30 AM – 12:30 PM", title: "Three Finalists Pitching, Q&A & Voting" },
-      { time: "12:30 PM – 12:50 PM", title: "Winner Announcement" },
-      { time: "12:50 PM – 1:00 PM", title: "Closing Word" },
+      {
+        time: "9:30 AM – 1:30 PM",
+        title: "Closing Ceremony",
+        location: HANNIBAL,
+        details: [
+          {
+            time: "9:30 – 10:00 AM",
+            title: "IEEE Tunisia Section Awards",
+            people: [{ name: "Abir Abid, Ahmed Aouididi & Mohamed Ali Zormati" }],
+          },
+          {
+            time: "10:00 – 10:15 AM",
+            title: "IEEE Interventions",
+            people: [
+              { name: "Dr. Zied Bouida", role: "IEEE MTT-S" },
+              { name: "Amira Ouerfelli", role: "IEEE HTB" },
+            ],
+          },
+          {
+            time: "10:15 – 10:30 AM",
+            title: "A Journey with IEEE: From Professional Growth to Global Leadership",
+            people: [{ name: "Zhaojun (Steven) Li", role: "President-Elect, IEEE Systems Council" }],
+          },
+          {
+            time: "10:30 – 10:45 AM",
+            title: "Challenges and Opportunities in IEEE Region 8",
+            people: [{ name: "Peter Nagy", role: "IEEE Region 8 Director-Elect" }],
+          },
+          {
+            time: "10:45 – 11:30 AM",
+            title: "IEEE Tunisia Section Units Awards",
+            people: [
+              { name: "Best IAS Student Branch Chapter", role: "IAS Tunisia Chapter" },
+              { name: "Best PES Student Branch Chapter & PES Individual Awards", role: "PES Tunisia Chapter" },
+              { name: "Best IES Student Branch Chapter & Best IES Poster", role: "IES Tunisia Chapter" },
+              { name: "Best CS Student Branch Chapter", role: "CS Tunisia Chapter" },
+              { name: "Best CEDA Initiative of the Year", role: "CEDA Tunisia Chapter" },
+              { name: "SIGHT Winners, UNESCO SIGHT Congress & SIGHT Ambassadors", role: "Amira Ouerfelli" },
+              { name: "RAS Tunisia Section BUILD Challenge Winner", role: "RAS Tunisia Chapter" },
+              { name: "YP Tunisia Task Force Recognition", role: "IEEE YP Tunisia Affinity Group" },
+            ],
+          },
+          { time: "11:30 – 11:45 AM", title: "Sponsors' Closing Remarks" },
+          {
+            time: "11:45 AM – 1:00 PM",
+            title: "Finalists Pitching & Q&A",
+            people: [{ name: "Finalist Student Branches" }],
+          },
+          {
+            time: "1:00 – 1:15 PM",
+            title: "Voting",
+            people: [{ name: "Student Branches Representatives" }],
+          },
+          {
+            time: "1:15 – 1:30 PM",
+            title: "Closing Words",
+            people: [{ name: "TSYP Chair & IEEE Tunisia SAC" }],
+          },
+          {
+            time: "1:30 PM",
+            title: "Group Photo & Finalists Announcement",
+            people: [{ name: "Everyone" }],
+          },
+        ],
+      },
     ],
   },
 ];

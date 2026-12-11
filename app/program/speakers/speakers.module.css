@@ -379,6 +379,16 @@
   white-space: nowrap;
 }
 
+/* Flags are pre-rendered PNGs (72x48): Chrome blends the stacked layers of
+   flag SVGs into a light fringe at the edges on fractional display scaling. */
+.flag {
+  display: block;
+  width: 18px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
 .websiteLink {
   display: inline-flex;
   align-items: center;
