@@ -239,12 +239,6 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 166.09,
     "height": 166.09
   },
-  "/speakers/milos.jpg": {
-    "left": -13.09,
-    "top": 0.0,
-    "width": 122.0,
-    "height": 123.14
-  },
   "/speakers/mohamed-darweesh.jpeg": {
     "left": -9.61,
     "top": 0.0,

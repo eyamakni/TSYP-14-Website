@@ -83,14 +83,6 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Dr. Milos Manic",
-    country: "USA",
-    position:
-      "Immediate Past President, IEEE IES (Industrial Electronics Society), Professor of Computer Science, Virginia Commonwealth University",
-    photo: "/speakers/milos.jpg",
-    website: "",
-  },
-  {
     name: "Ilias Papachristos",
     country: "Greece",
     position:

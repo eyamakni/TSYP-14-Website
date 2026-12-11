@@ -560,7 +560,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
                 name: "Dr. Khaled B. Letaief",
                 role: "IEEE Communications Society: Connecting the World, Shaping the Future",
               },
-              { name: "Dr. Milos Manic & Chaima Bouattour", role: "IEEE IES" },
+              { name: "Ala Chalghaf & Chaima Bouattour", role: "IEEE IES" },
               { name: "Jinen Ben Said", role: "IEEE AESS" },
               { name: "Fairouz Stambouli & Chaima Ben Abdallah", role: "IEEE GRSS" },
               { name: "Lina Labidi", role: "IEEE KTM" },
