@@ -17,11 +17,35 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 166.35,
     "height": 249.52
   },
+  "/speakers/AMDOUNI Ahlem.jpg": {
+    "left": -83.75,
+    "top": -8.04,
+    "width": 230.82,
+    "height": 230.82
+  },
+  "/speakers/AYARI Faten.jpg": {
+    "left": -13.64,
+    "top": 0.0,
+    "width": 124.24,
+    "height": 124.24
+  },
+  "/speakers/CHERIF Habib.jpg": {
+    "left": -11.87,
+    "top": -12.93,
+    "width": 112.93,
+    "height": 112.93
+  },
   "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.png": {
     "left": -45.13,
     "top": 0.0,
     "width": 182.63,
     "height": 182.63
+  },
+  "/speakers/DAMMAK Rayen.jpg": {
+    "left": 0.0,
+    "top": -23.03,
+    "width": 100.0,
+    "height": 155.44
   },
   "/speakers/IMG-20261118-WA0004 - Helmi Jebali.jpg": {
     "left": -17.02,
@@ -29,11 +53,23 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 157.23,
     "height": 157.01
   },
+  "/speakers/KHADHAR Marouen.jpg": {
+    "left": 0.0,
+    "top": -5.98,
+    "width": 107.07,
+    "height": 107.07
+  },
   "/speakers/Khalil_masmoudi_Photo_id - Khalil Masmoudi.jpg": {
     "left": -21.96,
     "top": -16.83,
     "width": 142.06,
     "height": 197.73
+  },
+  "/speakers/MADIOUNI Abdelaziz.jpg": {
+    "left": -16.66,
+    "top": -17.05,
+    "width": 138.5,
+    "height": 207.76
   },
   "/speakers/Maha PRO - Maha Charfeddine.jpg": {
     "left": 0.0,
@@ -58,6 +94,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "top": -2.45,
     "width": 108.53,
     "height": 108.53
+  },
+  "/speakers/NAIJA Mohamed Salah.jpg": {
+    "left": -2.98,
+    "top": 0.0,
+    "width": 108.4,
+    "height": 108.4
   },
   "/speakers/PHOTO Boudour 2026 - Boudour AMMAR.jpeg": {
     "left": 0.0,
@@ -136,6 +178,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "top": -28.55,
     "width": 176.03,
     "height": 264.05
+  },
+  "/speakers/heni.jpg": {
+    "left": -23.16,
+    "top": -8.15,
+    "width": 144.83,
+    "height": 144.83
   },
   "/speakers/houria.jpeg": {
     "left": -48.66,

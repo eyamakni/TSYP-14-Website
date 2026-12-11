@@ -241,7 +241,7 @@ const SLOT_2: Session[] = [
     speaker: "Khaled Mhamdi",
     tag: "Workshop",
   },
-  { title: "Inside IEEE Tunisia TAC", room: "Cesar Amphitheater", speaker: "Mohamed Ali Zormati", tag: "Talk" },
+  { title: "Inside IEEE Tunisia Section Technical Activities", room: "Cesar Amphitheater", speaker: "Mohamed Ali Zormati", tag: "Talk" },
   { 
     title: "The Pitch Lab", 
     room: "Neptune",
@@ -325,9 +325,9 @@ const SLOT_3: Session[] = [
     tag: "Workshop",
   },
   {
-    title: "Engineering careers in the age of AI",
+    title: "Engineering Careers in the Age of AI",
     room: "Cesar Amphitheater",
-    speaker: "IEEE Tunisia TAC : Abdelaziz Mediouni & Ibtissem Mallouche",
+    speaker: "IEEE Tunisia TAC: Abdelaziz Mediouni & Ibtissem Mallouche",
     tag: "Talk",
   },
   {
@@ -432,7 +432,7 @@ const SLOT_4: Session[] = [
     tag: "Workshop",
   },
   {
-    title: "Hack the Future: Intelligent, Programmable and Secure Networks from 5G to 6G",
+    title: "Hack the Future: Intelligent, Programmable, and Secure Networks from 5G to 6G",
     room: "Cesar Amphitheater",
     speaker: "Habib Cherif & Rayen Dammak",
     tag: "Talk",
@@ -574,7 +574,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
             people: [
               { name: "Heni Mezrani, Myriam Jatlaoui & Mohamed Ali Zormati", role: "Orange Tunisie" },
               { name: "Chafik Abid", role: "IIT" },
-              { name: "Fatma Mesfar", role: "MAE" },
+              { name: "Helmi Jebali", role: "MAE" },
               { name: "Dr. Salim Ouertani", role: "Labo Medis" },
               { name: "KIA" },
             ],

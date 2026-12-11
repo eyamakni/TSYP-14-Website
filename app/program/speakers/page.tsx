@@ -432,6 +432,62 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/Shuaybi.jpeg",
     website: "",
   },
+  {
+    name: "Faten Ayari",
+    country: "Tunisia",
+    position: "Head of Talent Management, Orange Tunisie",
+    photo: "/speakers/AYARI Faten.jpg",
+    website: "",
+  },
+  {
+    name: "Ahlem Amdouni",
+    country: "Tunisia",
+    position: "HR Development Specialist, Orange Tunisie",
+    photo: "/speakers/AMDOUNI Ahlem.jpg",
+    website: "",
+  },
+  {
+    name: "Abdelaziz Mediouni",
+    country: "Tunisia",
+    position: "Training Center Manager, Orange Tunisie",
+    photo: "/speakers/MADIOUNI Abdelaziz.jpg",
+    website: "",
+  },
+  {
+    name: "Habib Cherif",
+    country: "Tunisia",
+    position: "RAN Evolution and Extension Project Manager, Orange Tunisie",
+    photo: "/speakers/CHERIF Habib.jpg",
+    website: "",
+  },
+  {
+    name: "Rayen Dammak",
+    country: "Tunisia",
+    position: "RAN Evolution and Extension Engineer, Orange Tunisie",
+    photo: "/speakers/DAMMAK Rayen.jpg",
+    website: "",
+  },
+  {
+    name: "Marouen Khadhar",
+    country: "Tunisia",
+    position: "Head of Gaming Division, Orange Digital Center",
+    photo: "/speakers/KHADHAR Marouen.jpg",
+    website: "",
+  },
+  {
+    name: "Mohamed Salah Naija",
+    country: "Tunisia",
+    position: "Full Stack Engineer, Orange Digital Center",
+    photo: "/speakers/NAIJA Mohamed Salah.jpg",
+    website: "",
+  },
+  {
+    name: "Heni Mezrani",
+    country: "Tunisia",
+    position: "ODC Manager, Orange Tunisie",
+    photo: "/speakers/heni.jpg",
+    website: "",
+  },
 ];
 
 const SPEAKERS_COUNT = SPEAKERS.length;
