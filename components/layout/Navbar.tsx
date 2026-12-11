@@ -20,6 +20,7 @@ const PROGRAM_DROPDOWN = [
   { label: "Technical Program", href: "/program/technical" },
   { label: "Speakers", href: "/program/speakers" },
   { label: "Challenges", href: "/program/challenges" },
+  { label: "Orange AI Hackathon", href: "/program/orange-ai-hackathon" },
 ];
 
 const VENUE_DROPDOWN = [
