@@ -502,6 +502,8 @@ export type ProgramItem = {
   time: string;
   title: string;
   location?: string;
+  /** Optional link shown on the card, e.g. the exhibition floor plan. */
+  link?: { href: string; label: string };
   /** "break" items (meals, breaks) are shown muted. */
   kind?: "break";
   sessions?: Session[];
@@ -523,6 +525,7 @@ export const SESSIONS_TITLE =
 
 const HANNIBAL = "Hannibal Congress Room";
 const EXHIBITION = "Exhibition Center, Hall 1 & 2";
+const FLOOR_PLAN = { href: "/venue/exhibition", label: "See the floor plan" };
 
 export const PROGRAM_DAYS: ProgramDay[] = [
   {
@@ -533,7 +536,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
     title: "Arrival, Opening & Networking",
     items: [
       { time: "8:00 AM – 11:00 AM", title: "Congress Check-in", location: "Hotels Reception Desk" },
-      { time: "9:00 AM – 1:00 PM", title: "Booths Set-up", location: EXHIBITION },
+      { time: "9:00 AM – 1:00 PM", title: "Booths Set-up", location: EXHIBITION, link: FLOOR_PLAN },
       { time: "1:30 PM – 2:00 PM", title: "Participants Check-in", location: HANNIBAL },
       {
         time: "2:00 PM – 6:00 PM",
@@ -593,7 +596,12 @@ export const PROGRAM_DAYS: ProgramDay[] = [
           },
         ],
       },
-      { time: "6:00 PM – 8:00 PM", title: "Exhibition and Networking", location: EXHIBITION },
+      {
+        time: "6:00 PM – 8:00 PM",
+        title: "Exhibition and Networking",
+        location: EXHIBITION,
+        link: FLOOR_PLAN,
+      },
       { time: "8:00 PM – 9:30 PM", title: "Dinner", kind: "break" },
       { time: "10:00 PM – 12:00 AM", title: "Social Activities" },
     ],

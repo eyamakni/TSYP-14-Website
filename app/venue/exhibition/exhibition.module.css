@@ -1,0 +1,669 @@
+.page {
+  --muted: rgba(220, 215, 240, 0.64);
+  --faint: rgba(220, 215, 240, 0.42);
+
+  min-height: 100dvh;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  overflow-x: clip;
+}
+
+.page :where(button, input) {
+  font-family: inherit;
+}
+
+.page button:focus-visible,
+.page input:focus-visible,
+.booth:focus-visible {
+  outline: 2px solid rgba(181, 123, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Booth types: one colour each, used on the map, the filters and the list */
+.sponsor {
+  --k: 245 181 74;
+}
+
+.ieee {
+  --k: 79 179 255;
+}
+
+.branch {
+  --k: 181 123 255;
+}
+
+.startup {
+  --k: 255 111 177;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding: 136px clamp(20px, 5vw, 64px) 40px;
+  overflow: hidden;
+}
+
+.ambientGlow {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 420px;
+  background: radial-gradient(ellipse, rgba(155, 48, 255, 0.14) 0%, transparent 70%);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.gridPattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(155, 48, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.eyebrowLineLeft,
+.eyebrowLineRight {
+  width: 34px;
+  height: 1px;
+}
+
+.eyebrowLineLeft {
+  background: linear-gradient(90deg, transparent, rgba(155, 48, 255, 0.55));
+}
+
+.eyebrowLineRight {
+  background: linear-gradient(90deg, rgba(155, 48, 255, 0.55), transparent);
+}
+
+.eyebrowText {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(155, 48, 255, 0.72);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(40px, 6.4vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.solidText {
+  color: #ffffff;
+}
+
+.outlinedText {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(155, 48, 255, 0.82);
+}
+
+.subtitle {
+  max-width: 620px;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ---------- Layout ---------- */
+
+.content {
+  padding: 8px clamp(20px, 5vw, 64px) 120px;
+}
+
+.explorer {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ---------- Search and filters ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 320px;
+  max-width: 440px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 48, 255, 0.28);
+  background: rgba(155, 48, 255, 0.06);
+  color: rgba(181, 123, 255, 0.9);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.search:focus-within {
+  border-color: rgba(181, 123, 255, 0.7);
+  background: rgba(155, 48, 255, 0.1);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14.5px;
+}
+
+.search input::placeholder {
+  color: var(--faint);
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(225, 220, 245, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.filter:hover {
+  border-color: rgb(var(--k) / 0.5);
+  color: #ffffff;
+}
+
+.filter[aria-pressed="true"] {
+  border-color: rgb(var(--k) / 0.8);
+  background: rgb(var(--k) / 0.16);
+  color: #ffffff;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1px solid rgb(var(--k));
+  background: rgb(var(--k) / 0.35);
+}
+
+/* ---------- Map ---------- */
+
+.mapCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(155, 48, 255, 0.22);
+  background: linear-gradient(145deg, rgba(18, 10, 35, 0.85), rgba(6, 3, 14, 0.96));
+  box-shadow:
+    0 0 36px rgba(155, 48, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Below ~900 px the plan scrolls sideways instead of shrinking */
+.mapScroll {
+  padding: 4px;
+}
+
+.mapScroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(155, 48, 255, 0.4) transparent;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  min-width: 900px;
+  height: auto;
+  aspect-ratio: 1200 / 600;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  user-select: none;
+}
+
+/* Plan (a diagram, not to scale) */
+
+.wall {
+  stroke: rgba(220, 210, 255, 0.45);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hall {
+  fill: rgba(155, 48, 255, 0.05);
+  stroke: rgba(181, 123, 255, 0.32);
+  stroke-width: 1.2;
+}
+
+.corridor {
+  fill: rgba(192, 38, 211, 0.08);
+  stroke: rgba(192, 38, 211, 0.18);
+  stroke-width: 1;
+}
+
+.corridorText,
+.corridorLabel {
+  fill: rgba(225, 215, 250, 0.5);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.restos {
+  stroke: rgba(245, 181, 74, 0.28);
+  stroke-width: 1;
+}
+
+.hatchLine {
+  stroke: rgba(245, 181, 74, 0.14);
+  stroke-width: 3;
+}
+
+.door {
+  fill: rgba(255, 92, 92, 0.1);
+  stroke: rgba(255, 92, 92, 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.doorLabel {
+  fill: rgba(255, 150, 150, 0.85);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  text-transform: uppercase;
+}
+
+.hallLabel {
+  fill: rgba(255, 255, 255, 0.9);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.hallMeta {
+  fill: rgba(225, 215, 250, 0.55);
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.rowLabel {
+  fill: rgba(225, 215, 250, 0.6);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Booths */
+
+.booth {
+  cursor: pointer;
+  outline: none;
+}
+
+.booth rect {
+  fill: rgb(var(--k) / 0.2);
+  stroke: rgb(var(--k) / 0.85);
+  stroke-width: 1;
+  transition:
+    fill 0.2s ease,
+    stroke 0.2s ease,
+    opacity 0.3s ease;
+}
+
+.booth .boothTable {
+  stroke-dasharray: 4 3;
+}
+
+.boothLabel {
+  fill: #ffffff;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.boothNum {
+  fill: rgb(var(--k) / 0.95);
+  font-size: 7px;
+  font-weight: 700;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.booth:hover rect,
+.booth:focus-visible rect {
+  fill: rgb(var(--k) / 0.45);
+  stroke: rgb(var(--k));
+}
+
+.boothDim rect {
+  opacity: 0.22;
+}
+
+.boothDim text {
+  opacity: 0.28;
+}
+
+.boothSelected rect {
+  fill: rgb(var(--k) / 0.75);
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 8px rgb(var(--k) / 0.9));
+}
+
+/* ---------- Details bar under the map ---------- */
+
+.details {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(155, 48, 255, 0.16);
+  background: rgba(8, 4, 18, 0.6);
+}
+
+.detailsSwatch {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid rgb(var(--k));
+  background: rgb(var(--k) / 0.5);
+  box-shadow: 0 0 12px rgb(var(--k) / 0.6);
+}
+
+.detailsText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.detailsText strong {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.detailsText span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hint {
+  color: var(--faint);
+  font-size: 13.5px;
+}
+
+.clear {
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 48, 255, 0.3);
+  background: transparent;
+  color: rgba(225, 210, 255, 0.85);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear:hover {
+  border-color: rgba(181, 123, 255, 0.7);
+  color: #ffffff;
+}
+
+/* ---------- Directory ---------- */
+
+/* Student branches across the full width, then IEEE (two columns),
+   sponsors and startups side by side */
+.directory {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 64px 40px;
+  margin-top: 72px;
+}
+
+.group {
+  min-width: 0;
+}
+
+.group-branch {
+  grid-column: 1 / -1;
+  order: 0;
+}
+
+.group-ieee {
+  grid-column: span 2;
+  order: 1;
+}
+
+.group-sponsor {
+  order: 2;
+}
+
+.group-startup {
+  order: 3;
+}
+
+.group-branch .standList {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.group-ieee .standList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.groupCount {
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.standList {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(230, 225, 248, 0.86);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.stand:hover {
+  background: rgba(155, 48, 255, 0.1);
+  color: #ffffff;
+}
+
+.stand[aria-pressed="true"] {
+  border-color: rgba(181, 123, 255, 0.6);
+  background: rgba(155, 48, 255, 0.18);
+  color: #ffffff;
+}
+
+.standNum {
+  min-width: 24px;
+  color: rgba(181, 123, 255, 0.9);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Short code of an IEEE unit (AESS, WIE…), as a small tag */
+.standCode {
+  flex-shrink: 0;
+  min-width: 52px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(79, 179, 255, 0.12);
+  color: rgba(140, 205, 255, 0.95);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.standName {
+  min-width: 0;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group-branch .standList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .group-ieee {
+    grid-column: auto;
+  }
+
+  .group-branch .standList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group-ieee .standList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding: 120px 20px 28px;
+  }
+
+  .content {
+    padding: 0 16px 90px;
+  }
+
+  .search {
+    max-width: none;
+  }
+
+  .details {
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booth rect,
+  .boothLabel,
+  .filter,
+  .stand {
+    transition: none;
+  }
+}

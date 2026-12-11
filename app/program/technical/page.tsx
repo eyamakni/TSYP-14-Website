@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode, type RefObject } from "react";
+import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import styles from "./technical.module.css";
 import {
@@ -556,6 +557,12 @@ export default function TechnicalProgramPage() {
                                   <PinIcon />
                                   {item.location}
                                 </span>
+                              )}
+                              {item.link && (
+                                <Link href={item.link.href} className={styles.agendaLink}>
+                                  {item.link.label}
+                                  <span aria-hidden="true">→</span>
+                                </Link>
                               )}
                             </span>
                             {item.details && <AgendaDetails details={item.details} />}

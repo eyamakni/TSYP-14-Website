@@ -24,6 +24,7 @@ const PROGRAM_DROPDOWN = [
 
 const VENUE_DROPDOWN = [
   { label: "Congress Venue", href: "/venue/congress-venue" },
+  { label: "Exhibition Floor Plan", href: "/venue/exhibition" },
   { label: "Visa Requirements", href: "/venue/visa-requirements" },
 ];
 
