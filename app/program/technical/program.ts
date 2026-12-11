@@ -146,6 +146,12 @@ const SLOT_1: Session[] = [
     tag: "Workshop",
   },
   {
+    title: "From Model to Production: Building Scalable and Reliable AI Systems with MLOps",
+    room: "Cesar 6",
+    speaker: "Imen Selmi",
+    tag: "Workshop",
+  },
+  {
     title: "Energy & Sustainability – ENERWISE: Energy Optimization & Carbon Accounting (1/2)",
     room: "Cesar 7",
     speaker: "Khaled Mhamdi",
@@ -325,12 +331,6 @@ const SLOT_3: Session[] = [
     tag: "Workshop",
   },
   {
-    title: "From Model to Production: Building Scalable and Reliable AI Systems with MLOps",
-    room: "Cesar 6",
-    speaker: "Imen Selmi",
-    tag: "Workshop",
-  },
-  {
     title: "Building an Autonomous Mobile Robot (1/2)",
     room: "Cesar 7",
     speaker: "Montassar Hamza",
@@ -340,12 +340,6 @@ const SLOT_3: Session[] = [
     title: "Engineering careers in the age of AI",
     room: "Cesar Amphitheater",
     speaker: "IEEE Tunisia TAC : Abdelaziz Mediouni & Ibtissem Mallouche",
-    tag: "Talk",
-  },
-  {
-    title: "SIGHT SPARK: Igniting Ideas, Connecting Innovators, Empowering Humanity",
-    room: "Neptune",
-    speaker: "Amira Ouerfelli",
     tag: "Talk",
   },
   {
@@ -450,9 +444,9 @@ const SLOT_4: Session[] = [
     tag: "Workshop",
   },
   {
-    title: "Talk (MTTS Session)",
+    title: "SIGHT SPARK: Igniting Ideas, Connecting Innovators, Empowering Humanity",
     room: "Figuier",
-    speaker: "Dr. Zied Bouida",
+    speaker: "Amira Ouerfelli",
     tag: "Talk",
   },
   {
@@ -562,6 +556,10 @@ export const PROGRAM_DAYS: ProgramDay[] = [
             time: "3:15 – 3:45 PM",
             title: "Global IEEE Ecosystem",
             people: [
+              {
+                name: "Dr. Khaled B. Letaief",
+                role: "IEEE Communications Society: Connecting the World, Shaping the Future",
+              },
               { name: "Dr. Milos Manic & Chaima Bouattour", role: "IEEE IES" },
               { name: "Jinen Ben Said", role: "IEEE AESS" },
               { name: "Fairouz Stambouli & Chaima Ben Abdallah", role: "IEEE GRSS" },
@@ -583,14 +581,14 @@ export const PROGRAM_DAYS: ProgramDay[] = [
           },
           { time: "4:30 – 4:45 PM", title: "Musical Break" },
           {
-            time: "4:45 – 6:00 PM",
+            time: "4:45 – 6:05 PM",
             title: "The Knowledge Series",
             people: [
               { name: "Panel by Orange Foundation", role: "Startup and Entrepreneurship" },
               { name: "Riadh Boukhris", role: "BlueWorld AI Labs Talk" },
               {
-                name: "Dr. Khaled B. Letaief",
-                role: "IEEE Communications Society: Connecting the World, Shaping the Future",
+                name: "Iraqi Ali",
+                role: "IEEE TEMS SYP : Technical Product Owner Industry & Innovation Lead",
               },
             ],
           },
@@ -673,25 +671,26 @@ export const PROGRAM_DAYS: ProgramDay[] = [
             people: [{ name: "Abir Abid, Ahmed Aouididi & Mohamed Ali Zormati" }],
           },
           {
-            time: "10:00 – 10:15 AM",
+            time: "10:00 – 10:20 AM",
             title: "IEEE Interventions",
             people: [
               { name: "Dr. Zied Bouida", role: "IEEE MTT-S" },
               { name: "Amira Ouerfelli", role: "IEEE HTB" },
+              { name: "Iraqi Ali", role: "IEEE TEMS SYP" },
             ],
           },
           {
-            time: "10:15 – 10:30 AM",
+            time: "10:20 – 10:35 AM",
             title: "A Journey with IEEE: From Professional Growth to Global Leadership",
             people: [{ name: "Zhaojun (Steven) Li", role: "President-Elect, IEEE Systems Council" }],
           },
           {
-            time: "10:30 – 10:45 AM",
+            time: "10:35 – 10:50 AM",
             title: "Challenges and Opportunities in IEEE Region 8",
             people: [{ name: "Peter Nagy", role: "IEEE Region 8 Director-Elect" }],
           },
           {
-            time: "10:45 – 11:30 AM",
+            time: "10:50 – 11:35 AM",
             title: "IEEE Tunisia Section Units Awards",
             people: [
               { name: "Best IAS Student Branch Chapter", role: "IAS Tunisia Chapter" },
@@ -704,9 +703,9 @@ export const PROGRAM_DAYS: ProgramDay[] = [
               { name: "YP Tunisia Task Force Recognition", role: "IEEE YP Tunisia Affinity Group" },
             ],
           },
-          { time: "11:30 – 11:45 AM", title: "Sponsors' Closing Remarks" },
+          { time: "11:35 – 11:50 AM", title: "Sponsors' Closing Remarks" },
           {
-            time: "11:45 AM – 1:00 PM",
+            time: "11:50 AM – 1:00 PM",
             title: "Finalists Pitching & Q&A",
             people: [{ name: "Finalist Student Branches" }],
           },

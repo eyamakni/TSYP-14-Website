@@ -47,6 +47,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 192.25,
     "height": 192.25
   },
+  "/speakers/Maissa_daas - maîssa daas.png": {
+    "left": -0.29,
+    "top": -3.44,
+    "width": 100.29,
+    "height": 125.32
+  },
   "/speakers/Mehdi.png": {
     "left": -1.19,
     "top": -2.45,
@@ -58,6 +64,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "top": -24.57,
     "width": 100.0,
     "height": 139.56
+  },
+  "/speakers/Photo Rim Cherif Fehri - Rim Cherif Fehri.jpg": {
+    "left": -3.65,
+    "top": -20.79,
+    "width": 103.65,
+    "height": 145.11
   },
   "/speakers/Shuaybi.jpeg": {
     "left": -8.9,
@@ -136,6 +148,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "top": 0.0,
     "width": 141.41,
     "height": 141.41
+  },
+  "/speakers/images - Hela Lajmi.jpeg": {
+    "left": 0.0,
+    "top": -39.07,
+    "width": 100.0,
+    "height": 153.59
   },
   "/speakers/imen.jpg": {
     "left": -14.85,

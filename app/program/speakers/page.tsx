@@ -196,6 +196,13 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/PHOTO Boudour 2026 - Boudour AMMAR.jpeg",
     website: "",
   },
+    {
+    name: "Dr. Hela Lajmi",
+    country: "Tunisia",
+    position: "R8 MD Committee member, Secretary of IEEE ITSS Tunisia Chapter, the Counselor of ISIMG SB and the IEEE WIE Student Branch Affinity Group Advisor",
+    photo: "/speakers/images - Hela Lajmi.jpeg",
+    website: "",
+  },
   {
     name: "Amira Ouerfelli",
     country: "Tunisia",
