@@ -182,21 +182,9 @@ const SLOT_1: Session[] = [
     tag: "Talk",
   },
   {
-    title: "How Climate Decisions Are Made: From Global Negotiations to National Targets",
-    room: "Figuier",
-    speaker: "Hela Bouallegue",
-    tag: "Talk",
-  },
-  {
     title: "Designing High-Performance Retrieval Pipelines",
     room: "Laurier",
     speaker: "Hafedh Hichri",
-    tag: "Workshop",
-  },
-  {
-    title: "Inside the Chip: A Beginner's Guide to Digital Hardware Design",
-    room: "Jasmin",
-    speaker: "Raef Ben Jeddou",
     tag: "Workshop",
   },
   {
@@ -364,6 +352,18 @@ const SLOT_3: Session[] = [
     title: "Make It Happen: From Vision to Results",
     room: "Jasmin",
     speaker: "Tawfik Sallemi & Sahar Youssef",
+    tag: "Workshop",
+  },
+  {
+    title: "How Climate Decisions Are Made: From Global Negotiations to National Targets",
+    room: "Neptune",
+    speaker: "Hela Bouallegue",
+    tag: "Talk",
+  },
+  {
+    title: "Inside the Chip: A Beginner's Guide to Digital Hardware Design",
+    room: "Cesar 6",
+    speaker: "Raef Ben Jeddou",
     tag: "Workshop",
   },
   {
