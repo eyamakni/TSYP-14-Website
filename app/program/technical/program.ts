@@ -415,7 +415,7 @@ const SLOT_4: Session[] = [
   {
     title: "IEEE IAS Leadership & Career Roundtable",
     room: "Cesar 8",
-    speaker: "IAS Tunisia",
+    speaker: "Amira Tmar",
     tag: "Roundtable",
   },
   { title: "AESS Mentorship (2 hours)", room: "Cesar 4", speaker: "AESS Tunisia", tag: "Mentorship" },
@@ -675,6 +675,7 @@ export const PROGRAM_DAYS: ProgramDay[] = [
             people: [
               { name: "Dr. Zied Bouida", role: "IEEE MTT-S" },
               { name: "Amira Ouerfelli", role: "IEEE HTB" },
+              { name: "Amira Tmar", role: "IAS Tunisia Chapter" },
               { name: "Iraqi Ali", role: "IEEE TEMS SYP" },
             ],
           },
