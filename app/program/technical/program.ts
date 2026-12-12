@@ -224,12 +224,6 @@ const SLOT_2: Session[] = [
   { title: "AOTN: Architects on Stage, Round 1: 4 Finalists Pitch", room: "Hannibal Congress Room", tag: "AOTN" },
   { title: "IEEE Keyboard Typing Marathon: Mini-Contest & Info Session", room: "Cesar 1",speaker:"Lina Labidi", tag: "Challenge" },
   {
-    title: "Building a Grid that can Take the Heat (IEEE YP Climate & Sustainability Subcommittee)",
-    room: "Cesar 4",
-    speaker: "Zainab Abdelrazzak",
-    tag: "Workshop",
-  },
-  {
     title: "Toward Physical AI: Humanoid Robotics",
     room: "Cesar 6",
     speaker: "Mehdi Zayet & Mohamed Aziz Chouaibi",
