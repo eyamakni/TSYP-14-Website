@@ -564,7 +564,6 @@ export const PROGRAM_DAYS: ProgramDay[] = [
               { name: "Jinen Ben Said", role: "IEEE AESS" },
               { name: "Fairouz Stambouli & Chaima Ben Abdallah", role: "IEEE GRSS" },
               { name: "Lina Labidi", role: "IEEE KTM" },
-              { name: "Seif El Hajem", role: "IEEE Young Professionals" },
               { name: "Molka Weslati", role: "IEEE CS Symposium" },
             ],
           },
