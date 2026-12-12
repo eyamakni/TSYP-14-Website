@@ -331,9 +331,9 @@ const SLOT_3: Session[] = [
     tag: "Talk",
   },
   {
-    title: "From Seeing to Reasoning: The Evolution of Vision AI toward Agentic Intelligence",
+    title: "SIGHT SPARK: Igniting Ideas, Connecting Innovators, Empowering Humanity",
     room: "Palmier",
-    speaker: "Prof. Yousri Kessentini",
+    speaker: "Amira Ouerfelli",
     tag: "Talk",
   },
   {
@@ -444,9 +444,9 @@ const SLOT_4: Session[] = [
     tag: "Workshop",
   },
   {
-    title: "SIGHT SPARK: Igniting Ideas, Connecting Innovators, Empowering Humanity",
+    title: "From Seeing to Reasoning: The Evolution of Vision AI toward Agentic Intelligence",
     room: "Figuier",
-    speaker: "Amira Ouerfelli",
+    speaker: "Prof. Yousri Kessentini",
     tag: "Talk",
   },
   {
