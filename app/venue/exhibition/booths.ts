@@ -213,6 +213,7 @@ const SOUTH_Y = ZONES.expo1.y + ZONES.expo1.h - CELL_H - 10;
 const southX = (i: number, gapAfterRas = 0) => ROWS_X + 2 * CELL_W + i * CELL_W + gapAfterRas;
 
 const SOUTH_WALL: Booth[] = [
+  { id: "pes", name: "PES", full: "IEEE Power & Energy Society", kind: "ieee", area: "Expo 1, south wall", x: southX(-1, -24), y: SOUTH_Y, w: CELL_W - 2, h: CELL_H - 1 },
   { id: "ras-1", name: "RAS", full: "IEEE Robotics and Automation Society", kind: "ieee", area: "Expo 1, south wall", table: true, x: southX(0), y: SOUTH_Y, w: CELL_W - 2, h: CELL_H - 1 },
   { id: "ras-2", name: "RAS", full: "IEEE Robotics and Automation Society", kind: "ieee", area: "Expo 1, south wall", table: true, x: southX(1), y: SOUTH_Y, w: CELL_W - 2, h: CELL_H - 1 },
   { id: "sps", name: "SPS", full: "IEEE Signal Processing Society", kind: "ieee", area: "Expo 1, south wall", x: southX(2, 24), y: SOUTH_Y, w: CELL_W - 2, h: CELL_H - 1 },
