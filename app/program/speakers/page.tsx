@@ -77,7 +77,7 @@ const SPEAKERS: Speaker[] = [
   },
   {
     name: "Prof. Rim Cherif",
-    country: "Tunisia",
+    country: "Canada",
     position: "IEEE Ottawa Section Vice-Chair",
     photo: "/speakers/Photo Rim Cherif Fehri - Rim Cherif Fehri.jpg",
     website: "",
