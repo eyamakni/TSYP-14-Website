@@ -9,6 +9,7 @@ import {
   KINDS,
   ROW_LABELS,
   STARTUPS_LABEL,
+  STARTUPS_COUNT,
   VIEWBOX,
   ZONES,
   type Booth,
@@ -176,7 +177,7 @@ function Plan() {
         Expo 2
       </text>
       <text x={STARTUPS_LABEL.x} y={STARTUPS_LABEL.y} className={styles.hallMeta}>
-        Startups · 9 desks
+        Startups · {STARTUPS_COUNT} desks
       </text>
 
       <rect x={carthage.x} y={carthage.y} width={carthage.w} height={carthage.h} rx={10} className={styles.corridor} />

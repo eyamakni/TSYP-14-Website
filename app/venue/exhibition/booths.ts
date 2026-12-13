@@ -62,7 +62,7 @@ const NORTH_ITEMS: NorthItem[] = [
   { name: "HTB", size: 3.72, kind: "ieee", full: "IEEE Humanitarian Technologies Board" },
   { name: "AESS", size: 2.78, kind: "ieee", full: "IEEE Aerospace and Electronic Systems Society" },
   { door: true },
-  { name: "IFS", size: 3.72, kind: "ieee" },
+  { name: "IES", size: 3.72, kind: "ieee", full: "IEEE Industrial Electronics Society" },
   { door: true },
   { name: "GRSS", size: 2.78, kind: "ieee", full: "IEEE Geoscience and Remote Sensing Society" },
   { name: "CS", size: 2.78, kind: "ieee", full: "IEEE Computer Society" },
@@ -223,15 +223,35 @@ const SOUTH_WALL: Booth[] = [
 
 /* ---------- Expo 2: startup desks, by the corridor ---------- */
 
-const DESK_W = 80;
-const DESK_COLS = 3;
+const DESK_W = 64;
+const DESK_COLS = 4;
 const DESKS_X = ZONES.expo2.x + (ZONES.expo2.w - DESK_COLS * DESK_W) / 2;
 
-/** Nine desks in a 3 × 3 block. */
-const STARTUPS: Booth[] = Array.from({ length: 9 }, (_, i) => ({
+/**
+ * Fill the startups in here, one line per desk, in desk order (S1 to S8).
+ *   name: short label drawn on the desk (keep it short, about 10 characters)
+ *   full: full name shown in the details and the list (optional)
+ * Leave name empty ("") and the desk shows as "S1", "Startup desk 1", etc.
+ * The desks run left to right, top to bottom:
+ *   S1 S2 S3 S4
+ *   S5 S6 S7 S8
+ */
+const STARTUP_DESKS: { name: string; full?: string }[] = [
+  { name: "Instaware", full: "Instantaneous Awareness and Ware" }, // S1
+  { name: "Dhawily", full: "Dhawily" }, // S2
+  { name: "VOG", full: "VOG Creative Studio" }, // S3
+  { name: "TCODEX", full: "TCODEX" }, // S4
+  { name: "Tunisie Freelance", full: "Tunisie Freelance" }, // S5
+  { name: "FABRIX", full: "FABRIX" }, // S6
+  { name: "Unfrauded", full: "Unfrauded" }, // S7
+  { name: "Bstech.tn", full: "Bigshop Technology" }, // S8
+];
+
+/** Eight desks in a 4 × 2 block. */
+const STARTUPS: Booth[] = STARTUP_DESKS.map(({ name, full }, i) => ({
   id: `startup-${i + 1}`,
-  name: `S${i + 1}`,
-  full: `Startup desk ${i + 1}`,
+  name: name.trim() || `S${i + 1}`,
+  full: full?.trim() || (name.trim() ? undefined : `Startup desk ${i + 1}`),
   kind: "startup" as const,
   area: "Expo 2",
   x: DESKS_X + (i % DESK_COLS) * DESK_W + 1,
@@ -240,7 +260,8 @@ const STARTUPS: Booth[] = Array.from({ length: 9 }, (_, i) => ({
   h: CELL_H - 1,
 }));
 
-export const STARTUPS_LABEL = { x: ZONES.expo2.x + ZONES.expo2.w / 2, y: 160 + 3 * CELL_H + 22 };
+export const STARTUPS_LABEL = { x: ZONES.expo2.x + ZONES.expo2.w / 2, y: 160 + 2 * CELL_H + 20 };
+export const STARTUPS_COUNT = STARTUPS.length;
 
 export const BOOTHS: Booth[] = [
   ...northLayout.booths,
