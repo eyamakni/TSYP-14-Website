@@ -480,6 +480,48 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/heni.jpg",
     website: "",
   },
+  {
+    name: "Mohamed Ali Zormati",
+    country: "Tunisia",
+    position: "Technical Activities Committee Chair - IEEE Tunisia Section",
+    photo: "/speakers/mohamed-ali-zormati.jpg",
+    website: "",
+  },
+  {
+    name: "Chaima Ben Amor",
+    country: "Tunisia",
+    position: "Chapters Coordinator - IEEE Tunisia Section TAC",
+    photo: "/speakers/chaima-ben-amor.jpg",
+    website: "",
+  },
+  {
+    name: "Feten Ben Rejeb",
+    country: "Tunisia",
+    position: "IEEE/ODC Clubs Engagement and Support Coordinator - IEEE Tunisia Section",
+    photo: "/speakers/feten-ben-rejeb.jpg",
+    website: "",
+  },
+  {
+    name: "Mohamed Habib Allah Bibani",
+    country: "Tunisia",
+    position: "New Initiatives Coordinator - IEEE Tunisia Section TAC",
+    photo: "/speakers/mohamed-habib-allah-bibani.jpg",
+    website: "",
+  },
+  {
+    name: "Oumayma Charrad",
+    country: "Tunisia",
+    position: "Distinguished Lecturers Coordinator - IEEE Tunisia Section TAC",
+    photo: "/speakers/oumayma-charrad.jpg",
+    website: "",
+  },
+  {
+    name: "Rafed Jabri",
+    country: "Tunisia",
+    position: "TAC Taskforce for Activities Facilitation Chair - IEEE Tunisia Section",
+    photo: "/speakers/rafed-jabri.jpg",
+    website: "",
+  },
 ];
 
 const SPEAKERS_COUNT = SPEAKERS.length;

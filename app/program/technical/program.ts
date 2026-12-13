@@ -235,7 +235,7 @@ const SLOT_2: Session[] = [
     speaker: "Khaled Mhamdi",
     tag: "Workshop",
   },
-  { title: "Inside IEEE Tunisia Section Technical Activities", room: "Cesar Amphitheater", speaker: "Mohamed Ali Zormati", tag: "Talk" },
+  { title: "Inside IEEE Tunisia Section Technical Activities", room: "Cesar Amphitheater", speaker: "Mohamed Ali Zormati & Oumayma Charrad", tag: "Talk" },
   { 
     title: "The Pitch Lab", 
     room: "Neptune",
@@ -321,7 +321,7 @@ const SLOT_3: Session[] = [
   {
     title: "Engineering Careers in the Age of AI",
     room: "Cesar Amphitheater",
-    speaker: "IEEE Tunisia TAC: Abdelaziz Mediouni & Ibtissem Mallouche",
+    speaker: "By IEEE Tunisia TAC, Panelists: Abdelaziz Mediouni & Ibtissem Mallouche",
     tag: "Talk",
   },
   {

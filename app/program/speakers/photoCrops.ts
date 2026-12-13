@@ -155,6 +155,18 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 144.14,
     "height": 123.12
   },
+  "/speakers/chaima-ben-amor.jpg": {
+    "left": -9.44,
+    "top": -3.14,
+    "width": 109.44,
+    "height": 103.28
+  },
+  "/speakers/feten-ben-rejeb.jpg": {
+    "left": -11.25,
+    "top": -62.75,
+    "width": 132.04,
+    "height": 234.86
+  },
   "/speakers/frdws.jpg": {
     "left": -21.67,
     "top": -15.34,
@@ -239,11 +251,23 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 166.09,
     "height": 166.09
   },
+  "/speakers/mohamed-ali-zormati.jpg": {
+    "left": -29.0,
+    "top": -11.54,
+    "width": 147.85,
+    "height": 170.16
+  },
   "/speakers/mohamed-darweesh.jpeg": {
     "left": -9.61,
     "top": 0.0,
     "width": 145.34,
     "height": 141.55
+  },
+  "/speakers/mohamed-habib-allah-bibani.jpg": {
+    "left": -47.63,
+    "top": -20.46,
+    "width": 194.0,
+    "height": 194.0
   },
   "/speakers/mohamedd.jpeg": {
     "left": 0.0,
@@ -257,6 +281,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 148.9,
     "height": 130.64
   },
+  "/speakers/oumayma-charrad.jpg": {
+    "left": -46.02,
+    "top": -26.35,
+    "width": 185.5,
+    "height": 185.09
+  },
   "/speakers/peter.png": {
     "left": 0.0,
     "top": -5.92,
@@ -268,6 +298,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "top": -0.33,
     "width": 156.9,
     "height": 114.7
+  },
+  "/speakers/rafed-jabri.jpg": {
+    "left": -95.63,
+    "top": -21.93,
+    "width": 287.52,
+    "height": 191.68
   },
   "/speakers/rakia.jpeg": {
     "left": -22.75,
