@@ -263,6 +263,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 129.32,
     "height": 129.32
   },
+  "/speakers/lina.jpeg": {
+    "left": -39.24,
+    "top": -47.83,
+    "width": 173.05,
+    "height": 230.73
+  },
   "/speakers/mahdi.jpeg": {
     "left": -29.36,
     "top": 0.0,

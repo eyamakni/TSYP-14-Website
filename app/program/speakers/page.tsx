@@ -543,6 +543,13 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/IMG-20260330-WA0024 - Fairouz Stambouli.jpg",
     website: "",
   },
+  {
+    name: "Lina Labidi",
+    country: "Tunisia",
+    position: "IEEE Keyboard Typing Marathon Marketing Lead",
+    photo: "/speakers/lina.jpeg",
+    website: "",
+  },
 ];
 
 const SPEAKERS_COUNT = SPEAKERS.length;
