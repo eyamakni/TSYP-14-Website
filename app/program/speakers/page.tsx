@@ -144,6 +144,13 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
+    name: "Fairouz Stambouli",
+    country: "Germany",
+    position: "IEEE GRSS Treasurer",
+    photo: "/speakers/IMG-20260330-WA0024 - Fairouz Stambouli.jpg",
+    website: "",
+  },
+  {
     name: "Prof. Ryma Abassi",
     country: "Tunisia",
     position:
@@ -537,13 +544,6 @@ const SPEAKERS: Speaker[] = [
     website: "",
   },
   {
-    name: "Fairouz Stambouli",
-    country: "Tunisia",
-    position: "IEEE GRSS Treasurer",
-    photo: "/speakers/IMG-20260330-WA0024 - Fairouz Stambouli.jpg",
-    website: "",
-  },
-  {
     name: "Lina Labidi",
     country: "Tunisia",
     position: "IEEE Keyboard Typing Marathon Marketing Lead",
@@ -563,6 +563,7 @@ const COUNTRY_CODES: Record<string, string> = {
   canada: "ca",
   egypt: "eg",
   france: "fr",
+  germany: "de",
   greece: "gr",
   "hong kong": "hk",
   hungary: "hu",
