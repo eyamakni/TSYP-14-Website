@@ -163,7 +163,7 @@ const ROWS: { label: string; y: number; cells: [Cell[], Cell[]] }[] = [
         [null, "GOMYCODE", "sponsor"],
         [null, "Medis", "sponsor", 1, "Laboratoires Medis"],
         [null, "MAE", "sponsor", 1.5, "Assurances MAE"],
-        [null, "IIT", "sponsor", 1.5, "IIT, North American Private University"],
+        [null, "", "sponsor", 1.5], // free: IIT moved to the big booth at the end of Row 3
         [49, "IIT"],
         [48, "ISI"], [47, "ENIM"], [46, "ISET Nabeul"],
       ],
@@ -174,7 +174,12 @@ const ROWS: { label: string; y: number; cells: [Cell[], Cell[]] }[] = [
 const EXPO_1: Booth[] = ROWS.flatMap(({ label, y, cells }) =>
   cells.flatMap((line, side) => {
     let col = 0;
-    return line.map(([num, name, kind = "branch", cols = 1, full]) => {
+    return line.flatMap(([num, name, kind = "branch", cols = 1, full]) => {
+      // An empty name keeps the space free (no booth drawn)
+      if (!name) {
+        col += cols;
+        return [];
+      }
       const booth: Booth = {
         id: `${label}-${side}-${col}`.toLowerCase().replace(/\s+/g, "-"),
         name,
@@ -194,6 +199,19 @@ const EXPO_1: Booth[] = ROWS.flatMap(({ label, y, cells }) =>
 );
 
 export const ROW_LABELS = ROWS.map(({ label, y }) => ({ label, x: ROWS_X, y: y - 12 }));
+
+/** IIT's big booth mirrors ODC's, at the east end of Row 3. */
+const IIT: Booth = {
+  id: "iit",
+  name: "IIT",
+  full: "IIT, North American Private University",
+  kind: "sponsor",
+  area: "Expo 1, end of Row 3",
+  x: ROWS_X + 9 * CELL_W + GAP,
+  y: 420,
+  w: ODC_W,
+  h: 2 * CELL_H,
+};
 
 const ODC: Booth = {
   id: "odc",
@@ -267,6 +285,7 @@ export const BOOTHS: Booth[] = [
   ...northLayout.booths,
   ...EXPO_1,
   ODC,
+  IIT,
   ...SOUTH_WALL,
   ...STARTUPS,
 ];
