@@ -79,6 +79,7 @@ export const IEEE_PARTNERS: Organization[] = [
   { name: "IEEE GRSS", logo: "/partners/grss.webp", website: "https://www.grss-ieee.org" },
   { name: "IEEE HTB", logo: "/partners/htb.png", website: "https://ieeeht.org" },
   { name: "IEEE IES", logo: "/partners/ies.png", website: "https://www.ieee-ies.org" },
+  { name: "IEEE CAS Tunisia Chapter", logo: "/partners/cas.png", website: "https://ieee-cas.org" },
   { name: "IEEE SPS", logo: "/partners/sps.png", website: "https://signalprocessingsociety.org" },
   {
     name: "IEEE Technology and Engineering Management Society",

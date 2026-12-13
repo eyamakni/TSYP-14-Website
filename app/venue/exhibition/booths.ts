@@ -223,22 +223,24 @@ const SOUTH_WALL: Booth[] = [
 
 /* ---------- Expo 2: startup desks, by the corridor ---------- */
 
-const DESK_W = 60;
-const DESKS_X = ZONES.expo2.x + (ZONES.expo2.w - 4 * DESK_W) / 2;
+const DESK_W = 80;
+const DESK_COLS = 3;
+const DESKS_X = ZONES.expo2.x + (ZONES.expo2.w - DESK_COLS * DESK_W) / 2;
 
-const STARTUPS: Booth[] = Array.from({ length: 8 }, (_, i) => ({
+/** Nine desks in a 3 × 3 block. */
+const STARTUPS: Booth[] = Array.from({ length: 9 }, (_, i) => ({
   id: `startup-${i + 1}`,
   name: `S${i + 1}`,
   full: `Startup desk ${i + 1}`,
   kind: "startup" as const,
   area: "Expo 2",
-  x: DESKS_X + (i % 4) * DESK_W + 1,
-  y: 160 + (i < 4 ? 0 : CELL_H + 1),
+  x: DESKS_X + (i % DESK_COLS) * DESK_W + 1,
+  y: 160 + Math.floor(i / DESK_COLS) * (CELL_H + 1),
   w: DESK_W - 2,
   h: CELL_H - 1,
 }));
 
-export const STARTUPS_LABEL = { x: ZONES.expo2.x + ZONES.expo2.w / 2, y: 160 + 2 * CELL_H + 20 };
+export const STARTUPS_LABEL = { x: ZONES.expo2.x + ZONES.expo2.w / 2, y: 160 + 3 * CELL_H + 22 };
 
 export const BOOTHS: Booth[] = [
   ...northLayout.booths,

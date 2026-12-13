@@ -304,6 +304,15 @@
     grid-column: span 6;
   }
 
+  /* Two or three tiles on the last row: centre them */
+  .tileGrid:not(.tileGridLarge) > .tile:nth-child(4n + 1):nth-last-child(2) {
+    grid-column: 7 / span 6;
+  }
+
+  .tileGrid:not(.tileGridLarge) > .tile:nth-child(4n + 1):nth-last-child(3) {
+    grid-column: 4 / span 6;
+  }
+
   /* One tile would be left alone (4 + 1): finish with a centred 3 + 2 */
   .tileGrid:not(.tileGridLarge) > .tile:nth-child(4n + 1):nth-last-child(5) {
     grid-column: 4 / span 6;
