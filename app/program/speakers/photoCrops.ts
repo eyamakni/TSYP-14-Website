@@ -5,6 +5,12 @@
 export type PhotoCrop = { left: number; top: number; width: number; height: number };
 
 export const PHOTO_CROPS: Record<string, PhotoCrop> = {
+  "/speakers/1000066167 (1) - baha eddin.jpg": {
+    "left": -5.76,
+    "top": -1.23,
+    "width": 111.18,
+    "height": 144.39
+  },
   "/speakers/2024_12_20_13_08_IMG_4710 (2) - Ahmed Rekik.jpg": {
     "left": -34.21,
     "top": -46.16,
@@ -47,11 +53,23 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 100.0,
     "height": 155.44
   },
+  "/speakers/IMG-20260330-WA0024 - Fairouz Stambouli.jpg": {
+    "left": -32.83,
+    "top": -5.69,
+    "width": 179.28,
+    "height": 194.41
+  },
   "/speakers/IMG-20261118-WA0004 - Helmi Jebali.jpg": {
     "left": -17.02,
     "top": 0.0,
     "width": 157.23,
     "height": 157.01
+  },
+  "/speakers/IMG_2922 - baya bouchaala.jpeg": {
+    "left": -44.79,
+    "top": -0.55,
+    "width": 186.05,
+    "height": 193.13
   },
   "/speakers/KHADHAR Marouen.jpg": {
     "left": 0.0,

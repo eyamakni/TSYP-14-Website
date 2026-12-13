@@ -522,6 +522,27 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/rafed-jabri.jpg",
     website: "",
   },
+  {
+    name: "Baya Bouchaala",
+    country: "Tunisia",
+    position: "IEEE WIE Tunisia AG Chair / IEEE Region 8 CRSP Member / IEEE WIE Star global chair",
+    photo: "/speakers/IMG_2922 - baya bouchaala.jpeg",
+    website: "",
+  },
+  {
+    name: "Baha Eddine Hammou",
+    country: "Tunisia",
+    position: "Electrical Engineer in Embedded Systems",
+    photo: "/speakers/1000066167 (1) - baha eddin.jpg",
+    website: "",
+  },
+  {
+    name: "Fairouz Stambouli",
+    country: "Tunisia",
+    position: "IEEE GRSS Treasurer",
+    photo: "/speakers/IMG-20260330-WA0024 - Fairouz Stambouli.jpg",
+    website: "",
+  },
 ];
 
 const SPEAKERS_COUNT = SPEAKERS.length;

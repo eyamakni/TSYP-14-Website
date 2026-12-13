@@ -458,7 +458,7 @@ const SLOT_4: Session[] = [
   {
     title: "WIE Panel: Beyond Technical Excellence: Building Leadership, Confidence, and Impact",
     room: "Oliver",
-    speaker: "Prof. Winnie YE & Rim Cherif & Prof. Ryma Abassi",
+    speaker: "Panelists: Prof. Winnie YE, Rim Cherif & Prof. Ryma Abassi. Moderators: Baya Bouchaala & Baha Eddine Hammou",
     tag: "Panel",
   },
   {
