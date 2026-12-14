@@ -213,7 +213,20 @@ const SLOT_1: Session[] = [
     speaker: "Dr. Amal Jlassi",
     tag: "Workshop",
   },
-  { title: "IES Forum (1/2)", room: "Oliver", speaker: "IEEE IES Tunisia", tag: "Forum" },
+  {
+    title: "IES Forum (1/2)",
+    room: "Oliver",
+    speaker: "IEEE IES Tunisia · Moderator: Oumayma Masmoudi",
+    tag: "Forum",
+    parts: [
+      { time: "9:00 – 9:20 AM", title: "Introduction to IES & Hubs and Nodes" },
+      {
+        time: "9:30 – 10:30 AM",
+        title: "Panel: IES in Action: Academia, Startups & Industry",
+        speaker: "Moderator: Ahmed Rekik · Panelists: Ala Chalghaf, Chaima Bouattour & Yessmin Sallemi",
+      },
+    ],
+  },
   { title: "Industrial Visit 1", room: "Figaec Aero", tag: "Industrial Visit" },
   { title: "Challenge AESS & RAS", room: "Cesar 1", tag: "Challenge" },
   { title: "Challenge CAS & RFID", room: "Cesar 2", tag: "Challenge" },
@@ -304,7 +317,20 @@ const SLOT_2: Session[] = [
     speaker: "Dr. Amal Jlassi",
     tag: "Workshop",
   },
-  { title: "IES Forum (2/2)", room: "Oliver", speaker: "IEEE IES Tunisia", tag: "Forum" },
+  {
+    title: "IES Forum (2/2)",
+    room: "Oliver",
+    speaker: "IEEE IES Tunisia · Moderator: Oumayma Masmoudi",
+    tag: "Forum",
+    parts: [
+      {
+        time: "10:45 – 11:45 AM",
+        title: "Workshop: Beyond Traditional Testing: The Rise of AI-Powered Quality Engineering",
+        speaker: "Ayoub Mellouli",
+      },
+      { time: "11:45 AM – 12:30 PM", title: "Poster Session & Bingo Game" },
+    ],
+  },
   { title: "Challenge WIE, SSIT, TEMS & Entrepreneurship", room: "Cesar 2", tag: "Challenge" },
   { title: "Challenge IEEE SIGHT, CEDA & Systems Council", room: "Cesar 3", tag: "Challenge" },
   { title: "Challenge YP AG, CS Chapter & CN AG", room: "Cesar 8", tag: "Challenge" },
@@ -327,7 +353,7 @@ const SLOT_3: Session[] = [
   {
     title: "Engineering Careers in the Age of AI",
     room: "Cesar Amphitheater",
-    speaker: "By IEEE Tunisia TAC, Panelists: Abdelaziz Mediouni & Ibtissem Mallouche",
+    speaker: "By IEEE Tunisia TAC, Panelists: Abdelaziz Mediouni & Ibtissem Malouche",
     tag: "Talk",
   },
   {
@@ -422,7 +448,7 @@ const SLOT_4: Session[] = [
   {
     title: "Design Thinking",
     room: "Cesar 6",
-    speaker: "Ibtissem Mallouche",
+    speaker: "Ibtissem Malouche",
     tag: "Workshop",
   },
   {

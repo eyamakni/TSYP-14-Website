@@ -550,6 +550,43 @@ const SPEAKERS: Speaker[] = [
     photo: "/speakers/lina.jpeg",
     website: "",
   },
+  {
+    name: "Oumayma Masmoudi",
+    country: "Tunisia",
+    position:
+      "Technical Implementation Consultant at ADP Tunisia | Chapter Operations Coordinator, IEEE IES Tunisia Section Chapter",
+    photo: "/speakers/oumayma-masmoudi.jpg",
+    website: "",
+  },
+  {
+    name: "Chaima Bouattour",
+    country: "Tunisia",
+    position:
+      "IES Hubs & Nodes North & South Africa Lead | IEEE IES Tunisia Chapter Student Representative",
+    photo: "/speakers/chaima-bouattour.jpg",
+    website: "",
+  },
+  {
+    name: "Yessmin Sallemi",
+    country: "Tunisia",
+    position: "Feature Domain Modeling Engineer | IEEE IES Tunisia Section Graphic Designer",
+    photo: "/speakers/yessmin-sallemi.jpg",
+    website: "",
+  },
+  {
+    name: "Ayoub Mellouli",
+    country: "Tunisia",
+    position: "Software Development Engineer in Test (SDET) at ServicePower",
+    photo: "/speakers/ayoub-mellouli.jpg",
+    website: "",
+  },
+  {
+    name: "Dr. Ibtissem Malouche",
+    country: "Tunisia",
+    position: "Engineering Director | Former Engineering Director at STMicroelectronics",
+    photo: "/speakers/ibtissem-malouche.jpg",
+    website: "",
+  },
 ];
 
 const SPEAKERS_COUNT = SPEAKERS.length;

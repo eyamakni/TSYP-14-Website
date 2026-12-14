@@ -173,11 +173,23 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 144.14,
     "height": 123.12
   },
+  "/speakers/ayoub-mellouli.jpg": {
+    "left": -21.99,
+    "top": -1.19,
+    "width": 132.46,
+    "height": 110.5
+  },
   "/speakers/chaima-ben-amor.jpg": {
     "left": -9.44,
     "top": -3.14,
     "width": 109.44,
     "height": 103.28
+  },
+  "/speakers/chaima-bouattour.jpg": {
+    "left": -63.37,
+    "top": -91.51,
+    "width": 224.1,
+    "height": 298.79
   },
   "/speakers/feten-ben-rejeb.jpg": {
     "left": -11.25,
@@ -220,6 +232,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "top": -20.57,
     "width": 195.61,
     "height": 199.99
+  },
+  "/speakers/ibtissem-malouche.jpg": {
+    "left": 0.0,
+    "top": -7.95,
+    "width": 100.0,
+    "height": 182.93
   },
   "/speakers/ilias.jpg": {
     "left": -22.03,
@@ -311,6 +329,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 185.5,
     "height": 185.09
   },
+  "/speakers/oumayma-masmoudi.jpg": {
+    "left": -76.87,
+    "top": -5.88,
+    "width": 247.07,
+    "height": 164.71
+  },
   "/speakers/peter.png": {
     "left": 0.0,
     "top": -5.92,
@@ -382,6 +406,12 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "top": 0.0,
     "width": 100.0,
     "height": 100.0
+  },
+  "/speakers/yessmin-sallemi.jpg": {
+    "left": -49.81,
+    "top": -47.25,
+    "width": 190.7,
+    "height": 254.26
   },
   "/speakers/yousri.jpg": {
     "left": -7.99,
