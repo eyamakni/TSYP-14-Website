@@ -52,6 +52,10 @@
   --k: 255 111 177;
 }
 
+.gallery {
+  --k: 45 212 191;
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -279,7 +283,7 @@
   width: 100%;
   min-width: 900px;
   height: auto;
-  aspect-ratio: 1200 / 600;
+  aspect-ratio: 1260 / 600;
   font-family: var(--font-inter), "Inter", sans-serif;
   user-select: none;
 }
@@ -518,6 +522,10 @@
 
 .group-startup {
   order: 3;
+}
+
+.group-gallery {
+  order: 4;
 }
 
 .group-branch .standList {
