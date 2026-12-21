@@ -144,6 +144,11 @@ body {
   gap: 32px;
 }
 .nav-mobile-menu.open { display: flex; }
+/* Eight top-level items need about 1200px; below that, use the menu button. */
+@media (max-width: 1199px) {
+  .nav-links      { display: none !important; }
+  .nav-hamburger  { display: flex !important; }
+}
 
 /* About grid */
 .about-grid {
@@ -170,9 +175,6 @@ body {
 
 /* ── < 768px ── */
 @media (max-width: 767px) {
-  /* Navbar */
-  .nav-links      { display: none !important; }
-  .nav-hamburger  { display: flex !important; }
 
   /* About */
   .about-grid {

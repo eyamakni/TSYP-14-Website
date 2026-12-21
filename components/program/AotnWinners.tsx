@@ -7,7 +7,7 @@ const PODIUM = [
   { place: "3rd", team: "TBS", color: "#d97706", height: 92 },
 ];
 
-export default function AotnWinners() {
+export default function AotnWinners({ showLink = true }: { showLink?: boolean }) {
   return (
     <section style={{ padding: "48px 24px 0" }} aria-labelledby="aotn-winners">
       <div
@@ -34,9 +34,9 @@ export default function AotnWinners() {
             The congress-wide competition of TSYP 14, held apart from the society challenges, where student branches
             competed to best carry the spirit of the Noosphere.
           </p>
-          <Link href="/program/aotn" style={{ display: "inline-block", marginTop: "16px", fontSize: "14px", fontWeight: 600, color: "#d2beff" }}>
+          {showLink && <Link href="/program/aotn" style={{ display: "inline-block", marginTop: "16px", fontSize: "14px", fontWeight: 600, color: "#d2beff" }}>
             About AOTN →
-          </Link>
+          </Link>}
         </div>
 
         <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px", alignItems: "end" }}>

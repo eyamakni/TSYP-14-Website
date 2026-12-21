@@ -2,7 +2,7 @@
   position: relative;
   z-index: 2;
   width: min(760px, calc(100vw - 32px));
-  margin: 36px auto 0;
+  margin: 0 auto;
   padding: 30px 56px 32px;
   border-radius: 24px;
   text-align: center;
@@ -77,6 +77,7 @@
 }
 
 .congrats {
+  font-family: var(--font-jakarta), sans-serif;
   font-size: clamp(15px, 1.5vw, 18px);
   line-height: 1.5;
   color: rgba(235, 232, 245, 0.88);
@@ -102,10 +103,8 @@
 .wonder em {
   /* small gap so the italic "!" is not clipped by the gradient box */
   padding-right: 0.08em;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-style: normal;
+  font-weight: 700;
   /* text-shadow would show through the clipped gradient */
   text-shadow: none;
   filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.9));

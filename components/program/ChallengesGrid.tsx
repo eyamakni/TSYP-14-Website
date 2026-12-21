@@ -5,7 +5,6 @@ import { motion, useInView } from "framer-motion";
 import { Challenge, CHALLENGES } from "@/app/program/challenges/challenges";
 import { WINNERS, Podium } from "@/app/recap/winners";
 import WinnersBack from "@/components/program/WinnersBack";
-import AotnWinners from "@/components/program/AotnWinners";
 
 const EASE = [0.16, 1, 0.3, 1] as [
   number,
@@ -880,7 +879,7 @@ export default function ChallengesGrid({ winnersMode = false }: { winnersMode?: 
                 "transparent",
             }}
           >
-            {winnersMode ? "Challenge Winners" : "Challenges"}
+            Challenges
           </span>
         </motion.h1>
       </section>
@@ -896,7 +895,6 @@ export default function ChallengesGrid({ winnersMode = false }: { winnersMode?: 
         }}
       />
 
-      {winnersMode && <AotnWinners />}
 
       {/* CARDS */}
 

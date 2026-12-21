@@ -43,6 +43,9 @@ export default function MindMesh() {
           <h1 className={s.brand} style={{ ...RECAP_TITLE, margin: undefined }}>
             Mind<span style={RECAP_ACCENT}>Mesh</span>
           </h1>
+        </div>
+        {/* Bottom left of the first screen; it scrolls away with the globe. */}
+        <div className={s.stat}>
           <div className={s.statBig}>{fmt(m.connections)}</div>
           <div className={s.statLabel}>connections</div>
         </div>
@@ -61,7 +64,6 @@ export default function MindMesh() {
           <h2 className={s.heading}>Most interconnected branches</h2>
           <ol>{m.bonds.map((b, i) => row(`b${i}`, <>{b.a} <span className={s.amp}>&amp;</span> {b.b}</>, b.n, "links", { kind: "pair", a: b.a, b: b.b }))}</ol>
         </section>
-        <p className={s.hint}>Select a result to light it up on the globe.</p>
       </aside>
 
       <section className={s.about} aria-labelledby="about-mindmesh">

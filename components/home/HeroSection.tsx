@@ -3,7 +3,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import React, { useState, useEffect } from "react";
 import ParticleCanvas from "./ParticleCanvas";
-import Tsyp15Banner from "./Tsyp15Banner";
 import DemiSphere from "./DemiSphere";
 
 const EVENT_START = new Date("2026-12-14T00:00:00");
@@ -52,7 +51,7 @@ function CyclingWord() {
           style={{
             display: "block",
             transformOrigin: "center center",
-            fontSize: "clamp(14px, 1.4vw, 18px)",
+            fontSize: "clamp(16px, 1.8vw, 22px)",
             fontWeight: 400,
             color: word.color,
             fontFamily: "var(--font-inter), 'Inter', sans-serif",
@@ -137,7 +136,7 @@ function MiniCountdown() {
 const SPRING = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 const HEADLINE_STYLE: React.CSSProperties = {
-  fontSize: "clamp(24px, 4.4vw, 56px)",
+  fontSize: "clamp(24px, 5.5vw, 68px)",
   fontWeight: 800,
   lineHeight: 1.1,
   letterSpacing: "-0.02em",
@@ -318,7 +317,6 @@ function StatsRow() {
 
 export default function HeroSection() {
   return (
-    <>
     <section
       className="hero-min-h"
       style={{
@@ -370,12 +368,12 @@ export default function HeroSection() {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "flex-start",
+          justifyContent: "center",
           position: "relative",
           zIndex: 10,
           textAlign: "center",
           padding: "0 24px",
-          paddingTop: "clamp(110px, 17vh, 150px)",
+          paddingTop: "150px",
           paddingBottom: "80px",
         }}
       >
@@ -417,7 +415,7 @@ export default function HeroSection() {
         >
           <span
             style={{
-              fontSize: "clamp(14px, 1.4vw, 18px)",
+              fontSize: "clamp(16px, 1.8vw, 22px)",
               fontWeight: 400,
               color: "rgba(255,255,255,0.55)",
               letterSpacing: "0.08em",
@@ -431,117 +429,99 @@ export default function HeroSection() {
           <CyclingWord />
         </motion.div>
 
-        <Tsyp15Banner />
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.3, duration: 0.6, ease: SPRING }}
+          style={{
+            marginTop: "16px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "20px",
+            flexWrap: "wrap",
+          }}
+        >
+          <span
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "rgba(180,150,255,0.7)",
+              letterSpacing: "0.05em",
+              fontFamily: "var(--font-inter), 'Inter', sans-serif",
+            }}
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Medina Congress Center, Yasmine Hammamet, Tunisia
+          </span>
+
+          <span
+            style={{
+              display: "block",
+              width: "1px",
+              height: "12px",
+              background: "rgba(155,48,255,0.25)",
+            }}
+          />
+
+          <span
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "rgba(180,150,255,0.7)",
+              letterSpacing: "0.05em",
+              fontFamily: "var(--font-inter), 'Inter', sans-serif",
+            }}
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            {EVENT_DATE_LABEL}
+          </span>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.5, duration: 0.7, ease: SPRING }}
+          className="hero-stats-mt"
+          style={{ marginTop: "127px" }}
+        >
+          <StatsRow />
+        </motion.div>
       </div>
 
       <DemiSphere />
     </section>
-
-    {/* Where, when and how many: right under the hero. */}
-    <section
-      style={{
-        position: "relative",
-        background: "#000",
-        padding: "56px 24px 64px",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        textAlign: "center",
-        fontFamily: "var(--font-inter), 'Inter', sans-serif",
-      }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2, duration: 0.6, ease: SPRING }}
-        style={{
-          marginTop: "16px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "20px",
-          flexWrap: "wrap",
-        }}
-      >
-        <span
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            fontSize: "14px",
-            fontWeight: 500,
-            color: "rgba(180,150,255,0.7)",
-            letterSpacing: "0.05em",
-            fontFamily: "var(--font-inter), 'Inter', sans-serif",
-          }}
-        >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          Medina Congress Center, Yasmine Hammamet, Tunisia
-        </span>
-
-        <span
-          style={{
-            display: "block",
-            width: "1px",
-            height: "12px",
-            background: "rgba(155,48,255,0.25)",
-          }}
-        />
-
-        <span
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            fontSize: "14px",
-            fontWeight: 500,
-            color: "rgba(180,150,255,0.7)",
-            letterSpacing: "0.05em",
-            fontFamily: "var(--font-inter), 'Inter', sans-serif",
-          }}
-        >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          {EVENT_DATE_LABEL}
-        </span>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.35, duration: 0.7, ease: SPRING }}
-                  style={{ marginTop: "36px" }}
-      >
-        <StatsRow />
-      </motion.div>
-    </section>
-    </>
   );
 }

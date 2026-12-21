@@ -4,24 +4,34 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
-const LINKS = ["Home", "Recap", "The Noosphere", "AOTN", "Program", "Venue", "Partners", "About Us"];
+const LINKS = ["Home", "The Noosphere", "Program", "Competitions", "Partners", "Student Branches", "Venue", "Organizing Committee"];
 
 const LINK_HREFS: Record<string, string> = {
   Home: "/",
-  Recap: "/recap/presence",
   "The Noosphere": "/noosphere",
-  "AOTN": "/program/aotn",
   Program: "/program/technical",
-  Venue: "/venue/congress-venue",
+  Competitions: "/program/challenges",
   Partners: "/partners",
-  "About Us": "/about",
+  "Student Branches": "/recap/repartition",
+  Venue: "/venue/congress-venue",
+  "Organizing Committee": "/about",
 };
 
 const PROGRAM_DROPDOWN = [
   { label: "Technical Program", href: "/program/technical" },
   { label: "Speakers", href: "/program/speakers" },
+];
+
+const COMPETITIONS_DROPDOWN = [
   { label: "Challenges", href: "/program/challenges" },
+  { label: "Architects of the Noosphere", href: "/program/aotn" },
   { label: "Orange AI Hackathon", href: "/program/orange-ai-hackathon" },
+  { label: "MindMesh", href: "/recap/mindmesh" },
+];
+
+const STUDENT_BRANCHES_DROPDOWN = [
+  { label: "Hotels & Booths", href: "/recap/repartition" },
+  { label: "Attendance", href: "/recap/presence" },
 ];
 
 const VENUE_DROPDOWN = [
@@ -30,16 +40,10 @@ const VENUE_DROPDOWN = [
   { label: "Visa Requirements", href: "/venue/visa-requirements" },
 ];
 
-const RECAP_DROPDOWN = [
-  { label: "Hotel & Booth Repartition", href: "/recap/repartition" },
-  { label: "MindMesh", href: "/recap/mindmesh" },
-  { label: "Attendance", href: "/recap/presence" },
-  { label: "Challenge Winners", href: "/recap/winners" },
-];
-
 const DROPDOWNS: Record<string, { label: string; href: string }[]> = {
-  Recap: RECAP_DROPDOWN,
   Program: PROGRAM_DROPDOWN,
+  Competitions: COMPETITIONS_DROPDOWN,
+  "Student Branches": STUDENT_BRANCHES_DROPDOWN,
   Venue: VENUE_DROPDOWN,
 };
 

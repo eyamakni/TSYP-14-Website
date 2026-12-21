@@ -3,14 +3,15 @@
 import { motion } from "framer-motion";
 import s from "./tsyp15.module.css";
 
-/** Handing over to the next congress: shown in the hero, under the title. */
+/** Handing over to the next congress: shown right under the hero. */
 export default function Tsyp15Banner() {
   return (
     <motion.a
       className={s.banner}
       initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.5, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       href="https://enit.ieee.tn/"
       target="_blank"
       rel="noopener noreferrer"

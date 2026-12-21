@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import ChallengesGrid from "@/components/program/ChallengesGrid";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Challenge Winners | TSYP 14 Recap" };
-
+// Merged into the challenges page, which now shows each challenge's winners.
 export default function WinnersPage() {
-  return <ChallengesGrid winnersMode />;
+  redirect("/program/challenges");
 }

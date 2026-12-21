@@ -7,8 +7,8 @@ export const standOf = (a: Assignment) => (a.booth ? Number(a.booth) : null);
 
 /** One colour per hotel, used on the wheel, the cards, the table and the hall plan. */
 export const HOTEL_COLOR: Record<string, string> = {
-  "Diar Medina": "#a855f7",
-  "TMK flora park": "#ec4899",
-  Mehari: "#6366f1",
+  "Diar Medina": "#b9a6e8",
+  "TMK flora park": "#d9a5bd",
+  Mehari: "#8fa8d6",
 };
-export const colorOf = (a: Assignment) => HOTEL_COLOR[a.hotel] ?? "#a855f7";
+export const colorOf = (a: Assignment) => HOTEL_COLOR[a.hotel] ?? "#b9a6e8";

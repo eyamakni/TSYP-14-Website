@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import styles from "./aotn.module.css";
+import AotnWinners from "@/components/program/AotnWinners";
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
@@ -87,6 +88,10 @@ export default function AotnPage() {
               spirit of the Noosphere at TSYP XIV.
             </p>
           </motion.header>
+
+          <div style={{ margin: "-8px -24px 56px" }}>
+            <AotnWinners showLink={false} />
+          </div>
 
           <div className={styles.resourcesGrid}>
             {RESOURCES.map((resource, index) => (

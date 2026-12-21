@@ -66,7 +66,7 @@ export default function Repartition() {
         </header>
 
         <div className={s.grid}>
-          <section className={`${s.glass} ${s.wheelPanel}`} aria-label="Wheel">
+          <section className={s.wheelPanel} aria-label="Wheel">
             <div
               className={s.wheelWrap}
               onMouseMove={(e) => {
@@ -79,8 +79,8 @@ export default function Repartition() {
               <svg className={s.wheel} viewBox="0 0 400 400" style={{ transform: `rotate(${rotation}deg)` }} aria-hidden>
                 <defs>
                   <radialGradient id="hub" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#2a1450" />
-                    <stop offset="100%" stopColor="#07030f" />
+                    <stop offset="0%" stopColor="#0d0a16" />
+                    <stop offset="100%" stopColor="#0d0a16" />
                   </radialGradient>
                 </defs>
                 {CIRCLE.map((a, i) => {
@@ -90,9 +90,9 @@ export default function Repartition() {
                     <g key={a.turn} opacity={faded(a) ? 0.22 : 1}>
                       <path
                         d={`M200 200 L${point(i * SEG)} A${R} ${R} 0 0 1 ${point((i + 1) * SEG)} Z`}
-                        fill={c}
-                        fillOpacity={on ? 0.95 : i % 2 ? 0.2 : 0.12}
-                        stroke="#04020a"
+                        fill={on ? c : i % 2 ? "#1a1528" : "#141022"}
+                        fillOpacity={on ? 0.85 : 1}
+                        stroke="#07050d"
                         strokeWidth={0.8}
                         onMouseEnter={() => setHover(a)}
                         onClick={() => select(a)}
@@ -101,7 +101,8 @@ export default function Repartition() {
                       <path
                         d={`M${point(i * SEG + 0.4, 196)} A196 196 0 0 1 ${point((i + 1) * SEG - 0.4, 196)}`}
                         stroke={c}
-                        strokeWidth={5}
+                        strokeWidth={3}
+                        strokeOpacity={0.8}
                         fill="none"
                         pointerEvents="none"
                       />
@@ -116,14 +117,14 @@ export default function Repartition() {
                       y={2.6}
                       fontSize={7.4}
                       fontWeight={selected === a ? 700 : 500}
-                      fill={selected === a ? "#ffffff" : "#e4dbf7"}
+                      fill={selected === a ? "#0b0817" : "#b8b2c8"}
                       opacity={faded(a) ? 0.3 : 1}
                     >
                       {a.sb.length > 24 ? `${a.sb.slice(0, 23)}…` : a.sb}
                     </text>
                   </g>
                 ))}
-                <circle cx={200} cy={200} r={50} fill="url(#hub)" stroke="#d2beff" strokeOpacity={0.5} strokeWidth={0.8} />
+                <circle cx={200} cy={200} r={50} fill="url(#hub)" stroke="#ffffff" strokeOpacity={0.14} strokeWidth={0.8} />
               </svg>
               <div className={s.hubText} aria-hidden>
                 <span>Turn</span>
@@ -141,7 +142,7 @@ export default function Repartition() {
           </section>
 
           <div className={s.side}>
-            <section className={`${s.glass} ${s.result}`} style={tint(colorOf(selected))} aria-live="polite">
+            <section className={s.result} style={tint(colorOf(selected))} aria-live="polite">
               <div className={s.resultTop}>
                 <span className={s.eyebrow}>Turn {selected.turn} of {CIRCLE.length}</span>
                 <span className={s.steps}>
@@ -161,7 +162,7 @@ export default function Repartition() {
               {HOTELS.map((h) => (
                 <button
                   key={h.name}
-                  className={`${s.glass} ${s.hotel}`}
+                  className={s.hotel}
                   style={tint(h.color)}
                   aria-pressed={hotel === h.name}
                   onClick={() => setHotel(hotel === h.name ? null : h.name)}
@@ -183,20 +184,21 @@ export default function Repartition() {
           </div>
         </div>
 
-        <section className={`${s.glass} ${s.hall}`} aria-label="Exposition hall">
+        <section className={s.hall} aria-label="Exposition hall">
           <div className={s.hallHead}>
             <div>
               <div className={s.eyebrow}>Exposition hall</div>
               <h2 className={s.hallTitle}>
                 {standOf(selected) ? (
                   <>
-                    Stand {selected.booth} · <span style={{ color: colorOf(selected) }}>{selected.sb}</span>
+                    Stand {selected.booth} · {selected.sb}
                   </>
                 ) : (
                   `${selected.sb} has no stand`
                 )}
               </h2>
             </div>
+            <a className={s.planLink} href="/venue/exhibition/">Full exhibition floor plan, with sponsor booths →</a>
             <div className={s.legend}>
               {HOTELS.map((h) => (
                 <span key={h.name} style={tint(h.color)}>
@@ -215,7 +217,7 @@ export default function Repartition() {
           </div>
         </section>
 
-        <section className={`${s.glass} ${s.list}`} aria-label="Assignments">
+        <section className={s.list} aria-label="Assignments">
           <h2 className={s.listTitle}>{hotel ?? "All assignments"}</h2>
           <div className={s.tableWrap}>
             <table>
@@ -239,6 +241,7 @@ export default function Repartition() {
                     <td>{a.booth ?? "–"}</td>
                     <td>
                       <span className={s.chip} style={tint(colorOf(a))}>
+                        <i className={s.dot} />
                         {a.hotel}
                       </span>
                     </td>

@@ -1,5 +1,5 @@
 import HeroSection from "@/components/home/HeroSection";
-import CountdownSection from "@/components/home/CountdownSection";
+import Tsyp15Banner from "@/components/home/Tsyp15Banner";
 import AboutSection from "@/components/home/AboutSection";
 import ThemeSection from "@/components/home/ThemeSection";
 import WhoWeAreSection from "@/components/home/WhoWeAreSection";
@@ -11,7 +11,9 @@ export default function Home() {
     <>
       <main>
         <HeroSection />
-        <CountdownSection />
+        <section style={{ padding: "72px 0 96px", background: "#000" }}>
+          <Tsyp15Banner />
+        </section>
         <AboutSection />
         <HostsSection />
         <WhoWeAreSection />

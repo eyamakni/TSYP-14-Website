@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function RecapPage() {
-  redirect("/recap/presence");
+  redirect("/recap/repartition");
 }
