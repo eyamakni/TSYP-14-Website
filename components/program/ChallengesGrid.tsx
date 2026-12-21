@@ -109,6 +109,83 @@ function CalendarIcon() {
    SPECIFICATION DROPDOWN
 ───────────────────────────────────── */
 
+/** Specification and recording links, shown on the back of every card. */
+function ChallengeActions({ challenge }: { challenge: Challenge }) {
+  return (
+    <div
+      style={{
+        marginTop: "auto",
+        display: "flex",
+        gap: "8px",
+        width: "100%",
+      }}
+    >
+      {/* Specification */}
+
+      <SpecificationButton
+        challenge={challenge}
+      />
+
+      {/* Record */}
+
+      {challenge.recordLink && (
+        <button
+          onClick={() =>
+            window.open(
+              challenge.recordLink,
+              "_blank",
+              "noopener,noreferrer"
+            )
+          }
+          style={{
+            flex: 1,
+            padding: "9px 8px",
+            background:
+              "rgba(255,255,255,0.035)",
+            color:
+              "rgba(255,255,255,0.85)",
+            fontSize: "8.5px",
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            borderRadius: "8px",
+            border:
+              "1px solid rgba(155,48,255,0.25)",
+            cursor: "pointer",
+            boxShadow:
+              "0 0 10px rgba(155,48,255,0.06)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "5px",
+            transition:
+              "background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background =
+              "rgba(155,48,255,0.12)";
+            e.currentTarget.style.boxShadow =
+              "0 0 20px rgba(155,48,255,0.2)";
+            e.currentTarget.style.transform =
+              "translateY(-1px)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background =
+              "rgba(255,255,255,0.035)";
+            e.currentTarget.style.boxShadow =
+              "0 0 10px rgba(155,48,255,0.06)";
+            e.currentTarget.style.transform =
+              "translateY(0)";
+          }}
+        >
+          <PlayIcon />
+          Record
+        </button>
+      )}
+    </div>
+  );
+}
+
 function SpecificationButton({
   challenge,
 }: {
@@ -454,7 +531,7 @@ function ChallengeCard({
             {/* ─────────────────────────────
                 BACK
             ───────────────────────────── */}
-            {winners ? <WinnersBack challenge={challenge} winners={winners} /> : (
+            {winners ? <WinnersBack challenge={challenge} winners={winners} actions={<ChallengeActions challenge={challenge} />} /> : (
 
             <div
               className="flip-card-back"
@@ -650,79 +727,7 @@ function ChallengeCard({
                 )}
               </div>
 
-              {/* CTA Buttons */}
-
-              <div
-                style={{
-                  marginTop: "auto",
-                  display: "flex",
-                  gap: "8px",
-                  width: "100%",
-                }}
-              >
-                {/* Specification */}
-
-                <SpecificationButton
-                  challenge={challenge}
-                />
-
-                {/* Record */}
-
-                {challenge.recordLink && (
-                  <button
-                    onClick={() =>
-                      window.open(
-                        challenge.recordLink,
-                        "_blank",
-                        "noopener,noreferrer"
-                      )
-                    }
-                    style={{
-                      flex: 1,
-                      padding: "9px 8px",
-                      background:
-                        "rgba(255,255,255,0.035)",
-                      color:
-                        "rgba(255,255,255,0.85)",
-                      fontSize: "8.5px",
-                      fontWeight: 700,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      borderRadius: "8px",
-                      border:
-                        "1px solid rgba(155,48,255,0.25)",
-                      cursor: "pointer",
-                      boxShadow:
-                        "0 0 10px rgba(155,48,255,0.06)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "5px",
-                      transition:
-                        "background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background =
-                        "rgba(155,48,255,0.12)";
-                      e.currentTarget.style.boxShadow =
-                        "0 0 20px rgba(155,48,255,0.2)";
-                      e.currentTarget.style.transform =
-                        "translateY(-1px)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background =
-                        "rgba(255,255,255,0.035)";
-                      e.currentTarget.style.boxShadow =
-                        "0 0 10px rgba(155,48,255,0.06)";
-                      e.currentTarget.style.transform =
-                        "translateY(0)";
-                    }}
-                  >
-                    <PlayIcon />
-                    Record
-                  </button>
-                )}
-              </div>
+              <ChallengeActions challenge={challenge} />
             </div>
             )}
           </div>

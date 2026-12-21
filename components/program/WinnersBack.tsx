@@ -1,4 +1,5 @@
 import type { Challenge } from "@/app/program/challenges/challenges";
+import type { ReactNode } from "react";
 import type { Podium } from "@/app/recap/winners";
 
 const MEDALS = [
@@ -8,7 +9,7 @@ const MEDALS = [
   { label: "4th", color: "#a78bfa" },
 ];
 
-export default function WinnersBack({ challenge, winners }: { challenge: Challenge; winners: Podium[] }) {
+export default function WinnersBack({ challenge, winners, actions }: { challenge: Challenge; winners: Podium[]; actions?: ReactNode }) {
   return (
     <div
       className="flip-card-back"
@@ -17,7 +18,7 @@ export default function WinnersBack({ challenge, winners }: { challenge: Challen
         display: "flex",
         flexDirection: "column",
         padding: "20px 16px",
-        gap: "12px",
+        gap: "10px",
       }}
     >
       <div style={{ fontSize: "8.5px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(155,48,255,0.8)" }}>
@@ -26,7 +27,7 @@ export default function WinnersBack({ challenge, winners }: { challenge: Challen
       <div style={{ fontSize: "12px", fontWeight: 700, color: "#fff", lineHeight: 1.3, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
         {challenge.name}
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: 1, justifyContent: "center" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "6px", flex: 1, justifyContent: "center" }}>
         {winners.length === 0 ? (
           <div style={{ textAlign: "center", color: "rgba(255,255,255,0.45)", fontStyle: "italic", fontSize: "13px" }}>
             To be announced
@@ -41,7 +42,7 @@ export default function WinnersBack({ challenge, winners }: { challenge: Challen
                 display: "flex",
                 alignItems: "center",
                 gap: "10px",
-                padding: "8px 10px",
+                padding: "6px 10px",
                 borderRadius: "10px",
                 background: "rgba(255,255,255,0.04)",
                 border: `1px solid ${medal.color}40`,
@@ -57,6 +58,7 @@ export default function WinnersBack({ challenge, winners }: { challenge: Challen
           })
         )}
       </div>
+      {actions}
     </div>
   );
 }
