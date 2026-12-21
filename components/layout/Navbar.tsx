@@ -4,10 +4,11 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
-const LINKS = ["Home", "The Noosphere", "AOTN", "Program", "Venue", "Partners", "About Us"];
+const LINKS = ["Home", "Recap", "The Noosphere", "AOTN", "Program", "Venue", "Partners", "About Us"];
 
 const LINK_HREFS: Record<string, string> = {
   Home: "/",
+  Recap: "/recap/presence",
   "The Noosphere": "/noosphere",
   "AOTN": "/program/aotn",
   Program: "/program/technical",
@@ -29,7 +30,15 @@ const VENUE_DROPDOWN = [
   { label: "Visa Requirements", href: "/venue/visa-requirements" },
 ];
 
+const RECAP_DROPDOWN = [
+  { label: "Hotel & Booth Repartition", href: "/recap/repartition" },
+  { label: "MindMesh", href: "/recap/mindmesh" },
+  { label: "Attendance", href: "/recap/presence" },
+  { label: "Challenge Winners", href: "/recap/winners" },
+];
+
 const DROPDOWNS: Record<string, { label: string; href: string }[]> = {
+  Recap: RECAP_DROPDOWN,
   Program: PROGRAM_DROPDOWN,
   Venue: VENUE_DROPDOWN,
 };

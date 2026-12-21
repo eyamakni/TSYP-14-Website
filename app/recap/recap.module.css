@@ -1,0 +1,14 @@
+.page { padding: 120px 24px 80px; max-width: 1180px; margin: 0 auto; }
+.title { font-size: clamp(40px, 7vw, 72px); font-weight: 800; line-height: 1.05; margin-bottom: 40px; text-align: center; font-family: var(--font-jakarta); }
+/* Attendance table: same look as the live /penalties board */
+.attWrap { overflow-x: auto; background: #140f26; border: 1px solid #261c46; border-radius: 14px; max-width: 860px; margin: 0 auto; }
+.att { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 16px; }
+.cSb { width: 23%; } .cMembers { width: 9%; } .cAvg { width: 12%; } .cS { width: 11.2%; }
+.att th, .att td { padding: 10px 1px; text-align: center; border-bottom: 1px solid #261c46; }
+.att thead th { background: #1b1433; color: #d2beff; font-size: 12px; padding-top: 20px; padding-bottom: 20px; vertical-align: middle; }
+.att th:first-child, .att td:first-child { text-align: left; position: sticky; left: 0; background: #140f26; padding-left: 10px; font-weight: 600; font-size: 14px; border-right: 1px solid #3d2a6b; }
+.att thead th:first-child { background: #1b1433; }
+.att tbody tr:last-child td { border-bottom: 0; }
+.att small { display: block; font-size: 10px; color: #a39dbd; font-weight: 400; }
+.att .avg { color: #d2beff; border-right: 1px solid #3d2a6b; }
+@media (max-width: 480px) { .att td:first-child { font-size: 12px; padding-left: 8px; } .att thead th { font-size: 9.5px; } .att td { font-size: 12px; } .att small { font-size: 9px; } }
