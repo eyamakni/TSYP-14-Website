@@ -204,6 +204,7 @@ function MemberCard({
         />
 
         <div
+          className="member-badge"
           style={{
             position: "absolute",
             top: "10px",
@@ -220,7 +221,7 @@ function MemberCard({
               : "rgba(0,0,0,0.6)",
             backdropFilter: "blur(8px)",
             color: "#ffffff",
-            fontSize: "8px",
+            fontSize: "max(8px, var(--min-text))",
             fontWeight: 700,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -250,16 +251,22 @@ function MemberCard({
           {member.name}
         </h3>
 
+        <p className="member-role">{member.position}</p>
+
+        <div className="member-contact">
+
         <a
           href={`mailto:${member.email}`}
+          aria-label={`Email ${member.name}`}
           style={{
+            minHeight: "var(--tap)",
             display: "inline-flex",
             alignItems: "center",
             gap: "5px",
             color: "rgba(155,48,255,0.65)",
             fontFamily:
               "var(--font-inter), 'Inter', sans-serif",
-            fontSize: "9px",
+            fontSize: "max(9px, var(--min-text))",
             textDecoration: "none",
             opacity: hovered ? 1 : 0.55,
             transition:
@@ -267,14 +274,15 @@ function MemberCard({
           }}
         >
           <MailIcon width={10} height={10} />
-          {member.email}
+          <span className="contact-full">{member.email}</span>
+          <span className="contact-short">Email</span>
         </a>
-
-        <br />
 
         <a
           href={`tel:${member.phone}`}
+          aria-label={`Call ${member.name}`}
           style={{
+            minHeight: "var(--tap)",
             display: "inline-flex",
             alignItems: "center",
             gap: "5px",
@@ -282,7 +290,7 @@ function MemberCard({
             color: "rgba(155,48,255,0.65)",
             fontFamily:
               "var(--font-inter), 'Inter', sans-serif",
-            fontSize: "9px",
+            fontSize: "max(9px, var(--min-text))",
             textDecoration: "none",
             opacity: hovered ? 1 : 0.55,
             transition:
@@ -290,8 +298,10 @@ function MemberCard({
           }}
         >
           <PhoneIcon />
-          {member.phone}
+          <span className="contact-full">{member.phone}</span>
+          <span className="contact-short">Call</span>
         </a>
+        </div>
       </div>
     </motion.div>
   );
@@ -377,7 +387,7 @@ export default function AboutPage() {
             <span
               style={{
                 color: "rgba(155,48,255,0.6)",
-                fontSize: "10px",
+                fontSize: "max(10px, var(--min-text))",
                 fontWeight: 700,
                 letterSpacing: "0.38em",
                 textTransform: "uppercase",
@@ -662,7 +672,7 @@ export default function AboutPage() {
               marginBottom: "22px",
               color:
                 "rgba(195,160,255,0.88)",
-              fontSize: "10px",
+              fontSize: "max(10px, var(--min-text))",
               fontWeight: 800,
               letterSpacing: "0.25em",
               textTransform: "uppercase",

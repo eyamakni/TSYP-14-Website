@@ -102,9 +102,9 @@
 
 .eyebrowText {
   color: rgba(155, 48, 255, 0.72);
-  font-size: 10px;
+  font-size: max(10px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.34em;
+  letter-spacing: min(0.34em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -260,9 +260,9 @@
   border-radius: 999px;
   background: rgba(155, 48, 255, 0.08);
   color: rgba(190, 160, 255, 0.8);
-  font-size: 8px;
+  font-size: max(8px, var(--min-text));
   font-weight: 800;
-  letter-spacing: 0.17em;
+  letter-spacing: min(0.17em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -282,9 +282,9 @@
   gap: 7px;
   margin-top: 17px;
   color: rgba(155, 48, 255, 0.75);
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: min(0.16em, var(--max-track));
   text-transform: uppercase;
   transition:
     color 0.22s ease,
@@ -337,4 +337,8 @@
   .logo {
     padding: 16px;
   }
+}
+
+@media (max-width: 767px) {
+  .visitLink { min-height: 40px; margin-top: 8px; }
 }

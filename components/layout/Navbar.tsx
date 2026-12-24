@@ -32,6 +32,7 @@ const COMPETITIONS_DROPDOWN = [
 const STUDENT_BRANCHES_DROPDOWN = [
   { label: "Hotels & Booths", href: "/recap/repartition" },
   { label: "Attendance", href: "/recap/presence" },
+  { label: "Voting Results", href: "/recap/voting" },
 ];
 
 const VENUE_DROPDOWN = [
@@ -112,6 +113,7 @@ export default function Navbar() {
           style={{
             display: "flex",
             alignItems: "center",
+            minHeight: "44px",
             flexShrink: 0,
             textDecoration: "none",
           }}
@@ -332,7 +334,11 @@ export default function Navbar() {
 
               if (hasDropdown && dropdownItems) {
                 return (
-                  <div key={link} onClick={(e) => e.stopPropagation()}>
+                  <div
+                    key={link}
+                    onClick={(e) => e.stopPropagation()}
+                    style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+                  >
                     <motion.button
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -347,9 +353,9 @@ export default function Navbar() {
                         )
                       }
                       style={{
-                        fontSize: "22px",
+                        fontSize: "20px",
                         fontWeight: 600,
-                        letterSpacing: "0.1em",
+                        letterSpacing: "0.06em",
                         textTransform: "uppercase",
                         color: "rgba(255,255,255,0.85)",
                         background: "none",
@@ -374,7 +380,7 @@ export default function Navbar() {
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.25, ease: EASE }}
-                          style={{ overflow: "hidden", paddingLeft: "20px" }}
+                          style={{ overflow: "hidden", textAlign: "center" }}
                         >
                           {dropdownItems.map((item, subIndex) => (
                             <motion.a
@@ -392,12 +398,12 @@ export default function Navbar() {
                               }}
                               style={{
                                 display: "block",
-                                padding: "10px 0",
-                                fontSize: "16px",
+                                padding: "12px 0",
+                                fontSize: "15px",
                                 fontWeight: 500,
                                 letterSpacing: "0.05em",
                                 textTransform: "uppercase",
-                                color: "rgba(155,48,255,0.7)",
+                                color: "#c39bff",
                                 textDecoration: "none",
                                 fontFamily:
                                   "var(--font-inter), 'Inter', sans-serif",
@@ -426,9 +432,9 @@ export default function Navbar() {
                   }}
                   onClick={() => setMenuOpen(false)}
                   style={{
-                    fontSize: "22px",
+                    fontSize: "20px",
                     fontWeight: 600,
-                    letterSpacing: "0.1em",
+                    letterSpacing: "0.06em",
                     textTransform: "uppercase",
                     color: "rgba(255,255,255,0.85)",
                     textDecoration: "none",

@@ -96,9 +96,9 @@
 }
 
 .smallHeadingText {
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 600;
-  letter-spacing: 0.45em;
+  letter-spacing: min(0.45em, var(--max-track));
   text-transform: uppercase;
   color: rgba(155, 48, 255, 0.75);
 }
@@ -178,9 +178,9 @@
 }
 
 .factLabel {
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: min(0.3em, var(--max-track));
   text-transform: uppercase;
   color: rgba(155, 48, 255, 0.55);
 }

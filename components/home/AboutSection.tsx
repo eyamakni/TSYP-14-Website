@@ -132,7 +132,7 @@ export default function AboutSection() {
                 boxShadow: "0 0 8px rgba(155,48,255,0.5)",
               }} />
               <span style={{
-                fontSize: "9px",
+                fontSize: "max(9px, var(--min-text))",
                 fontWeight: 600,
                 letterSpacing: "0.45em",
                 textTransform: "uppercase",
@@ -245,7 +245,7 @@ export default function AboutSection() {
                 boxShadow: "0 0 8px rgba(155,48,255,0.5)",
               }} />
               <span style={{
-                fontSize: "9px",
+                fontSize: "max(9px, var(--min-text))",
                 fontWeight: 600,
                 letterSpacing: "0.45em",
                 textTransform: "uppercase",
@@ -267,7 +267,7 @@ export default function AboutSection() {
                   gap: "4px",
                 }}>
                   <span style={{
-                    fontSize: "9px",
+                    fontSize: "max(9px, var(--min-text))",
                     fontWeight: 600,
                     letterSpacing: "0.3em",
                     textTransform: "uppercase",

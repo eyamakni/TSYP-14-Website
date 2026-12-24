@@ -85,9 +85,9 @@
 }
 
 .eyebrowText {
-  font-size: 10px;
+  font-size: max(10px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.38em;
+  letter-spacing: min(0.38em, var(--max-track));
   text-transform: uppercase;
   color: rgba(155, 48, 255, 0.6);
   font-family: var(--font-inter), "Inter", sans-serif;
@@ -180,7 +180,7 @@
   padding: 12px 28px;
   background: linear-gradient(135deg, #9b30ff 0%, #7c3aed 100%);
   color: #ffffff;
-  font-size: 11px;
+  font-size: max(11px, var(--min-text));
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -410,9 +410,9 @@
 }
 
 .featureLabel {
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: min(0.3em, var(--max-track));
   text-transform: uppercase;
   color: rgba(155, 48, 255, 0.55);
   margin-bottom: 6px;
@@ -453,7 +453,7 @@
 .mapButton {
   padding: 10px 24px;
   border-radius: 10px;
-  font-size: 11px;
+  font-size: max(11px, var(--min-text));
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -614,7 +614,7 @@
 }
 
 .tag {
-  font-size: 8px;
+  font-size: max(8px, var(--min-text));
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -626,9 +626,9 @@
 }
 
 .tagStrong {
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 600;
-  letter-spacing: 0.28em;
+  letter-spacing: min(0.28em, var(--max-track));
   color: rgba(155, 48, 255, 0.75);
   padding: 5px 13px;
   border-color: rgba(155, 48, 255, 0.22);
@@ -665,7 +665,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 16px;
-  font-size: 11px;
+  font-size: max(11px, var(--min-text));
   font-weight: 600;
   letter-spacing: 0.08em;
   color: rgba(155, 48, 255, 0.75);
@@ -797,7 +797,7 @@
   background: linear-gradient(135deg, #9b30ff 0%, #7c3aed 100%);
   border: none;
   color: #ffffff;
-  font-size: 11px;
+  font-size: max(11px, var(--min-text));
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -881,7 +881,7 @@
 }
 
 .noteText {
-  font-size: 11px;
+  font-size: max(11px, var(--min-text));
   line-height: 1.6;
   color: rgba(200, 195, 220, 0.45);
   margin: 0;
@@ -971,7 +971,7 @@
 }
 
 .flagCode {
-  font-size: 7px;
+  font-size: max(7px, var(--min-text));
   font-weight: 700;
   letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.5);
@@ -1049,9 +1049,9 @@
 }
 
 .convertedLabel {
-  font-size: 11px;
+  font-size: max(11px, var(--min-text));
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: min(0.2em, var(--max-track));
   text-transform: uppercase;
   color: rgba(155, 48, 255, 0.55);
 }
@@ -1245,9 +1245,9 @@
   display: block;
   margin-top: 6px;
   color: rgba(155, 48, 255, 0.68);
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: min(0.18em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -1423,9 +1423,9 @@
   background: rgba(155, 48, 255, 0.08);
   border: 1px solid rgba(155, 48, 255, 0.22);
   color: rgba(155, 48, 255, 0.86);
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: min(0.22em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -1500,7 +1500,7 @@
 .rateUpdateText {
   margin: 8px 0 0;
   color: rgba(200, 195, 220, 0.45);
-  font-size: 10px;
+  font-size: max(10px, var(--min-text));
   line-height: 1.6;
 }
 
@@ -1508,7 +1508,7 @@
   display: inline-flex;
   margin-top: 9px;
   color: rgba(155, 48, 255, 0.68);
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -1524,4 +1524,13 @@
 .amountInput:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+@media (max-width: 767px) {
+  /* Keeps the rightmost flag on screen */
+  .flagCard { margin-left: -12px; }
+}
+
+@media (max-width: 767px) {
+  .textLink { min-height: 40px; }
 }

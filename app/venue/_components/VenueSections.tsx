@@ -968,7 +968,7 @@ export function CurrencyConverter() {
           >
             <div className={`${styles.imageCard} ${styles.currencyImageCard}`}>
               <Image
-                src="/venue/tnd-bills.png"
+                src="/venue/tnd-bills.webp"
                 alt="Tunisian Dinar banknotes"
                 fill
                 loading="lazy"

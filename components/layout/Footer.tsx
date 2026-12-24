@@ -294,7 +294,7 @@ export default function Footer() {
             style={{
               margin: 0,
               color: "rgba(255,255,255,0.28)",
-              fontSize: "10px",
+              fontSize: "max(10px, var(--min-text))",
               lineHeight: 1.6,
               letterSpacing: "0.08em",
             }}

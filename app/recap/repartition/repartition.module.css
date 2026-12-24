@@ -196,9 +196,22 @@
   .shell { padding-inline: 16px; }
   .stats div { padding: 14px 18px; }
   .stats b { font-size: 22px; }
+  .steps { gap: 8px; }
+  .steps button { width: 44px; height: 44px; }
+  .sbBtn { min-height: 40px; }
+  .planLink { display: inline-flex; align-items: center; min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .wheel { transition: none; } .isNew { animation: none; } }
 @keyframes booth-in { from { transform: scale(.8); } }
 
 .planLink { order: 3; flex-basis: 100%; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-strong); }
 .planLink:hover { color: var(--ink); }
+
+/* Phones: the whole assignments table fits, with no sideways sliding */
+@media (max-width: 600px) {
+  .eyebrow, .hubText span { font-size: 12px; }
+  .tableWrap table { font-size: 13px; }
+  .tableWrap th, .tableWrap td { padding: 8px 8px 8px 0; }
+  .sbBtn { font-size: 13px; }
+  .chip { gap: 6px; font-size: 13px; white-space: normal; line-height: 1.3; }
+}

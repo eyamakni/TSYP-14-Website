@@ -1,105 +1,17 @@
 .section {
   position: relative;
   width: 100%;
-  background: #000000;
+  background: #000;
   overflow: hidden;
   padding: 110px 0 120px;
   font-family: var(--font-inter), "Inter", sans-serif;
 }
 
-.ambientGlowOne {
-  position: absolute;
-  top: 8%;
-  left: 8%;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(
-    circle,
-    rgba(124, 58, 237, 0.09) 0%,
-    transparent 72%
-  );
-  filter: blur(46px);
-  pointer-events: none;
-}
-
-.ambientGlowTwo {
-  position: absolute;
-  right: 6%;
-  bottom: 8%;
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(
-    circle,
-    rgba(192, 38, 211, 0.075) 0%,
-    transparent 72%
-  );
-  filter: blur(46px);
-  pointer-events: none;
-}
-
-.gridPattern {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    circle,
-    rgba(155, 48, 255, 0.055) 1px,
-    transparent 1px
-  );
-  background-size: 32px 32px;
-  opacity: 0.2;
-  pointer-events: none;
-}
-
-.container {
-  position: relative;
-  z-index: 2;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 64px);
-}
-
 .header {
   max-width: 760px;
-  margin: 0 auto 64px;
+  margin: 0 auto;
+  padding: 0 20px;
   text-align: center;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.eyebrowLineLeft,
-.eyebrowLineRight {
-  width: 32px;
-  height: 1px;
-  display: block;
-}
-
-.eyebrowLineLeft {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(155, 48, 255, 0.5)
-  );
-}
-
-.eyebrowLineRight {
-  background: linear-gradient(
-    90deg,
-    rgba(155, 48, 255, 0.5),
-    transparent
-  );
-}
-
-.eyebrowText {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: rgba(155, 48, 255, 0.7);
 }
 
 .title {
@@ -111,9 +23,7 @@
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
 }
 
-.solidText {
-  color: #ffffff;
-}
+.solidText { color: #fff; }
 
 .outlinedText {
   color: transparent;
@@ -123,379 +33,144 @@
 .subtitle {
   margin: 16px auto 0;
   max-width: 620px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: rgba(210, 205, 230, 0.58);
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(215, 210, 235, 0.7);
 }
 
-
-
-
-
-@keyframes editionsScroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
+.stage {
+  position: relative;
+  height: 520px;
+  max-width: 1640px;
+  margin: 0 auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
 }
 
-.timelineLine {
+.stage:active { cursor: grabbing; }
+
+.stage:focus-visible {
+  outline: 2px solid rgba(192, 132, 252, 0.7);
+  outline-offset: -6px;
+}
+
+/* The circle the editions travel on. */
+.track {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(155, 48, 255, 0.14),
-    rgba(155, 48, 255, 0.5),
-    rgba(192, 38, 211, 0.34),
-    rgba(155, 48, 255, 0.14),
-    transparent
-  );
+  top: calc(64% - 105px);
+  left: 50%;
+  width: min(94%, 1520px);
+  height: 210px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  border-radius: 50%;
   pointer-events: none;
 }
 
-.card {
-  position: relative;
-  flex: 0 0 clamp(340px, 36vw, 520px);
-  min-height: 300px;
-  border-radius: 24px;
-  border: 1px solid rgba(155, 48, 255, 0.16);
-  background: linear-gradient(
-    145deg,
-    rgba(18, 10, 35, 0.9),
-    rgba(8, 4, 18, 0.97)
-  );
-  box-shadow:
-    0 0 30px rgba(155, 48, 255, 0.08),
-    0 24px 68px rgba(0, 0, 0, 0.48);
-  padding: 28px;
-  overflow: hidden;
-  transition:
-    transform 0.28s ease,
-    border-color 0.28s ease,
-    box-shadow 0.28s ease,
-    background 0.28s ease;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(155, 48, 255, 0.42);
-  background: linear-gradient(
-    145deg,
-    rgba(24, 12, 48, 0.95),
-    rgba(10, 4, 24, 0.98)
-  );
-  box-shadow:
-    0 0 36px rgba(155, 48, 255, 0.18),
-    0 30px 84px rgba(0, 0, 0, 0.62);
-}
-
-.cardTopLine {
+.item {
   position: absolute;
-  top: 0;
-  left: 18%;
-  right: 18%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(155, 48, 255, 0.82),
-    rgba(192, 38, 211, 0.45),
-    transparent
-  );
-  box-shadow: 0 0 20px rgba(155, 48, 255, 0.32);
+  top: 64%;
+  left: 50%;
+  width: min(400px, 78vw);
+  min-height: 290px;
+  padding: 30px 32px;
+  border: 1px solid rgba(192, 132, 252, 0.26);
+  border-radius: 14px;
+  /* opaque, so editions behind do not show through */
+  background: #0e0819;
+  will-change: transform, filter;
+  cursor: pointer;
 }
 
-.cardGlow {
-  position: absolute;
-  right: -80px;
-  top: -80px;
-  width: 260px;
-  height: 260px;
-  background: radial-gradient(
-    circle,
-    rgba(155, 48, 255, 0.14) 0%,
-    transparent 72%
-  );
-  filter: blur(18px);
-  pointer-events: none;
-}
+.front { cursor: inherit; }
 
-.cardHeader {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.cardTitle {
+.itemTitle {
   margin: 0;
-  color: #ffffff;
-  font-size: clamp(30px, 3.4vw, 44px);
+  color: #fff;
+  font-size: 44px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
 }
 
-.cardHost {
-  margin: 10px 0 0;
-  color: rgba(220, 215, 240, 0.72);
-  font-size: 15px;
+.itemHost {
+  margin-top: 12px;
+  color: #d2beff;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.5;
 }
 
-.yearBadge {
-  flex-shrink: 0;
-  min-width: 76px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  text-align: center;
-  background: rgba(155, 48, 255, 0.1);
-  border: 1px solid rgba(155, 48, 255, 0.22);
-  color: rgba(185, 150, 255, 0.95);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.metaList {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 30px;
-  max-width: 82%;
-}
-
-.metaItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+.itemMeta {
+  margin-top: 24px;
   color: rgba(235, 232, 245, 0.78);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
-.icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: rgba(155, 48, 255, 0.85);
-}
-
-.cardWatermark {
-  position: absolute;
-  right: 22px;
-  bottom: 14px;
-  font-size: clamp(52px, 6vw, 88px);
-  font-weight: 800;
-  line-height: 0.9;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  letter-spacing: -0.07em;
-  pointer-events: none;
-  user-select: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marqueeTrack {
-    animation: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .section {
-    padding: 84px 0 92px;
-  }
-
-  .header {
-    margin-bottom: 42px;
-  }
-
-  .eyebrowText {
-    letter-spacing: 0.24em;
-  }
-
-  .marqueeTrack {
-    gap: 16px;
-    padding: 0 16px;
-    animation-duration: 48s;
-  }
-
-  .card {
-    flex-basis: 310px;
-    min-height: 330px;
-    border-radius: 20px;
-    padding: 24px 22px;
-  }
-
-  .cardHeader {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .metaList {
-    max-width: 100%;
-  }
-
-  .metaItem {
-    font-size: 14px;
-  }
-
-  .cardWatermark {
-    font-size: 54px;
-  }
-}
-.editionCard {
-  color: inherit;
-  text-decoration: none;
-}
-
-.clickableCard {
-  cursor: pointer;
-}
-
-.clickableCard:hover {
-  border-color: rgba(155, 48, 255, 0.48);
-}
-
-.clickableCard:hover .editionTitle {
-  color: #ffffff;
-}
-.sliderControls {
-  display: flex;
+.itemLink {
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  margin-top: 40px;
+  gap: 6px;
+  margin-top: 18px;
+  color: #d2beff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(210, 190, 255, 0.35);
+  text-underline-offset: 4px;
 }
 
-.arrowButton {
-  width: 58px;
-  height: 58px;
+.itemLink:hover { text-decoration-color: currentColor; }
+
+.icon { width: 15px; height: 15px; }
+
+.controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(155, 48, 255, 0.32);
+  gap: 26px;
+}
+
+.year {
+  min-width: 64px;
+  text-align: center;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.arrowButton {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(192, 132, 252, 0.35);
   border-radius: 50%;
-  background: rgba(12, 6, 28, 0.9);
-  color: rgba(205, 175, 255, 0.82);
+  background: transparent;
+  color: #d2beff;
   cursor: pointer;
-  box-shadow:
-    0 0 24px rgba(155, 48, 255, 0.08),
-    0 16px 38px rgba(0, 0, 0, 0.44);
-  transition:
-    color 0.22s ease,
-    border-color 0.22s ease,
-    background 0.22s ease,
-    transform 0.22s ease,
-    box-shadow 0.22s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .arrowButton:hover {
-  color: #ffffff;
-  border-color: rgba(155, 48, 255, 0.68);
-  background: rgba(155, 48, 255, 0.16);
-  transform: translateY(-3px);
-  box-shadow:
-    0 0 32px rgba(155, 48, 255, 0.2),
-    0 20px 48px rgba(0, 0, 0, 0.56);
+  background: rgba(155, 48, 255, 0.2);
+  color: #fff;
 }
 
-.arrowButton:active {
-  transform: scale(0.94);
-}
+.arrowIcon { width: 21px; height: 21px; }
 
-.arrowIcon {
-  width: 25px;
-  height: 25px;
-}
-
-.sliderWrapper {
-  position: relative;
-  width: 100%;
-  margin-top: 26px;
-  overflow: hidden;
-}
-
-.editionsSlider {
-  display: flex;
-  gap: 24px;
-  width: 100%;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-inline: contain;
-  padding:
-    20px
-    max(28px, calc((100vw - 1280px) / 2 + 28px))
-    38px;
-  scrollbar-width: none;
-}
-
-.editionsSlider::-webkit-scrollbar {
-  display: none;
-}
-
-.editionsSlider .card {
-  flex: 0 0 clamp(330px, 31vw, 465px);
-  scroll-snap-align: start;
-}
-
-.websiteButton {
-  position: relative;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  margin-top: 22px;
-  padding: 8px 12px;
-  border: 1px solid rgba(155, 48, 255, 0.2);
-  border-radius: 999px;
-  background: rgba(155, 48, 255, 0.08);
-  color: rgba(210, 190, 255, 0.82);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+@media (max-width: 767px) {
+  .section { padding: 84px 0 92px; }
+  .stage { height: 460px; }
+  .item { padding: 26px 24px; }
+  .itemTitle { font-size: 38px; }
 }
 
 @media (max-width: 767px) {
-  .sliderControls {
-    justify-content: center;
-    margin-top: 30px;
-  }
-
-  .arrowButton {
-    width: 50px;
-    height: 50px;
-  }
-
-  .arrowIcon {
-    width: 22px;
-    height: 22px;
-  }
-
-  .editionsSlider {
-    gap: 16px;
-    padding: 16px 18px 30px;
-  }
-
-  .editionsSlider .card {
-    flex-basis: 86%;
-  }
+  .itemLink { min-height: 40px; margin-top: 6px; }
 }

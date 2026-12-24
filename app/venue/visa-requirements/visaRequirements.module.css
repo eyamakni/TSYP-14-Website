@@ -81,9 +81,9 @@
 }
 
 .eyebrowText {
-  font-size: 10px;
+  font-size: max(10px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.38em;
+  letter-spacing: min(0.38em, var(--max-track));
   text-transform: uppercase;
   color: rgba(155, 48, 255, 0.72);
 }
@@ -696,9 +696,9 @@
   background: rgba(155, 48, 255, 0.08);
   border: 1px solid rgba(155, 48, 255, 0.18);
   color: rgba(190, 160, 255, 0.78);
-  font-size: 8px;
+  font-size: max(8px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: min(0.16em, var(--max-track));
   text-transform: uppercase;
   text-align: right;
 }
@@ -748,7 +748,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: max(11px, var(--min-text));
   font-weight: 800;
 }
 
@@ -776,9 +776,9 @@
   background: rgba(155, 48, 255, 0.1);
   border: 1px solid rgba(155, 48, 255, 0.22);
   color: rgba(190, 160, 255, 0.9);
-  font-size: 8px;
+  font-size: max(8px, var(--min-text));
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: min(0.2em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -873,9 +873,9 @@
   border-radius: 999px;
   background: rgba(155, 48, 255, 0.08);
   color: rgba(195, 165, 255, 0.84);
-  font-size: 8px;
+  font-size: max(8px, var(--min-text));
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: min(0.18em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -1038,9 +1038,9 @@
 
 .invitationLetterLabel {
   color: rgba(155, 48, 255, 0.75);
-  font-size: 8px;
+  font-size: max(8px, var(--min-text));
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: min(0.2em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -1099,7 +1099,7 @@
     rgba(124, 58, 237, 0.12)
   );
   color: #ffffff;
-  font-size: 10px;
+  font-size: max(10px, var(--min-text));
   font-weight: 800;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -1151,4 +1151,24 @@
     width: 100%;
     text-align: center;
   }
+}
+
+@media (max-width: 767px) {
+  .countryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .countryPill {
+    min-height: 44px;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    line-height: 1.25;
+  }
+
+  /* "All European Union citizens except Cyprus" needs the full row */
+  .countryPill:first-child { grid-column: 1 / -1; }
+
+  .flag { font-size: 18px; }
 }

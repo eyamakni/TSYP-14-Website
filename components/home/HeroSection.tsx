@@ -118,7 +118,7 @@ function MiniCountdown() {
 
           <span
             style={{
-              fontSize: "clamp(9px, 1vw, 11px)",
+              fontSize: "max(clamp(9px, 1vw, 11px), var(--min-text))",
               fontWeight: 600,
               letterSpacing: "0.22em",
               textTransform: "uppercase",
@@ -258,7 +258,7 @@ function StatItem({
       <span
         style={{
           marginTop: "5px",
-          fontSize: "11px",
+          fontSize: "max(11px, var(--min-text))",
           fontWeight: 500,
           color: "rgba(180,150,255,0.55)",
           letterSpacing: "0.1em",

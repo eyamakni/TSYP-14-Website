@@ -6,6 +6,11 @@
   --font-sans: var(--font-inter);
 }
 
+/* On phones, small labels never go under 12px and wide tracking is reined in,
+   so they stay readable and on one line. */
+:root { --min-text: 0px; --max-track: 1em; --tap: 0px; --challenge-h: 290px; }
+@media (max-width: 767px) { :root { --min-text: 12px; --max-track: 0.16em; --tap: 40px; --challenge-h: 336px; } }
+
 *,
 *::before,
 *::after {
@@ -108,9 +113,13 @@ body {
   transform-style: preserve-3d;
   transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.flip-card-wrapper:hover .flip-card-inner {
-  transform: rotateY(180deg);
+@media (hover: hover) {
+  .flip-card-wrapper:hover .flip-card-inner { transform: rotateY(180deg); }
 }
+/* Touch screens have no hover: a tap flips the card and flips it back. */
+.flip-card-wrapper.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-hint { display: none; margin-top: -8px; font-size: 12.5px; color: #c39bff; }
+@media (hover: none) { .flip-hint { display: block; } }
 .flip-card-front,
 .flip-card-back {
   position: absolute;
@@ -140,9 +149,14 @@ body {
   backdrop-filter: blur(24px);
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 32px;
+  gap: 8px;
+  /* Scrolls when the open groups do not fit; auto margins centre it otherwise */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 80px 24px 40px;
 }
+.nav-mobile-menu > :first-child { margin-top: auto; }
+.nav-mobile-menu > :last-child { margin-bottom: auto; }
 .nav-mobile-menu.open { display: flex; }
 /* Eight top-level items need about 1200px; below that, use the menu button. */
 @media (max-width: 1199px) {
@@ -666,7 +680,17 @@ button, a {
   box-shadow: 0 0 20px rgba(155,48,255,0.08) !important;
 }
 
+.member-contact { display: flex; flex-direction: column; align-items: flex-start; }
+.member-role, .contact-short { display: none; }
+
 @media (max-width: 767px) {
+  /* Two narrow columns: the role goes under the name so it never covers a face,
+     and the contact links become short tap targets. */
+  .member-badge, .contact-full { display: none; }
+  .member-role { display: block; font-size: 12px; line-height: 1.4; color: #c39bff; }
+  .contact-short { display: inline; font-size: 13px; }
+  .member-contact { flex-direction: row; gap: 18px; }
+  .member-contact a { margin-top: 4px !important; opacity: 1 !important; color: rgba(255,255,255,0.8) !important; }
   .about-team-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
   .about-contact-grid { grid-template-columns: repeat(2, 1fr) !important; }
 }

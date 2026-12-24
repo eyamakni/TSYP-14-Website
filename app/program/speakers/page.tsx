@@ -94,14 +94,14 @@ const SPEAKERS: Speaker[] = [
     name: "Arnaud Jean",
     country: "France",
     position: "Senior Developer Advocate at AWS",
-    photo: "/speakers/arnaud.png",
+    photo: "/speakers/arnaud.webp",
     website: "",
   },
   {
     name: "Peter Nagy",
     country: "Hungary",
     position: "IEEE Region 8 Director-Elect (2027-2028)",
-    photo: "/speakers/peter.png",
+    photo: "/speakers/peter.webp",
     website: "",
   },
   {
@@ -162,7 +162,7 @@ const SPEAKERS: Speaker[] = [
     name: "Mehdi Zayet",
     country: "Tunisia",
     position: "Robotics Engineer",
-    photo: "/speakers/Mehdi.png",
+    photo: "/speakers/Mehdi.webp",
     website: "",
   },
   {
@@ -207,7 +207,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "IEEE SIGHT Global chair | IEEE HTB Member | Embedded systems Engineer",
-    photo: "/speakers/amira.png",
+    photo: "/speakers/amira.webp",
     website: "",
   },
   {
@@ -222,7 +222,7 @@ const SPEAKERS: Speaker[] = [
     name: "Khaled Mhamdi",
     country: "Tunisia",
     position: "Senior Process/Utilities Engineer and ENERWISE Developer",
-    photo: "/speakers/khaled.png",
+    photo: "/speakers/khaled.webp",
     website: "http://www.khaledmhamdi.com/",
   },
   {
@@ -260,7 +260,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "IEEE Young Professionals MTT-S Region 8 Representative IEEE Communications Society (ComSoc) Subcommittee Member",
-    photo: "/speakers/amine.png",
+    photo: "/speakers/amine.webp",
     website: "",
   },
   {
@@ -276,7 +276,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "IoT & Embedded Systems Engineer specialized in Autonomous Mobile Robotics.",
-    photo: "/speakers/montassar.png",
+    photo: "/speakers/montassar.webp",
     website: "",
   },
   {
@@ -306,7 +306,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "Software Development & Artificial Intelligence Instructor at GOMYCODE",
-    photo: "/speakers/Maissa_daas - maîssa daas.png",
+    photo: "/speakers/Maissa_daas - maîssa daas.webp",
     website: "",
   },
   {
@@ -329,7 +329,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "AWS Women's User Group Tunisia Leader, Software Engineering, PhD researcher in Medical AI, Lecturer in ISETKL",
-    photo: "/speakers/khouloud.png",
+    photo: "/speakers/khouloud.webp",
     website: "",
   },
   {
@@ -398,7 +398,7 @@ const SPEAKERS: Speaker[] = [
     country: "Tunisia",
     position:
       "Implementation Consultant at ADP, Student Publicity Coordinator - IEEE R8 SAC, Educational Activities Coordinator - IEEE Tunisia Section",
-    photo: "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.png",
+    photo: "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.webp",
     website: "",
   },
   {
@@ -710,7 +710,7 @@ function SpeakerCard({
       transition={{
         duration: 0.7,
         ease: EASE,
-        delay: 0.16 + index * 0.08,
+        delay: 0.16 + Math.min(index, 8) * 0.08,
       }}
       whileHover={{ y: -8, scale: 1.015 }}
       whileTap={{ scale: 0.98 }}

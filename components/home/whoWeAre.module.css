@@ -73,9 +73,9 @@
 
 .eyebrowText {
   color: rgba(155, 48, 255, 0.72);
-  font-size: 10px;
+  font-size: max(10px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.36em;
+  letter-spacing: min(0.36em, var(--max-track));
   text-transform: uppercase;
 }
 
@@ -165,7 +165,7 @@
 
 .cardLabel {
   color: rgba(181, 123, 255, 0.85);
-  font-size: 10px;
+  font-size: max(10px, var(--min-text));
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

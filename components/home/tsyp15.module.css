@@ -1,70 +1,34 @@
 .banner {
   position: relative;
   z-index: 2;
-  width: min(760px, calc(100vw - 32px));
-  margin: 0 auto;
-  padding: 30px 56px 32px;
-  border-radius: 24px;
-  text-align: center;
-  /* Gradient hairline border: the second layer only paints the border box. */
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, rgba(22, 10, 44, 0.88), rgba(6, 3, 16, 0.94)) padding-box,
-    linear-gradient(135deg, rgba(245, 208, 254, 0.55), rgba(192, 132, 252, 0.12) 40%, rgba(244, 114, 182, 0.12) 60%, rgba(244, 114, 182, 0.5)) border-box;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
-  overflow: hidden;
   display: block;
+  width: min(900px, calc(100vw - 32px));
+  margin: 0 auto;
+  text-align: center;
   color: inherit;
   text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.banner:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 30px 70px -26px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(210, 190, 255, 0.18);
+  font-family: var(--font-jakarta), sans-serif;
 }
 
 .banner:focus-visible {
   outline: 2px solid #c084fc;
-  outline-offset: 4px;
+  outline-offset: 12px;
+  border-radius: 8px;
 }
-
-/* Fine inner frame, like the edge of a playing card. */
-.banner::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border-radius: 17px;
-  border: 1px solid rgba(210, 190, 255, 0.08);
-  pointer-events: none;
-}
-
-/* Corner pips. */
-.pip {
-  position: absolute;
-  font-size: 15px;
-  line-height: 1;
-  color: rgba(210, 190, 255, 0.45);
-}
-.tl { top: 20px; left: 24px; }
-.br { bottom: 20px; right: 24px; color: rgba(244, 114, 182, 0.55); transform: rotate(180deg); }
 
 .kicker {
-  font-family: var(--font-jakarta), sans-serif;
   font-size: clamp(15px, 1.5vw, 18px);
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.rule {
+/* Taller than the shape so the nodes have room to drift apart. */
+.mesh {
   display: block;
-  width: 56px;
-  height: 1px;
-  margin: 16px auto;
-  background: rgba(210, 190, 255, 0.45);
+  width: 100%;
+  height: 420px;
+  margin: -34px 0 -26px;
+  pointer-events: none;
 }
 
 .logo {
@@ -72,12 +36,11 @@
   height: 56px;
   width: auto;
   max-width: 100%;
-  margin: 16px auto 14px;
-  opacity: 0.92;
+  margin: 0 auto 16px;
 }
 
 .congrats {
-  font-family: var(--font-jakarta), sans-serif;
+  text-wrap: balance;
   font-size: clamp(15px, 1.5vw, 18px);
   line-height: 1.5;
   color: rgba(235, 232, 245, 0.88);
@@ -89,10 +52,8 @@
 }
 
 .wonder {
-  margin-top: 6px;
-  font-family: var(--font-jakarta), sans-serif;
-  font-size: clamp(28px, 3.6vw, 42px);
-  white-space: nowrap;
+  margin-top: 8px;
+  font-size: clamp(30px, 5vw, 58px);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -101,46 +62,37 @@
 
 /* A storybook touch for the theme's name. */
 .wonder em {
-  /* small gap so the italic "!" is not clipped by the gradient box */
-  padding-right: 0.08em;
-  font-style: normal;
-  font-weight: 700;
-  /* text-shadow would show through the clipped gradient */
-  text-shadow: none;
-  filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.9));
-  background: linear-gradient(100deg, #f5d0fe 0%, #c084fc 45%, #f472b6 100%);
+  display: inline-block;
+  /* room so the italic "!" is not clipped by the gradient box */
+  padding-right: 0.12em;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: linear-gradient(100deg, #f5d0fe 0%, #c084fc 35%, #f472b6 65%, #f5d0fe 100%);
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: shimmer 9s ease-in-out infinite alternate;
 }
 
-/* Playing-card suits either side of the line. */
-.suit {
-  font-size: 0.6em;
-  color: rgba(210, 190, 255, 0.4);
-  animation: drift 6s ease-in-out infinite;
+.banner:hover .wonder em {
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 114, 182, 0.6);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-.heart {
-  color: rgba(244, 114, 182, 0.5);
-  animation-delay: -3s;
-}
-
-@keyframes drift {
-  0%, 100% { transform: translateY(-4px) rotate(-8deg); }
-  50% { transform: translateY(4px) rotate(8deg); }
+@keyframes shimmer {
+  to { background-position: 100% 0; }
 }
 
 @media (max-width: 560px) {
-  .banner { margin-top: 24px; padding: 26px 28px 28px; }
-  .pip { font-size: 12px; }
+  .mesh { height: 330px; margin: -20px 0 -14px; }
   .logo { height: 44px; }
-  .tl { top: 16px; left: 18px; }
-  .br { bottom: 16px; right: 18px; }
-  .wonder { white-space: normal; }
-  .suit { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .suit { animation: none; }
+  .wonder em { animation: none; }
 }

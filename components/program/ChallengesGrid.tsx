@@ -139,12 +139,13 @@ function ChallengeActions({ challenge }: { challenge: Challenge }) {
           }
           style={{
             flex: 1,
-            padding: "9px 8px",
+            minHeight: "var(--tap)",
+          padding: "9px 8px",
             background:
               "rgba(255,255,255,0.035)",
             color:
               "rgba(255,255,255,0.85)",
-            fontSize: "8.5px",
+            fontSize: "max(8.5px, var(--min-text))",
             fontWeight: 700,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -212,11 +213,12 @@ function SpecificationButton({
         style={{
           flex: challenge.recordLink ? 1 : undefined,
           width: challenge.recordLink ? undefined : "100%",
+          minHeight: "var(--tap)",
           padding: "9px 8px",
           background:
             "linear-gradient(135deg, #9b30ff 0%, #7c3aed 100%)",
           color: "#ffffff",
-          fontSize: "8.5px",
+          fontSize: "max(8.5px, var(--min-text))",
           fontWeight: 700,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
@@ -266,11 +268,12 @@ function SpecificationButton({
         onClick={() => setOpen((prev) => !prev)}
         style={{
           width: "100%",
+          minHeight: "var(--tap)",
           padding: "9px 8px",
           background:
             "linear-gradient(135deg, #9b30ff 0%, #7c3aed 100%)",
           color: "#ffffff",
-          fontSize: "8.5px",
+          fontSize: "max(8.5px, var(--min-text))",
           fontWeight: 700,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
@@ -340,7 +343,7 @@ function SpecificationButton({
                 padding: "8px 9px",
                 background: "transparent",
                 color: "rgba(255,255,255,0.82)",
-                fontSize: "8px",
+                fontSize: "max(8px, var(--min-text))",
                 fontWeight: 600,
                 lineHeight: 1.3,
                 textAlign: "left",
@@ -387,6 +390,8 @@ function ChallengeCard({
   inView: boolean;
   winners?: Podium[];
 }) {
+  const [flipped, setFlipped] = useState(false);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -427,11 +432,15 @@ function ChallengeCard({
         style={{
           position: "relative",
           zIndex: 1,
-          height: "290px",
+          height: "var(--challenge-h)",
         }}
       >
         <div
-          className="flip-card-wrapper"
+          className={flipped ? "flip-card-wrapper flipped" : "flip-card-wrapper"}
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("button, a")) return;
+            if (window.matchMedia("(hover: none)").matches) setFlipped((f) => !f);
+          }}
           style={{
             width: "100%",
             height: "100%",
@@ -526,6 +535,7 @@ function ChallengeCard({
               >
                 {challenge.name}
               </h3>
+              <span className="flip-hint">Tap for the {winners ? "winners" : "details"}</span>
             </div>
 
             {/* ─────────────────────────────
@@ -569,7 +579,7 @@ function ChallengeCard({
 
                   <span
                     style={{
-                      fontSize: "7px",
+                      fontSize: "max(7px, var(--min-text))",
                       fontWeight: 600,
                       letterSpacing: "0.35em",
                       textTransform: "uppercase",
@@ -622,7 +632,7 @@ function ChallengeCard({
 
     <span
       style={{
-        fontSize: "8.5px",
+        fontSize: "max(8.5px, var(--min-text))",
         color: "rgba(255,255,255,0.4)",
       }}
     >
@@ -652,7 +662,7 @@ function ChallengeCard({
 
                   <span
                     style={{
-                      fontSize: "8.5px",
+                      fontSize: "max(8.5px, var(--min-text))",
                       color:
                         "rgba(255,255,255,0.4)",
                     }}
@@ -819,7 +829,7 @@ export default function ChallengesGrid({ winnersMode = false }: { winnersMode?: 
 
             <span
               style={{
-                fontSize: "10px",
+                fontSize: "max(10px, var(--min-text))",
                 fontWeight: 700,
                 letterSpacing: "0.38em",
                 textTransform: "uppercase",

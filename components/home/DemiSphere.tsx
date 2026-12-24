@@ -11,7 +11,7 @@ export default function DemiSphere() {
       }}
     >
       <Image
-        src="/sphere.png"
+        src="/sphere.webp"
         alt=""
         fill
         priority

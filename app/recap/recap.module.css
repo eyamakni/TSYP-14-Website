@@ -11,4 +11,10 @@
 .att tbody tr:last-child td { border-bottom: 0; }
 .att small { display: block; font-size: 10px; color: #a39dbd; font-weight: 400; }
 .att .avg { color: #d2beff; border-right: 1px solid #3d2a6b; }
-@media (max-width: 480px) { .att td:first-child { font-size: 12px; padding-left: 8px; } .att thead th { font-size: 9.5px; } .att td { font-size: 12px; } .att small { font-size: 9px; } }
+/* Phones: readable sizes; the table slides sideways under a fixed branch name */
+@media (max-width: 640px) {
+  .page { padding: 104px 16px 64px; }
+  .att { min-width: 540px; font-size: 14px; }
+  .cSb { width: 104px; }
+  .att small { font-size: 12px; }
+}

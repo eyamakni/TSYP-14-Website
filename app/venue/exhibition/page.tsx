@@ -31,8 +31,8 @@ export default function ExhibitionPage() {
             Every booth in the Exhibition Center, Expo 1 and Expo 2. Search for your
             student branch, a sponsor or an IEEE society to see where it stands.
           </p>
-          <p className={styles.subtitle} style={{ marginTop: 12, fontSize: 14 }}>
-            <a href="/recap/repartition/" style={{ color: "#d2beff", textDecoration: "underline", textUnderlineOffset: 3 }}>
+          <p className={styles.subtitle} style={{ marginTop: 4, fontSize: 14 }}>
+            <a href="/recap/repartition/" style={{ display: "inline-block", padding: "10px 0", color: "#d2beff", textDecoration: "underline", textUnderlineOffset: 3 }}>
               How student branches got their hotels and booths →
             </a>
           </p>

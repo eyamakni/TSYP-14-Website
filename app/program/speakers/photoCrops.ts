@@ -41,7 +41,7 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 112.93,
     "height": 112.93
   },
-  "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.png": {
+  "/speakers/Copy of Tawfik Sallemi - Tawfik Sallemi.webp": {
     "left": -45.13,
     "top": 0.0,
     "width": 182.63,
@@ -101,13 +101,13 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 192.25,
     "height": 192.25
   },
-  "/speakers/Maissa_daas - maîssa daas.png": {
+  "/speakers/Maissa_daas - maîssa daas.webp": {
     "left": -0.29,
     "top": -3.44,
     "width": 100.29,
     "height": 125.32
   },
-  "/speakers/Mehdi.png": {
+  "/speakers/Mehdi.webp": {
     "left": -1.19,
     "top": -2.45,
     "width": 108.53,
@@ -155,19 +155,19 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 149.24,
     "height": 224.22
   },
-  "/speakers/amine.png": {
+  "/speakers/amine.webp": {
     "left": -7.61,
     "top": -0.26,
     "width": 110.4,
     "height": 110.4
   },
-  "/speakers/amira.png": {
+  "/speakers/amira.webp": {
     "left": -37.2,
     "top": -14.09,
     "width": 173.21,
     "height": 199.56
   },
-  "/speakers/arnaud.png": {
+  "/speakers/arnaud.webp": {
     "left": -15.51,
     "top": 0.0,
     "width": 144.14,
@@ -269,13 +269,13 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 133.31,
     "height": 120.95
   },
-  "/speakers/khaled.png": {
+  "/speakers/khaled.webp": {
     "left": -32.85,
     "top": -4.97,
     "width": 169.9,
     "height": 155.34
   },
-  "/speakers/khouloud.png": {
+  "/speakers/khouloud.webp": {
     "left": -17.12,
     "top": -0.05,
     "width": 129.32,
@@ -317,7 +317,7 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 100.0,
     "height": 109.86
   },
-  "/speakers/montassar.png": {
+  "/speakers/montassar.webp": {
     "left": -25.39,
     "top": 0.0,
     "width": 148.9,
@@ -335,7 +335,7 @@ export const PHOTO_CROPS: Record<string, PhotoCrop> = {
     "width": 247.07,
     "height": 164.71
   },
-  "/speakers/peter.png": {
+  "/speakers/peter.webp": {
     "left": 0.0,
     "top": -5.92,
     "width": 106.67,

@@ -61,9 +61,9 @@
 }
 
 .eyebrowText {
-  font-size: 9px;
+  font-size: max(9px, var(--min-text));
   font-weight: 700;
-  letter-spacing: 0.5em;
+  letter-spacing: min(0.5em, var(--max-track));
   text-transform: uppercase;
   color: rgba(155, 48, 255, 0.7);
 }
@@ -80,7 +80,7 @@
 
 .subtitle {
   margin: 10px 0 0;
-  font-size: clamp(11px, 1.2vw, 13px);
+  font-size: max(clamp(11px, 1.2vw, 13px), var(--min-text));
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
